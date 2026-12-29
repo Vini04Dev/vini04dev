@@ -141,7 +141,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .github { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2.2rem 2rem; margin-top: clamp(5rem, 11vw, 9rem); }
 .github h3 { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
 .github strong { display: block; font-size: clamp(4rem, 11vw, 9rem); font-weight: 600; line-height: .9; letter-spacing: -.06em; }
-.calendario { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(53, 1fr); grid-template-rows: 1.9rem repeat(7, auto); grid-auto-flow: column; gap: clamp(2px, .35vw, 5px); }
+.calendario { grid-column: 1 / -1; min-width: 0; }
+.calendario div { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: clamp(2px, .35vw, 5px); }
+.calendario div + div { grid-template-rows: repeat(7, auto); grid-auto-flow: column; margin-top: .5rem; }
 .calendario b { grid-row: 1; width: 0; color: var(--suave); font-size: 1rem; font-weight: 400; white-space: nowrap; }
 .calendario i { aspect-ratio: 1; background: rgb(var(--fio) / .09); border-radius: 30%; }
 .calendario .n1 { background: rgb(var(--fio) / .34); }
@@ -151,8 +153,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (max-width: 760px) {
     .github { grid-template-columns: 1fr; justify-items: start; }
     /* No celular cabem os últimos seis meses */
-    .calendario { width: 100%; overflow: hidden; direction: rtl; grid-template-columns: repeat(53, calc((100% - 25 * 3px) / 26)); gap: 3px; }
-    .calendario b { direction: ltr; }
+    .calendario { width: 100%; overflow: hidden; }
+    .calendario div { grid-template-columns: repeat(53, calc((100% - 25 * 3px) / 26)); justify-content: end; gap: 3px; }
 }
 
 /* Pesquisa: cada artigo sobre uma dobra de seda */
