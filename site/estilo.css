@@ -111,3 +111,15 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .conversas { grid-template-columns: 1fr; width: 100%; }
     .conversas a { display: flex; justify-content: space-between; align-items: baseline; }
 }
+
+/* Rodapé */
+footer { display: grid; grid-template-columns: 1.5fr 1.4fr auto; gap: 2.5rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(5rem, 11vw, 9rem) auto 0; padding-block: 3rem 2rem; font-size: 1rem; border-top: 1px solid rgb(var(--fio) / .14); }
+footer .marca { width: fit-content; margin-left: -.5rem; }
+.quem p, footer dt, .fim { color: var(--suave); }
+.quem p { margin-top: .6rem; }
+footer dl { display: grid; align-content: start; gap: 1rem; }
+footer dd { margin: 0; font-weight: 500; }
+footer ul { display: grid; grid-template-columns: auto auto; align-content: start; gap: .7rem 2.5rem; padding: 0; font-weight: 500; list-style: none; }
+.fim { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 1.4rem; }
+@media (hover: hover) { footer a:not(.marca), .conversas a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; } footer a:hover, .conversas a:hover { text-decoration-color: currentColor; } }
+@media (max-width: 860px) { footer { grid-template-columns: 1fr; } }
