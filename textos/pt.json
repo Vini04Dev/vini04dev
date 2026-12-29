@@ -14,8 +14,8 @@
     "soluções full stack",
     "APIs e back-end",
     "automações com IA",
-    "software bem arquitetado",
-    "IA que enxerga"
+    "sistemas do zero ao deploy",
+    "sites que ganham vida"
   ],
   "projetosTitulo": "Projetos",
   "pesquisaTitulo": "Pesquisa",
@@ -79,7 +79,7 @@
     }
   ],
   "contatoTitulo": "Vamos conversar?",
-  "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
+  "contatoTexto": "Tem uma pesquisa ou uma ideia? Me manda uma mensagem.",
   "copiar": "Copiar endereço",
   "copiado": "Copiado",
   "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
@@ -233,24 +233,39 @@
   "certificadosTitulo": "Certificados",
   "certificados": [
     {
+      "nome": "AWS Academy Graduate, Cloud Architecting",
+      "texto": "Amazon Web Services Training and Certification, julho de 2026",
+      "links": [
+        {
+          "rotulo": "Ver credencial",
+          "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
+        }
+      ]
+    },
+    {
       "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
-      "texto": "NEESA/UFLA, membro, 60 horas, 2025"
+      "texto": "NEESA/UFLA, membro, 60 horas, 2025",
+      "links": []
     },
     {
       "nome": "Mentoria Acadêmica I",
-      "texto": "UFLA, comissão organizadora, 12 horas, 2025"
+      "texto": "UFLA, comissão organizadora, 12 horas, 2025",
+      "links": []
     },
     {
       "nome": "Oficina de Figma, da ideia ao protótipo",
-      "texto": "Congresso Unificado Paraíso, 4 horas, 2025"
+      "texto": "Congresso Unificado Paraíso, 4 horas, 2025",
+      "links": []
     },
     {
       "nome": "Carreira internacional e indústria automotiva",
-      "texto": "IEEE UFLA, ciclo de palestras, 2025"
+      "texto": "IEEE UFLA, ciclo de palestras, 2025",
+      "links": []
     },
     {
       "nome": "Rumo à internacionalização",
-      "texto": "UFLA, inglês para fins acadêmicos, 2025"
+      "texto": "UFLA, inglês para fins acadêmicos, 2025",
+      "links": []
     }
   ],
   "idiomasTitulo": "Idiomas",

@@ -204,6 +204,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .saberes h4 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
 .saberes p, .saberes dd { color: var(--suave); }
 .saberes p { font-size: 1rem; }
+.saberes .botao { margin-top: .9rem; padding: .6rem 1.4rem; font-size: 1.05rem; }
 .saberes dl { display: grid; gap: 1.6rem; }
 .saberes dt { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -.045em; }
 .saberes dd { margin: .3rem 0 0; }

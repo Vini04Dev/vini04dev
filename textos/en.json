@@ -14,8 +14,8 @@
     "full stack products",
     "APIs and back ends",
     "AI automation",
-    "well-architected software",
-    "AI that can see"
+    "systems from zero to deploy",
+    "websites that come alive"
   ],
   "projetosTitulo": "Projects",
   "pesquisaTitulo": "Research",
@@ -79,7 +79,7 @@
     }
   ],
   "contatoTitulo": "Let's talk?",
-  "contatoTexto": "Got an internship, a research project or an idea? Send me a message.",
+  "contatoTexto": "Got a research project or an idea? Send me a message.",
   "copiar": "Copy address",
   "copiado": "Copied",
   "rodapeTexto": "Software Engineering at UFLA, Brazil",
@@ -233,24 +233,39 @@
   "certificadosTitulo": "Certificates",
   "certificados": [
     {
+      "nome": "AWS Academy Graduate, Cloud Architecting",
+      "texto": "Amazon Web Services Training and Certification, July 2026",
+      "links": [
+        {
+          "rotulo": "See credential",
+          "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
+        }
+      ]
+    },
+    {
       "nome": "Applied Software Engineering Study Group",
-      "texto": "NEESA/UFLA, member, 60 hours, 2025"
+      "texto": "NEESA/UFLA, member, 60 hours, 2025",
+      "links": []
     },
     {
       "nome": "Academic Mentoring I",
-      "texto": "UFLA, organizing committee, 12 hours, 2025"
+      "texto": "UFLA, organizing committee, 12 hours, 2025",
+      "links": []
     },
     {
       "nome": "Figma workshop, from idea to prototype",
-      "texto": "Congresso Unificado Paraíso, 4 hours, 2025"
+      "texto": "Congresso Unificado Paraíso, 4 hours, 2025",
+      "links": []
     },
     {
       "nome": "International careers and the automotive industry",
-      "texto": "IEEE UFLA, talk series, 2025"
+      "texto": "IEEE UFLA, talk series, 2025",
+      "links": []
     },
     {
       "nome": "Paths to internationalization",
-      "texto": "UFLA, English for academic purposes, 2025"
+      "texto": "UFLA, English for academic purposes, 2025",
+      "links": []
     }
   ],
   "idiomasTitulo": "Languages",

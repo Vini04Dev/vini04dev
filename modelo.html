@@ -119,7 +119,7 @@
             <div>
                 <h3>{{certificadosTitulo}}</h3>
                 <ul>{{#certificados}}
-                    <li><h4>{{nome}}</h4><p>{{texto}}</p></li>{{/certificados}}
+                    <li><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</li>{{/certificados}}
                 </ul>
             </div>
             <div>
