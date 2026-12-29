@@ -412,7 +412,7 @@
   "arquiteturaTitulo": "Architecture",
   "decisoesTitulo": "Engineering decisions",
   "roleJanela": "Scroll inside the screen to see it all",
-  "telasRotulo": "System screens",
+  "telasRotulo": "Inside the screen",
   "proximo": "Next:",
   "legendaMapa": [
     {
@@ -448,33 +448,12 @@
       "situacao": "Beta, with more than 20 users",
       "frase": "Personal finance for motorcycle couriers.",
       "descricao": "Couriers log rides, expenses and bills in a few taps and see their balance for the day, week and month. They also track goals, wallets and motorcycle maintenance. It installs straight from the browser.",
-      "telasDele": [
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Home",
-          "altTela": "Home, with weekly balance, income and expenses"
-        },
-        {
-          "numero": 2,
-          "tela": "Income",
-          "altTela": "Logging income"
-        },
-        {
-          "numero": 3,
-          "tela": "Reports",
-          "altTela": "Reports on earnings, expenses and hours"
-        },
-        {
-          "numero": 4,
-          "tela": "Wallets",
-          "altTela": "Wallets, with balance and transactions"
-        },
-        {
-          "numero": 5,
-          "tela": "Motorcycle",
-          "altTela": "Motorcycle health, with parts up to date and overdue"
+          "altLanding": "No Corre! landing page, animated by scrolling"
         }
       ],
+      "telasDele": [],
       "resumo": "Next.js and Supabase, with access decided in the database",
       "colunas": [
         {
@@ -550,31 +529,105 @@
       "situacao": "Since 2025",
       "frase": "Production and stock for a shoe factory.",
       "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. The system also handles materials, stock, barcode labels, the daily plan and reports.",
+      "landing": [],
       "telasDele": [
         {
           "numero": 1,
           "tela": "Dashboard",
-          "altTela": "Stock dashboard, with charts"
+          "altTela": "Stock dashboard, with charts",
+          "larguraTela": 1200,
+          "alturaTela": 750
         },
         {
           "numero": 2,
           "tela": "Daily plan",
-          "altTela": "Daily plan of orders and sheets"
+          "altTela": "Daily plan of orders and sheets",
+          "larguraTela": 1200,
+          "alturaTela": 750
         },
         {
           "numero": 3,
-          "tela": "Sheets",
-          "altTela": "List of production sheets"
+          "tela": "Orders",
+          "altTela": "List of orders",
+          "larguraTela": 1200,
+          "alturaTela": 750
         },
         {
           "numero": 4,
-          "tela": "Move sheet",
-          "altTela": "Moving sheets between departments"
+          "tela": "New order",
+          "altTela": "Creating an order with four sheets",
+          "larguraTela": 1200,
+          "alturaTela": 750
         },
         {
           "numero": 5,
-          "tela": "Sheet",
-          "altTela": "Production sheet ready to print"
+          "tela": "Sheets",
+          "altTela": "List of production sheets",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 6,
+          "tela": "Move sheet",
+          "altTela": "Moving sheets between departments",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 7,
+          "tela": "Production sheet",
+          "altTela": "Production sheet ready to print",
+          "larguraTela": 1200,
+          "alturaTela": 1110
+        },
+        {
+          "numero": 8,
+          "tela": "Products",
+          "altTela": "List of products",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 9,
+          "tela": "Product details",
+          "altTela": "Product details, with the materials used",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 10,
+          "tela": "Stock",
+          "altTela": "Stock by product, size and location",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 11,
+          "tela": "Stock movements",
+          "altTela": "Stock entries and exits",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 12,
+          "tela": "Label",
+          "altTela": "Label with barcode",
+          "larguraTela": 1200,
+          "alturaTela": 786
+        },
+        {
+          "numero": 13,
+          "tela": "Shipping",
+          "altTela": "Shipping report",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 14,
+          "tela": "Reports",
+          "altTela": "Orders report",
+          "larguraTela": 1200,
+          "alturaTela": 750
         }
       ],
       "resumo": "A custom layered API, on a local server",
@@ -648,31 +701,91 @@
       "situacao": "For the city’s Sports Department",
       "frase": "Financial aid for the city’s athletes.",
       "descricao": "Athletes request the grant, send documents and report expenses from their phones. The Sports Department reviews, asks for corrections, releases the funds and tracks the yearly budget. Each case keeps its own timeline.",
+      "landing": [],
       "telasDele": [
         {
           "numero": 1,
-          "tela": "Athlete",
-          "altTela": "Athlete home"
+          "tela": "Portal entrance",
+          "altTela": "Portal entrance page",
+          "larguraTela": 1200,
+          "alturaTela": 812
         },
         {
           "numero": 2,
-          "tela": "Request",
-          "altTela": "Competition details in the grant request"
+          "tela": "Athlete home",
+          "altTela": "Athlete home",
+          "larguraTela": 1200,
+          "alturaTela": 750
         },
         {
           "numero": 3,
-          "tela": "Department",
-          "altTela": "Department dashboard, with the yearly budget"
+          "tela": "Grant request",
+          "altTela": "Competition details in the grant request",
+          "larguraTela": 1200,
+          "alturaTela": 1500
         },
         {
           "numero": 4,
-          "tela": "Review",
-          "altTela": "Reviewing a request"
+          "tela": "Documents",
+          "altTela": "Sending documents",
+          "larguraTela": 1200,
+          "alturaTela": 1478
         },
         {
           "numero": 5,
-          "tela": "Expenses",
-          "altTela": "Reviewing an expense report"
+          "tela": "Cases",
+          "altTela": "Current cases and pending items",
+          "larguraTela": 1200,
+          "alturaTela": 1188
+        },
+        {
+          "numero": 6,
+          "tela": "Expense report",
+          "altTela": "Athlete expense report",
+          "larguraTela": 1200,
+          "alturaTela": 1500
+        },
+        {
+          "numero": 7,
+          "tela": "Department dashboard",
+          "altTela": "Department dashboard, with the yearly budget",
+          "larguraTela": 1200,
+          "alturaTela": 1241
+        },
+        {
+          "numero": 8,
+          "tela": "Requests",
+          "altTela": "Request queue",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 9,
+          "tela": "Request review",
+          "altTela": "Reviewing a request",
+          "larguraTela": 1200,
+          "alturaTela": 1500
+        },
+        {
+          "numero": 10,
+          "tela": "Expense reports",
+          "altTela": "List of expense reports",
+          "larguraTela": 1200,
+          "alturaTela": 750
+        },
+        {
+          "numero": 11,
+          "tela": "Expense review",
+          "altTela": "Reviewing an expense report",
+          "larguraTela": 1200,
+          "alturaTela": 1308
+        },
+        {
+          "numero": 12,
+          "tela": "Settings",
+          "altTela": "Budget, amounts table and holidays",
+          "larguraTela": 1200,
+          "alturaTela": 1500
         }
       ],
       "resumo": "Serverless modular monolith",
@@ -762,33 +875,12 @@
       "situacao": "Public code on GitHub",
       "frase": "Online store and order dashboard for an açaí shop.",
       "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order with a sound alert, organizes the queue and sees sales, peak hours and best sellers.",
-      "telasDele": [
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Site",
-          "altTela": "Landing page, with Rio’s mountains"
-        },
-        {
-          "numero": 2,
-          "tela": "Menu",
-          "altTela": "Menu with the products"
-        },
-        {
-          "numero": 3,
-          "tela": "Build",
-          "altTela": "Building an açaí, with size and toppings"
-        },
-        {
-          "numero": 4,
-          "tela": "Orders",
-          "altTela": "Orders in columns, on the owner dashboard"
-        },
-        {
-          "numero": 5,
-          "tela": "Sales",
-          "altTela": "Sales by day and by hour"
+          "altLanding": "Carioca Açaí landing page, animated by scrolling"
         }
       ],
+      "telasDele": [],
       "resumo": "One API and a single rules module",
       "colunas": [
         {

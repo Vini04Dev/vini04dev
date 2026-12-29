@@ -298,25 +298,13 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (min-width: 1400px) { .fechar { margin: .4rem -4.2rem -3.6rem 0; } }
 .capa { position: relative; display: grid; grid-template-columns: 40% 19%; align-items: center; justify-content: space-between; overflow: hidden; isolation: isolate; aspect-ratio: 3; padding: 0 8.5% 2% 6%; background: var(--base); border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
 .capa img { display: block; width: 100%; height: auto; }
-#carioca-acai .letreiro { width: 80%; }
-/* Cada faixa vai da própria onda até o pé da capa, por cima da anterior */
-.ondas { position: absolute; z-index: -1; inset: 58% 0 0; }
-.ondas i { position: absolute; inset: calc(var(--n) * 15%) auto 0 0; width: calc(100% + 24rem); background: var(--listra); -webkit-mask: var(--onda) 0 0 / 12rem 24rem repeat-x; mask: var(--onda) 0 0 / 12rem 24rem repeat-x; animation: onda 11s calc(var(--n) * -.42s) linear infinite; }
-.ondas i:nth-child(even) { background: var(--base); }
-.ondas i:nth-child(1) { --n: 0; }
-.ondas i:nth-child(2) { --n: 1; }
-.ondas i:nth-child(3) { --n: 2; }
-.ondas i:nth-child(4) { --n: 3; }
-.ondas i:nth-child(5) { --n: 4; }
-.ondas i:nth-child(6) { --n: 5; }
-.ondas { --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 480' preserveAspectRatio='none'%3E%3Cpath d='M-1 34C44 34 76 2 120 2S196 34 241 34V480H-1Z'/%3E%3C/svg%3E"); }
-@keyframes onda-menor { to { transform: translateX(-8rem); } }
-@keyframes onda { to { transform: translateX(-12rem); } }
-.calmo .ondas i { animation: none; }
-#no-corre { --base: #ffc338; --listra: #0d0d0f; }
-#casualsoft { --base: #ecdff1; --listra: #a34fb6; }
-#sesspsoft { --base: #0450a0; --listra: #00a6e6; }
-#carioca-acai { --base: #990099; --listra: #fff; }
+.capa .icone { filter: drop-shadow(0 1rem 1.2rem rgb(0 0 0 / .35)); }
+.seda-da-capa { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+#carioca-acai .letreiro { width: 82%; }
+#no-corre { --base: #0d0d0f; }
+#casualsoft { --base: #ecdff1; }
+#sesspsoft { --base: #04306a; }
+#carioca-acai { --base: #4a0a46; }
 .resumo { display: grid; grid-template-columns: 1fr 1.25fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); }
 .resumo, .ficha section { padding: clamp(1.8rem, 3.4vw, 3.2rem) clamp(.8rem, 3vw, 2.6rem) 0; }
 .resumo h2 { margin-block: .2rem 1.1rem; font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
@@ -329,15 +317,15 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .ficha section h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 /* As telas de verdade, em uma janela que rola por dentro */
 .janela { --canto: clamp(1rem, 1.8vw, 1.6rem); min-width: 0; }
-.abas { display: flex; gap: .2rem; width: fit-content; max-width: 100%; margin: 0 auto 1rem; padding: .3rem; overflow-x: auto; background: rgb(var(--fio) / .07); border-radius: 99px; scrollbar-width: none; }
-.abas button { flex: none; padding: .45rem 1rem; color: var(--suave); font: 500 1rem/1.4 Figtree, sans-serif; background: none; border: 0; border-radius: 99px; cursor: pointer; transition: color .25s, background .25s; }
-.abas [aria-selected=true] { color: var(--contraste); background: var(--prata); }
-.visor { position: relative; overflow: hidden auto; aspect-ratio: 1.6; background: #fff; border-radius: var(--canto); box-shadow: 0 0 0 .4rem rgb(var(--fio) / .1), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); overscroll-behavior: auto; scrollbar-width: thin; }
-.visor img { display: block; width: 100%; height: auto; }
-.visor img[hidden] { display: none; }
-.dica { margin-top: 1.2rem; font-size: 1rem; text-align: center; visibility: hidden; }
-.longa .dica { visibility: visible; }
-.telefone .visor { width: min(15.5rem, 100%); margin-inline: auto; aspect-ratio: .5; border: .5rem solid #0b0c0f; border-radius: 2.6rem; box-shadow: 0 0 0 1.5px rgb(var(--fio) / .35), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); scrollbar-width: none; }
+.visor { position: relative; overflow: hidden auto; aspect-ratio: 1.6; background: color-mix(in srgb, var(--placa), rgb(var(--fio)) 9%); border-radius: var(--canto); box-shadow: 0 0 0 .4rem rgb(var(--fio) / .1), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); overscroll-behavior: auto; scrollbar-width: thin; }
+.visor figure { margin: 0; padding: clamp(.7rem, 1.4vw, 1.1rem); }
+.visor figure + figure { padding-top: 0; }
+.visor figure img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.visor figcaption { position: sticky; z-index: 1; top: .5rem; width: fit-content; margin-bottom: .6rem; padding: .3rem .95rem; font-size: 1rem; font-weight: 500; background: var(--vidro); border-radius: 99px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.filme { height: 1500%; }
+.filme video { position: sticky; top: 0; display: block; width: 100%; height: calc(100% / 15); object-fit: cover; }
+.dica { margin-top: 1.2rem; font-size: 1rem; text-align: center; }
+.telefone .visor { width: min(15.5rem, 100%); margin-inline: auto; aspect-ratio: .489; border: .5rem solid #0b0c0f; border-radius: 2.6rem; box-shadow: 0 0 0 1.5px rgb(var(--fio) / .35), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); scrollbar-width: none; }
 /* Arquitetura: as linhas são medidas no navegador (detalhe.js) */
 .titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; }
 .mapa { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: clamp(3rem, 8vw, 7rem); margin-top: 1.4rem; padding: clamp(1.4rem, 3vw, 2.6rem); background: rgb(var(--fio) / .045); border-radius: clamp(1.2rem, 2.4vw, 2.1rem); }
@@ -369,8 +357,6 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .ficha { padding-bottom: 1.5rem; border-radius: 0; }
     .capa { grid-template-columns: 50% 25%; height: 13rem; aspect-ratio: auto; padding: 1.2rem 9% 0 6%; }
     .resumo, .decisoes { grid-template-columns: minmax(0, 1fr); }
-    .abas { margin-inline: 0; }
-    .telefone .abas { margin-inline: auto; }
 }
 @media (max-width: 760px) {
     .mapa { flex-direction: column; gap: 3.6rem; padding-inline: .7rem; }
