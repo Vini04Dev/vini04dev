@@ -113,6 +113,20 @@
                 <div class="trilho"><span>{{quando}}</span></div>
             </li>{{/trajetoria}}
         </ol>
+        <div class="saberes">
+            <div>
+                <h3>{{certificadosTitulo}}</h3>
+                <ul>{{#certificados}}
+                    <li><h4>{{nome}}</h4><p>{{texto}}</p></li>{{/certificados}}
+                </ul>
+            </div>
+            <div>
+                <h3>{{idiomasTitulo}}</h3>
+                <dl>{{#idiomas}}
+                    <div><dt>{{lingua}}</dt><dd>{{nivelLingua}}</dd></div>{{/idiomas}}
+                </dl>
+            </div>
+        </div>
     </section>
 
     <section class="secao contato" id="contato">

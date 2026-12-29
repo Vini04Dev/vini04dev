@@ -248,5 +248,39 @@
     }
   ],
   "contribuicoes": "contribuições no último ano",
-  "verGithub": "Ver meu GitHub"
+  "verGithub": "Ver meu GitHub",
+  "certificadosTitulo": "Certificados",
+  "certificados": [
+    {
+      "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
+      "texto": "NEESA/UFLA, membro, 60 horas, 2025"
+    },
+    {
+      "nome": "Mentoria Acadêmica I",
+      "texto": "UFLA, comissão organizadora, 12 horas, 2025"
+    },
+    {
+      "nome": "Oficina de Figma, da ideia ao protótipo",
+      "texto": "Congresso Unificado Paraíso, 4 horas, 2025"
+    },
+    {
+      "nome": "Carreira internacional e indústria automotiva",
+      "texto": "IEEE UFLA, ciclo de palestras, 2025"
+    },
+    {
+      "nome": "Rumo à internacionalização",
+      "texto": "UFLA, inglês para fins acadêmicos, 2025"
+    }
+  ],
+  "idiomasTitulo": "Idiomas",
+  "idiomas": [
+    {
+      "lingua": "Inglês",
+      "nivelLingua": "Proficiência avançada"
+    },
+    {
+      "lingua": "Português",
+      "nivelLingua": "Língua materna"
+    }
+  ]
 }

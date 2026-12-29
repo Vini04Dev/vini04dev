@@ -248,5 +248,39 @@
     }
   ],
   "contribuicoes": "contributions in the last year",
-  "verGithub": "See my GitHub"
+  "verGithub": "See my GitHub",
+  "certificadosTitulo": "Certificates",
+  "certificados": [
+    {
+      "nome": "Applied Software Engineering Study Group",
+      "texto": "NEESA/UFLA, member, 60 hours, 2025"
+    },
+    {
+      "nome": "Academic Mentoring I",
+      "texto": "UFLA, organizing committee, 12 hours, 2025"
+    },
+    {
+      "nome": "Figma workshop, from idea to prototype",
+      "texto": "Congresso Unificado Paraíso, 4 hours, 2025"
+    },
+    {
+      "nome": "International careers and the automotive industry",
+      "texto": "IEEE UFLA, talk series, 2025"
+    },
+    {
+      "nome": "Paths to internationalization",
+      "texto": "UFLA, English for academic purposes, 2025"
+    }
+  ],
+  "idiomasTitulo": "Languages",
+  "idiomas": [
+    {
+      "lingua": "English",
+      "nivelLingua": "Advanced proficiency"
+    },
+    {
+      "lingua": "Portuguese",
+      "nivelLingua": "Native"
+    }
+  ]
 }

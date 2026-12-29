@@ -170,6 +170,18 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .trajetoria li { grid-template-columns: 1fr; gap: .7rem; }
 }
 
+/* Certificados e idiomas */
+.saberes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem clamp(2rem, 8vw, 7rem); margin-top: clamp(4rem, 9vw, 7rem); }
+.saberes h3 { margin-bottom: 1.6rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.saberes ul { display: grid; gap: 1.3rem; padding: 0; list-style: none; }
+.saberes h4 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+.saberes p, .saberes dd { color: var(--suave); }
+.saberes p { font-size: 1rem; }
+.saberes dl { display: grid; gap: 1.6rem; }
+.saberes dt { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -.045em; }
+.saberes dd { margin: .3rem 0 0; }
+@media (max-width: 860px) { .saberes { grid-template-columns: 1fr; } }
+
 /* Contato */
 .contato { display: grid; justify-items: center; text-align: center; }
 .visita { width: clamp(8rem, 15vw, 12rem); aspect-ratio: 1; margin-bottom: 1rem; cursor: pointer; }
