@@ -306,8 +306,8 @@
       ],
       "links": [
         {
-          "rotulo": "See code",
-          "url": "https://github.com/Vini04Dev/carioca-acai"
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/carioca-acai-demo/"
         }
       ],
       "pontos": [
@@ -343,7 +343,7 @@
       "links": [
         {
           "rotulo": "Visit",
-          "url": ""
+          "url": "https://vini04dev.github.io/marcus-neto/"
         }
       ],
       "texto": "Corporate website developed for an entrepreneur’s personal brand.",
@@ -356,12 +356,16 @@
       "links": [
         {
           "rotulo": "Visit",
-          "url": ""
+          "url": "https://vini04dev.github.io/delgado-team/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/delgado-team"
         }
       ],
       "texto": "Landing page developed for a jiu-jitsu school in São Sebastião do Paraíso, Brazil.",
       "tecnicas": "three.js, JavaScript, HTML and CSS",
-      "alt": "School home page, with students on the mat"
+      "alt": "School home page, featuring its sensei"
     },
     {
       "nome": "Zé Store",
@@ -404,6 +408,10 @@
       "imagem": "saint-seiya",
       "links": [
         {
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/saint-seiya-rag/"
+        },
+        {
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/saint-seiya-rag"
         }
@@ -416,6 +424,10 @@
       "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "links": [
+        {
+          "rotulo": "Play",
+          "url": "https://vini04dev.github.io/flappy-hands/"
+        },
         {
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/flappy-hands"
