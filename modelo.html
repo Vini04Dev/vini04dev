@@ -11,8 +11,14 @@
 <link rel="apple-touch-icon" href="/img/icone-celular.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// A abertura cobre a página até tudo carregar. Trocar de idioma não repete, e sem resposta ela sai sozinha
+try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); delete sessionStorage.semAbertura; } catch {}
+setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'), 16000);
+</script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
 <link rel="stylesheet" href="/estilo.css">
+<script type="module" src="/js/abertura.js"></script>
 <script type="module" src="/js/topo.js"></script>
 <script type="module" src="/js/escrita.js"></script>
 <script type="module" src="/js/contato.js"></script>
@@ -22,8 +28,10 @@
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/janelas.js"></script>
 <script type="module" src="/js/trajetoria.js"></script>
+<script type="module" src="/js/github.js"></script>
 </head>
 <body>
+<div class="abertura" aria-hidden="true"><canvas></canvas><p>0</p></div>
 <a class="pular" href="#conteudo">{{pular}}</a>
 <header>
     <nav class="barra" aria-label="{{navegacao}}">
@@ -68,7 +76,7 @@
                         <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
                         <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
                     </div>
-                    <div class="placa"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></div>
+                    <div class="mostra {{forma}}">{{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}</div>
                 </article>{{/sistemas}}
                 <span class="poleiro"></span>
             </div>
@@ -80,12 +88,16 @@
                 <h4>{{nome}}</h4>
                 <p>{{texto}}</p>
                 <p class="tecnicas">{{tecnicas}}</p>
-                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>{{#espera}}
+                <p class="espera">{{item}}</p>{{/espera}}
             </article>{{/sites}}
             <span class="poleiro"></span>
         </div>
         <div class="github">
-            <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+            <div>
+                <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+                <p class="atualizado" data-vivo="{{aovivo}}">{{copiaDe}} {{dataGithub}}</p>
+            </div>
             <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
             <div class="calendario" aria-hidden="true"><div>{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}</div><div>{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div></div>
         </div>
@@ -119,7 +131,7 @@
             <div>
                 <h3>{{certificadosTitulo}}</h3>
                 <ul>{{#certificados}}
-                    <li><h4>{{nome}}</h4><p>{{texto}}</p></li>{{/certificados}}
+                    <li><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</li>{{/certificados}}
                 </ul>
             </div>
             <div>
@@ -144,7 +156,6 @@
 </main>
 <span class="poleiro canto"></span>
 <footer>
-    <span class="poleiro"></span>
     <p>Vinícius Santos<span>{{rodapeTexto}}</span></p>
     <ul>
         <li><a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a></li>
@@ -152,6 +163,8 @@
         <li><a href="https://orcid.org/0009-0005-3358-8255">ORCID</a></li>
         <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
     </ul>
+    <!-- O mascote pula para o lugar do V e completa a marca -->
+    <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>
 </footer>
 </body>
 </html>

@@ -14,8 +14,8 @@
     "soluções full stack",
     "APIs e back-end",
     "automações com IA",
-    "software bem arquitetado",
-    "IA que enxerga"
+    "sistemas do zero ao deploy",
+    "sites que ganham vida"
   ],
   "projetosTitulo": "Projetos",
   "pesquisaTitulo": "Pesquisa",
@@ -79,7 +79,7 @@
     }
   ],
   "contatoTitulo": "Vamos conversar?",
-  "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
+  "contatoTexto": "Tem uma pesquisa ou uma ideia? Me manda uma mensagem.",
   "copiar": "Copiar endereço",
   "copiado": "Copiado",
   "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
@@ -141,42 +141,86 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
-      "papel": "Feito por mim, do banco à interface",
+      "texto": "Quem vive de entrega nem sempre sabe quanto sobrou no fim do dia. O app junta ganhos, gastos, contas e cuidados com a moto, e mostra o saldo na hora.",
+      "papel": "Projeto próprio, do banco de dados à interface.",
       "tecnicas": "Next.js, React, TypeScript, Supabase",
-      "imagem": "nocorre",
+      "forma": "celulares",
+      "telas": [
+        {
+          "arquivo": "nocorre-relatorios",
+          "tipo": "celular esq"
+        },
+        {
+          "arquivo": "nocorre-moto",
+          "tipo": "celular dir"
+        },
+        {
+          "arquivo": "nocorre-saldo",
+          "tipo": "celular"
+        }
+      ],
       "links": []
     },
     {
       "nome": "CasualSoft",
-      "texto": "Controle de produção e estoque da CasualConfort, fábrica de calçados: fichas, pedidos, etiquetas e relatórios.",
-      "papel": "Em equipe, com atuação em produtos, fichas, pedidos e estoque",
+      "texto": "Numa fábrica de calçados, cada pedido vira fichas que passam por corte, pesponto, montagem e expedição. O sistema mostra em que setor cada uma está e o que há em estoque.",
+      "papel": "Em equipe, com atuação em produtos, fichas, pedidos, relatórios e estoque.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
-      "imagem": "casualsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "casualsoft-plano",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "casualsoft-fichas",
+          "tipo": "tela sobre"
+        }
+      ],
       "links": []
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Pedidos de auxílio atleta da prefeitura de São Sebastião do Paraíso, da solicitação à prestação de contas.",
-      "papel": "Em equipe, com atuação na autenticação e no cadastro do atleta",
+      "texto": "O atleta pede o auxílio da prefeitura pelo celular. A Secretaria de Esportes analisa, libera a verba e confere a prestação de contas no mesmo sistema.",
+      "papel": "Em equipe, com atuação na estrutura inicial, na autenticação e no cadastro do atleta.",
       "tecnicas": "JavaScript, Cloudflare, Supabase",
-      "imagem": "sesspsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "sesspsoft-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "sesspsoft-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Documentação",
+          "rotulo": "Ver documentação",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
-      "papel": "Feito por mim, junto com o cliente",
+      "texto": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido na hora e controla cardápio, horários e vendas em um painel.",
+      "papel": "Projeto próprio, da página de entrada à API. Versão de demonstração.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
-      "imagem": "carioca",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "carioca-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "carioca-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Código",
+          "rotulo": "Ver código",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
       ]
@@ -185,9 +229,35 @@
   "sitesTitulo": "Sites e protótipos",
   "sites": [
     {
+      "nome": "Marcus Neto",
+      "imagem": "marcus-neto",
+      "parada": "marcus-neto",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": ""
+        }
+      ],
+      "texto": "Site pessoal de um empreendedor digital, em três idiomas. As telas giram em 3D em volta do retrato e a rolagem mostra um site para cada profissão.",
+      "tecnicas": "HTML, CSS, JavaScript e Node.js, sem bibliotecas"
+    },
+    {
+      "nome": "Delgado Team",
+      "imagem": "delgado-team",
+      "parada": "delgado-team",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": ""
+        }
+      ],
+      "texto": "Site de uma escola de jiu-jitsu de Minas Gerais. Conforme a página rola, dois lutadores vão da pegada ao armlock.",
+      "tecnicas": "HTML, CSS, JavaScript e three.js"
+    },
+    {
       "nome": "Zé Store",
-      "texto": "Loja virtual com catálogo, filtros e carrinho, e cenas que andam com a rolagem.",
-      "tecnicas": "JavaScript, CSS",
+      "texto": "Roupas, eletrônicos e joias em uma loja só, com filtros, carrinho e cenas que se movem com a rolagem.",
+      "tecnicas": "HTML, CSS e JavaScript",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -203,8 +273,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra as fontes.",
-      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "texto": "Pergunte sobre Cavaleiros do Zodíaco. Ele procura nos documentos, escreve a resposta com um modelo que roda no próprio computador e mostra as fontes.",
+      "tecnicas": "Python, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -216,8 +286,8 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
-      "tecnicas": "Python, MediaPipe, pygame",
+      "texto": "Flappy Bird sem teclado. A webcam lê os gestos da mão e cada um vira um movimento no jogo.",
+      "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
       "links": [
@@ -233,24 +303,39 @@
   "certificadosTitulo": "Certificados",
   "certificados": [
     {
+      "nome": "AWS Academy Graduate, Cloud Architecting",
+      "texto": "Amazon Web Services Training and Certification, julho de 2026",
+      "links": [
+        {
+          "rotulo": "Ver credencial",
+          "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
+        }
+      ]
+    },
+    {
       "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
-      "texto": "NEESA/UFLA, membro, 60 horas, 2025"
+      "texto": "NEESA/UFLA, membro, 60 horas, 2025",
+      "links": []
     },
     {
       "nome": "Mentoria Acadêmica I",
-      "texto": "UFLA, comissão organizadora, 12 horas, 2025"
+      "texto": "UFLA, comissão organizadora, 12 horas, 2025",
+      "links": []
     },
     {
       "nome": "Oficina de Figma, da ideia ao protótipo",
-      "texto": "Congresso Unificado Paraíso, 4 horas, 2025"
+      "texto": "Congresso Unificado Paraíso, 4 horas, 2025",
+      "links": []
     },
     {
       "nome": "Carreira internacional e indústria automotiva",
-      "texto": "IEEE UFLA, ciclo de palestras, 2025"
+      "texto": "IEEE UFLA, ciclo de palestras, 2025",
+      "links": []
     },
     {
       "nome": "Rumo à internacionalização",
-      "texto": "UFLA, inglês para fins acadêmicos, 2025"
+      "texto": "UFLA, inglês para fins acadêmicos, 2025",
+      "links": []
     }
   ],
   "idiomasTitulo": "Idiomas",
@@ -264,5 +349,8 @@
       "nivelLingua": "Língua materna"
     }
   ],
-  "enviarEmail": "Enviar e-mail"
+  "enviarEmail": "Enviar e-mail",
+  "embreve": "No ar em breve",
+  "aovivo": "Ao vivo do GitHub, atualizado às",
+  "copiaDe": "Dados do GitHub de"
 }

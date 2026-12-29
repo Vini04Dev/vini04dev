@@ -7,6 +7,7 @@ alvo.textContent = palavras[0];
 alvo.classList.add('parada');
 
 async function escrever() {
+    while (document.documentElement.classList.contains('abrindo')) await espera(200);
     for (let i = 1; ; i = (i + 1) % palavras.length) {
         await espera(2400);
         while (document.hidden) await espera(500);

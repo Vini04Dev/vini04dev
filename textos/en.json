@@ -14,8 +14,8 @@
     "full stack products",
     "APIs and back ends",
     "AI automation",
-    "well-architected software",
-    "AI that can see"
+    "systems from zero to deploy",
+    "websites that come alive"
   ],
   "projetosTitulo": "Projects",
   "pesquisaTitulo": "Research",
@@ -79,7 +79,7 @@
     }
   ],
   "contatoTitulo": "Let's talk?",
-  "contatoTexto": "Got an internship, a research project or an idea? Send me a message.",
+  "contatoTexto": "Got a research project or an idea? Send me a message.",
   "copiar": "Copy address",
   "copiado": "Copied",
   "rodapeTexto": "Software Engineering at UFLA, Brazil",
@@ -141,42 +141,86 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Money tracking for delivery riders: earnings, expenses, bills and goals in a few taps.",
-      "papel": "Built on my own",
+      "texto": "Delivery riders often finish the day without knowing how much is left. The app brings together earnings, expenses, bills and motorcycle care, and shows the balance right away.",
+      "papel": "My own project, from database to interface.",
       "tecnicas": "Next.js, React, TypeScript, Supabase",
-      "imagem": "nocorre",
+      "forma": "celulares",
+      "telas": [
+        {
+          "arquivo": "nocorre-relatorios",
+          "tipo": "celular esq"
+        },
+        {
+          "arquivo": "nocorre-moto",
+          "tipo": "celular dir"
+        },
+        {
+          "arquivo": "nocorre-saldo",
+          "tipo": "celular"
+        }
+      ],
       "links": []
     },
     {
       "nome": "CasualSoft",
-      "texto": "Production and stock control for CasualConfort, a shoe factory: production sheets, orders, labels and reports.",
-      "papel": "Team project, in products, sheets, orders and stock",
+      "texto": "In a shoe factory, each order becomes production sheets that go through cutting, stitching, assembly and shipping. The system shows where each one is and what is in stock.",
+      "papel": "Team project. I work on products, sheets, orders, reports and stock.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
-      "imagem": "casualsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "casualsoft-plano",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "casualsoft-fichas",
+          "tipo": "tela sobre"
+        }
+      ],
       "links": []
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Athlete grant requests for the city of São Sebastião do Paraíso, from the application to the final report.",
-      "papel": "Team project, in sign-in and athlete registration",
+      "texto": "Athletes request a city grant from their phones. The Department of Sports reviews it, releases the money and checks the spending report in the same system.",
+      "papel": "Team project. I worked on the initial structure, sign-in and athlete registration.",
       "tecnicas": "JavaScript, Cloudflare, Supabase",
-      "imagem": "sesspsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "sesspsoft-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "sesspsoft-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Documents",
+          "rotulo": "See documents",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Website, digital menu and order dashboard for an açaí shop, from the customer's phone to the owner's screen.",
-      "papel": "Built on my own, with a client",
+      "texto": "Customers build their açaí on their phone and follow the order. The owner receives it instantly and manages menu, opening hours and sales from a dashboard.",
+      "papel": "My own project, from landing page to API. Demo version.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
-      "imagem": "carioca",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "carioca-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "carioca-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Code",
+          "rotulo": "See code",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
       ]
@@ -185,9 +229,35 @@
   "sitesTitulo": "Sites and prototypes",
   "sites": [
     {
+      "nome": "Marcus Neto",
+      "imagem": "marcus-neto",
+      "parada": "marcus-neto",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": ""
+        }
+      ],
+      "texto": "Personal website of a digital entrepreneur, in three languages. Screens orbit the portrait in 3D and scrolling reveals a website for each profession.",
+      "tecnicas": "HTML, CSS, JavaScript and Node.js, no libraries"
+    },
+    {
+      "nome": "Delgado Team",
+      "imagem": "delgado-team",
+      "parada": "delgado-team",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": ""
+        }
+      ],
+      "texto": "Website of a jiu-jitsu school in Minas Gerais, Brazil. As the page scrolls, two fighters go from the first grip to the armlock.",
+      "tecnicas": "HTML, CSS, JavaScript and three.js"
+    },
+    {
       "nome": "Zé Store",
-      "texto": "Online store with catalog, filters and cart, and scenes that move with the scroll.",
-      "tecnicas": "JavaScript, CSS",
+      "texto": "Clothes, electronics and jewelry in one store, with filters, a cart and scenes that move with the scroll.",
+      "tecnicas": "HTML, CSS and JavaScript",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -203,8 +273,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Answers questions about Saint Seiya with a small model that runs on your own computer, and shows its sources.",
-      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "texto": "Ask about Saint Seiya. It searches the documents, writes the answer with a model that runs on your own computer and shows its sources.",
+      "tecnicas": "Python, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -216,8 +286,8 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird played with your hand in front of the webcam: each gesture is a move.",
-      "tecnicas": "Python, MediaPipe, pygame",
+      "texto": "Flappy Bird without a keyboard. The webcam reads your hand gestures and each one becomes a move in the game.",
+      "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
       "links": [
@@ -233,24 +303,39 @@
   "certificadosTitulo": "Certificates",
   "certificados": [
     {
+      "nome": "AWS Academy Graduate, Cloud Architecting",
+      "texto": "Amazon Web Services Training and Certification, July 2026",
+      "links": [
+        {
+          "rotulo": "See credential",
+          "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
+        }
+      ]
+    },
+    {
       "nome": "Applied Software Engineering Study Group",
-      "texto": "NEESA/UFLA, member, 60 hours, 2025"
+      "texto": "NEESA/UFLA, member, 60 hours, 2025",
+      "links": []
     },
     {
       "nome": "Academic Mentoring I",
-      "texto": "UFLA, organizing committee, 12 hours, 2025"
+      "texto": "UFLA, organizing committee, 12 hours, 2025",
+      "links": []
     },
     {
       "nome": "Figma workshop, from idea to prototype",
-      "texto": "Congresso Unificado Paraíso, 4 hours, 2025"
+      "texto": "Congresso Unificado Paraíso, 4 hours, 2025",
+      "links": []
     },
     {
       "nome": "International careers and the automotive industry",
-      "texto": "IEEE UFLA, talk series, 2025"
+      "texto": "IEEE UFLA, talk series, 2025",
+      "links": []
     },
     {
       "nome": "Paths to internationalization",
-      "texto": "UFLA, English for academic purposes, 2025"
+      "texto": "UFLA, English for academic purposes, 2025",
+      "links": []
     }
   ],
   "idiomasTitulo": "Languages",
@@ -264,5 +349,8 @@
       "nivelLingua": "Native"
     }
   ],
-  "enviarEmail": "Send an email"
+  "enviarEmail": "Send an email",
+  "embreve": "Coming soon",
+  "aovivo": "Live from GitHub, updated at",
+  "copiaDe": "GitHub data from"
 }

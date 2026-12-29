@@ -3,7 +3,8 @@ import { criarMascote } from './mascote.js';
 // O mascote acompanha a leitura: cada seção tem um poleiro e ele pula para o que está na tela.
 // Entre um poleiro e outro, espera no canto.
 const canvas = document.querySelector('.mascote'), canto = document.querySelector('.canto');
-const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')];
+const assinatura = document.querySelector('.assinatura .poleiro');
+const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')].filter(p => p !== assinatura);
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const mascote = criarMascote(canvas);
 let aqui = canvas.parentElement, pulando = null;
@@ -30,18 +31,26 @@ function pular(para) {
 }
 function olhar() {
     if (pulando) return;
+    // No fim da página, ele completa a marca
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) {
+        if (aqui !== assinatura) pular(assinatura);
+        return;
+    }
     if (aqui !== canto && longe(aqui) < .96) return;
     const perto = poleiros.map(p => [longe(p), p]).sort((a, b) => a[0] - b[0])[0];
     const destino = perto[0] < .9 ? perto[1] : canto;
     if (destino !== aqui) pular(destino);
 }
-if (mascote) {
+// Na abertura ele espera a vez dele; quem chama é abertura.js
+export function acompanhar() {
+    if (!mascote) return;
     addEventListener('scroll', olhar, { passive: true });
     addEventListener('resize', olhar);
     // Quando a placa da frente cai, ele salta para não cair junto
     document.querySelector('.cena').addEventListener('troca', () => {
         if (calmo || pulando || !aqui.closest('.cena')) return;
-        canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = mascote.pousar;
+        canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = () => mascote.pousar();
     });
     olhar();
 }
+if (!document.documentElement.classList.contains('abrindo')) acompanhar();

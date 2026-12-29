@@ -27,4 +27,5 @@ addEventListener('resize', () => marcar(atual));
 // Trocar de idioma mantém a pessoa na mesma seção
 document.querySelector('.idioma').addEventListener('click', e => {
     if (atual) e.currentTarget.hash = atual.hash;
+    try { sessionStorage.semAbertura = 1; } catch {}
 });
