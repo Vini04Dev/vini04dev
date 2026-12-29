@@ -1,7 +1,7 @@
 // Monta as páginas em inglês e português: modelo.html + textos/*.json -> publico/
 // node gerar.mjs gera uma vez; com --servir, gera a cada visita em http://localhost:5095
 // Com --base=pasta, os endereços apontam para uma pasta do domínio, como no GitHub Pages
-import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,6 +54,8 @@ function mudarBase(base) {
     }
 }
 
+// Começa do zero, para um arquivo tirado do site não continuar publicado
+rmSync(publico, { recursive: true, force: true });
 gerar();
 const base = process.argv.find(a => a.startsWith('--base='))?.slice(7);
 if (base) mudarBase(base);
