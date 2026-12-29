@@ -400,6 +400,7 @@
   ],
   "porDentroTitulo": "Por dentro dos sistemas",
   "carrossel": "Carrossel dos sistemas",
+  "arraste": "Arraste ou toque em um ícone",
   "verPorDentro": "Ver por dentro",
   "fecharDetalhe": "Fechar",
   "minhaParte": "Minha parte",
@@ -1019,7 +1020,5 @@
   "repositoriosPublicos": "repositórios públicos",
   "diasAtivos": "dias com contribuições",
   "diasSeguidos": "dias seguidos, a maior sequência",
-  "maisUsadas": "linguagens mais usadas",
-  "anterior": "Sistema anterior",
-  "seguinte": "Próximo sistema"
+  "maisUsadas": "linguagens mais usadas"
 }

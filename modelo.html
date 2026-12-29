@@ -116,21 +116,19 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
         </div>
         <div class="por-dentro" role="group" aria-roledescription="{{carrossel}}" aria-label="{{porDentroTitulo}}">
             <h3>{{porDentroTitulo}}<span class="poleiro"></span></h3>
-            <div class="anel"><div class="roda">{{#porDentro}}
-                <button type="button" class="placa" data-id="{{id}}" aria-label="{{verPorDentro}}: {{nome}}"><img src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" loading="lazy" draggable="false"></button>{{/porDentro}}
-            </div></div>
-            <div class="legendas">
-                <button type="button" class="seta" aria-label="{{anterior}}"></button>
-                <div aria-live="polite">{{#porDentro}}
-                    <div class="legenda">
-                        <p>{{situacao}}</p>
-                        <h4>{{nome}}</h4>
-                        <p>{{frase}}</p>
-                        <a class="botao cheio" href="#{{id}}">{{verPorDentro}}</a>
-                    </div>{{/porDentro}}
-                </div>
-                <button type="button" class="seta" aria-label="{{seguinte}}"></button>
+            <div class="anel">
+                <canvas aria-hidden="true"></canvas>{{#porDentro}}
+                <button type="button" class="placa" data-id="{{id}}" aria-label="{{verPorDentro}}: {{nome}}"><img src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" draggable="false"></button>{{/porDentro}}
             </div>
+            <div class="legendas" aria-live="polite">{{#porDentro}}
+                <div class="legenda">
+                    <p>{{situacao}}</p>
+                    <h4>{{nome}}</h4>
+                    <p>{{frase}}</p>
+                    <a class="botao cheio" href="#{{id}}">{{verPorDentro}}</a>
+                </div>{{/porDentro}}
+            </div>
+            <p class="arraste">{{arraste}}</p>
         </div>
         <div class="github">
             <div>

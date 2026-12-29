@@ -400,6 +400,7 @@
   ],
   "porDentroTitulo": "Inside the systems",
   "carrossel": "Systems carousel",
+  "arraste": "Drag or tap an icon",
   "verPorDentro": "Look inside",
   "fecharDetalhe": "Close",
   "minhaParte": "My role",
@@ -1019,7 +1020,5 @@
   "repositoriosPublicos": "public repositories",
   "diasAtivos": "days with contributions",
   "diasSeguidos": "days in a row, the longest streak",
-  "maisUsadas": "most used languages",
-  "anterior": "Previous system",
-  "seguinte": "Next system"
+  "maisUsadas": "most used languages"
 }

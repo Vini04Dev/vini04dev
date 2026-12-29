@@ -1,6 +1,6 @@
 // O detalhe de cada sistema. Cada um tem endereço próprio (#no-corre), e o voltar do navegador fecha
 import { calmo } from './calmo.js';
-import { placaDe, trazer } from './carrossel.js';
+import { iconeDe, placaDe, trazer } from './carrossel.js';
 
 const raiz = document.documentElement, detalhes = [...document.querySelectorAll('.detalhe')];
 const pedido = () => detalhes.find(d => '#' + d.id === location.hash);
@@ -96,6 +96,8 @@ function fechar() {
 async function trocar(mudar, de, para) {
     if (calmo || !document.startViewTransition) return mudar();
     raiz.classList.add('abrindo-detalhe');
+    // O ícone do carrossel é desenhado no canvas; na passagem quem aparece é a imagem
+    for (const el of [de, para]) if (el) el.style.visibility = 'visible';
     if (de) de.style.viewTransitionName = 'sistema';
     const passagem = document.startViewTransition(() => {
         if (de) de.style.viewTransitionName = '';
@@ -104,6 +106,7 @@ async function trocar(mudar, de, para) {
     });
     try { await passagem.finished; } catch { /* outra troca começou antes */ }
     if (para) para.style.viewTransitionName = '';
+    for (const el of [de, para]) if (el) el.style.visibility = '';
     if (!document.querySelector(':active-view-transition')) raiz.classList.remove('abrindo-detalhe');
 }
 function atualizar() {
@@ -112,8 +115,7 @@ function atualizar() {
     aberto = novo ?? null;
     const capa = d => d.querySelector('.capa'), visivel = velho && velho.scrollTop < capa(velho).offsetHeight ? capa(velho) : null;
     if (novo) {
-        const placa = velho ? visivel : placaDe(novo.id).querySelector('img:last-child');
-        capa(novo).loading = 'eager';
+        const placa = velho ? visivel : iconeDe(novo.id);
         const mudar = () => {
             velho?.close();
             novo.showModal();
@@ -121,10 +123,11 @@ function atualizar() {
             novo.querySelector('h2').focus({ preventScroll: true });
             trazer(novo.id, true);
         };
-        capa(novo).decode().catch(() => {}).then(() => { if (aberto === novo) trocar(mudar, placa, capa(novo)); });
+        const imagens = [...capa(novo).querySelectorAll('img')].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); });
+        Promise.all(imagens).then(() => { if (aberto === novo) trocar(mudar, placa, capa(novo)); });
     } else {
         const placa = placaDe(velho.id);
-        trocar(() => { velho.close(); placa.focus({ preventScroll: true }); }, visivel, placa.querySelector('img:last-child'));
+        trocar(() => { velho.close(); placa.focus({ preventScroll: true }); }, visivel, iconeDe(velho.id));
     }
 }
 // Os links para um detalhe trocam só o endereço; a página não rola

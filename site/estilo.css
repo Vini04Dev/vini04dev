@@ -258,36 +258,31 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (max-width: 860px) { .area { grid-template-columns: 1fr; } .area p { min-height: 1.5em; } }
 
 /* Por dentro dos sistemas: um anel de ícones com espessura de verdade, que gira com a mão */
-.por-dentro { --lado: min(clamp(11rem, 21vw, 18.5rem), 33svh); --raio: clamp(11.5rem, 33vw, 31rem); margin-top: clamp(5rem, 11vw, 9rem); text-align: center; }
+.por-dentro { --lado: min(clamp(10.5rem, 19vw, 16rem), 32svh); margin-top: clamp(5rem, 11vw, 9rem); text-align: center; }
 .por-dentro h3 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.045em; }
 .por-dentro h3 .poleiro { width: 1.7em; margin: -1.5em 0 -.28em .12em; }
-.anel { position: relative; height: calc(var(--lado) * 1.42); margin-top: clamp(1rem, 3vw, 2rem); perspective: 90rem; perspective-origin: 50% 20%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.roda { position: absolute; inset: 0; transform-style: preserve-3d; }
+.anel { position: relative; overflow: clip; height: calc(var(--lado) * 1.6); margin-top: clamp(.5rem, 2vw, 1.5rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.anel canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .anel.puxando { cursor: grabbing; }
 .anel.puxando .placa { pointer-events: none; }
-.placa { position: absolute; top: 9%; left: calc(50% - var(--lado) / 2); width: var(--lado); height: var(--lado); padding: 0; background: none; border: 0; border-radius: 27%; cursor: pointer; transform-style: preserve-3d; transform: translate3d(calc(var(--sen, 0) * var(--raio)), 0, calc(var(--fundo-do-anel, 0) * var(--raio) * -1.15)) rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg)); will-change: transform; }
-.placa img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.placa .borda { transform: translateZ(calc(var(--k) * -.2rem)); }
-.placa::after { content: ''; position: absolute; inset: 100% -6% auto; height: 26%; margin-top: 7%; background: radial-gradient(closest-side, rgb(0 0 0 / calc(var(--sombra) * .75)), transparent); }
-.legendas { display: grid; grid-template-columns: auto minmax(0, 34rem) auto; align-items: center; justify-content: center; gap: 1.5rem; margin-top: .5rem; }
-.legendas > div { display: grid; }
+.placa { position: absolute; top: calc(50% - var(--lado) / 2); left: calc(50% - var(--lado) / 2); width: var(--lado); height: var(--lado); padding: 0; background: none; border: 0; border-radius: 27%; cursor: pointer; transform: translateX(var(--x, 0)) scale(var(--e, 1)); }
+.placa img { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* Quem aparece é o desenho do canvas; os botões ficam por baixo, para o toque e o teclado */
+.com-lente .placa img { visibility: hidden; }
+.anel:not(.com-lente) { -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.legendas { display: grid; }
 .legenda { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 .8rem; transition: opacity .18s, translate .18s, visibility 0s .18s; }
 .legenda.atual { visibility: visible; opacity: 1; translate: 0; transition: opacity .4s .1s, translate .55s .1s cubic-bezier(.2, 1.4, .4, 1); }
 .legenda h4 { margin-block: .1rem .3rem; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
-.legenda p { color: var(--suave); }
+.legenda p, .arraste { color: var(--suave); }
 .legenda .botao { margin-top: 1.5rem; }
-.seta, .fechar { display: grid; flex: none; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0; color: var(--tinta); background: var(--leitoso); border: 0; border-radius: 50%; box-shadow: inset 0 1.5px 1px rgb(255 255 255 / var(--quina)), inset 0 0 0 1px rgb(var(--fio) / .12); cursor: pointer; transition: scale .45s cubic-bezier(.2, 2.2, .4, 1); }
-.seta:active, .fechar:active { scale: .88; }
-.seta::before { content: ''; width: .7rem; height: .7rem; border: solid currentColor; border-width: 0 0 2.5px 2.5px; border-radius: 2px; rotate: 45deg; translate: .15rem 0; }
-.seta:last-child::before { rotate: 225deg; translate: -.15rem 0; }
-@media (hover: hover) { .seta:hover, .fechar:hover { scale: 1.1; } }
-/* Na chegada o anel dá uma volta e as placas se abrem. --s vai de 0 a 1 */
-.funda .anel { transform: perspective(90rem) translateY(calc((1 - var(--s, 1)) * 9rem)) scale(calc(.62 + var(--s, 1) * .38)); opacity: calc(var(--s, 1) * 1.8); }
+.arraste { margin-top: 1.5rem; font-size: 1rem; }
+.fechar { display: grid; flex: none; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0; color: var(--tinta); border: 0; border-radius: 50%; box-shadow: inset 0 1.5px 1px rgb(255 255 255 / var(--quina)), inset 0 0 0 1px rgb(var(--fio) / .12); cursor: pointer; transition: scale .45s cubic-bezier(.2, 2.2, .4, 1); }
+.fechar:active { scale: .88; }
+@media (hover: hover) { .fechar:hover { scale: 1.1; } }
+.funda .anel { transform: translateY(calc((1 - var(--s, 1)) * 6rem)) scale(calc(.8 + var(--s, 1) * .2)); opacity: calc(var(--s, 1) * 1.8); }
 @media (max-width: 760px) {
-    .legendas { grid-template-columns: auto 1fr auto; gap: .4rem; }
-    .legendas > div { grid-area: 1 / 1 / 2 / 4; padding-inline: .5rem; }
-    .seta { z-index: 1; grid-area: 1 / 1; align-self: end; }
-    .seta:last-child { grid-column: 3; }
+    .anel { margin-inline: -1.5rem; }
     .por-dentro h3 .poleiro { display: block; width: 4.2rem; margin: 0 auto .2rem; }
 }
 
