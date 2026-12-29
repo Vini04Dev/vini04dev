@@ -1,7 +1,7 @@
 // A rolagem conduz tudo: a seda do topo cai, a câmera mergulha no corredor dos sistemas, para em cada um
 // enquanto ele se abre em camadas e, no fim, segue até os sites
 import { calmo } from './calmo.js';
-import { criarMundo } from './mundo.js';
+import { criarMundo, RUMOS } from './mundo.js';
 import { suave } from './malhas.js';
 import { ir } from './salto.js';
 
@@ -9,32 +9,38 @@ const topo = document.querySelector('.topo'), cena = document.querySelector('.ce
 const itens = [...palco.querySelectorAll('article')], n = itens.length, passos = document.createElement('div');
 const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem), (min-height: 43rem)');
 const canvas = document.createElement('canvas'), mundo = calmo ? null : criarMundo(canvas, itens);
-// Em telas: o mergulho e o tempo de cada projeto
-const MERGULHO = 1.15, CADA = 1.25, FIM = MERGULHO + n * CADA + .3;
+// Em telas: a queda da seda, o mergulho inteiro (o título fica um tempo sozinho antes dos aparelhos) e cada projeto
+const QUEDA = 1.15, MERGULHO = 2.3, CADA = 1.45, FIM = MERGULHO + n * CADA + .3;
 const cursor = { x: 0, y: 0, ax: 0, ay: 0 }, temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
 let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro(), lento = 0, alivios = 0;
 
 function posicionar(tela) {
-    const q = Math.max(0, Math.min(1, tela / MERGULHO)), p = Math.max(0, Math.min(n - .001, (tela - MERGULHO) / CADA));
+    const q = Math.max(0, Math.min(1, tela / QUEDA)), m = Math.max(0, Math.min(1, (tela - 1.32) / (MERGULHO - 1.32))), p = Math.max(0, Math.min(n - .001, (tela - MERGULHO) / CADA));
     const i = Math.floor(p), f = p - i;
-    const aberto = suave(f, .14, .36) * (1 - suave(f, .58, .74));
+    const aberto = suave(f, .12, .32) * (1 - suave(f, .52, .66));
     // Depois do último projeto a câmera segue em frente, para onde estão os sites
-    const viagem = Math.max(0, Math.min(1, (f - .66) / .34));
-    const onde = q < 1 ? -((1 - q) ** 1.4) : i + viagem, texto = q < 1 ? onde * 7 : i + suave(viagem, 0, .9);
+    const viagem = Math.max(0, Math.min(1, (f - .6) / .4));
+    const onde = m < 1 ? -1.6 * (1 - m) ** 1.4 : i + viagem, texto = m < 1 ? onde * 4 : i + suave(viagem, 0, .9);
 
     topo.style.setProperty('--q', q.toFixed(4));
     topo.classList.toggle('passou', q >= .8);
     // O mascote só pousa onde já dá para ver, então é avisado quando isso muda
-    if (topo.classList.contains('fora') !== q > .22 || palco.classList.contains('fora') !== q < .86) {
+    if (topo.classList.contains('fora') !== q > .22 || palco.classList.contains('fora') !== m < .86) {
         topo.classList.toggle('fora', q > .22);
-        palco.classList.toggle('fora', q < .86);
+        palco.classList.toggle('fora', m < .86);
         cena.dispatchEvent(new Event('palco'));
     }
-    palco.style.setProperty('--q', q.toFixed(4));
+    palco.style.setProperty('--m', m.toFixed(4));
+    palco.style.setProperty('--vem', suave(tela, .3, .85).toFixed(4));
+    palco.style.setProperty('--vai', suave(tela, 1.15, 1.48).toFixed(4));
     palco.style.setProperty('--a', aberto.toFixed(4));
     palco.style.setProperty('--w', (i === n - 1 ? Math.min(1, viagem * 2) : Math.sin(viagem * Math.PI)).toFixed(4));
     itens.forEach((item, j) => {
-        item.style.setProperty('--d', (j - texto).toFixed(4));
+        // O texto acompanha a câmera: entra pelo lado de onde o projeto vem e sai pelo oposto
+        const d = Math.max(-1, Math.min(1, j - texto)), [dx, dy] = RUMOS[d > 0 ? j - 1 : j] ?? [0, 1];
+        item.style.setProperty('--d', d.toFixed(4));
+        item.style.setProperty('--dx', (d * dx).toFixed(4));
+        item.style.setProperty('--dy', (d * dy).toFixed(4));
         item.style.setProperty('--a', j === i ? aberto.toFixed(4) : 0);
         item.classList.toggle('longe', Math.abs(j - texto) > .4);
     });
@@ -78,7 +84,7 @@ const inicio = () => scrollY + cena.getBoundingClientRect().top;
 const irPara = j => ir(alturaDoSistema(j));
 // Onde parar para ver um projeto, e qual está à frente agora. Sem o 3D, a lista é comum e não há resposta
 export const alturaDoSistema = j => viva ? inicio() + (MERGULHO + (j + .06) * CADA) * innerHeight : null;
-export const sistemaNaTela = () => viva && alvo() > .9 && alvo() < FIM - .6 ? frente : -1;
+export const sistemaNaTela = () => viva && alvo() > MERGULHO - .25 && alvo() < FIM - .6 ? frente : -1;
 const medir = () => mundo.medir(palco.getBoundingClientRect(), itens[0].querySelector('.mostra').getBoundingClientRect());
 function montar() {
     viva = cabe.matches && mundo !== null;

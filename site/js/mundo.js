@@ -3,6 +3,8 @@
 import { criarPrograma, ESTUDIO, esticar, girar, mover, placa, suave, vezes } from './malhas.js';
 
 const LARGO = 3.2, CHAO = -1.36, PASSO = 13, DESVIO = 4.6;
+// De onde vem cada projeto em relação ao anterior: da direita, de baixo, de cima
+export const RUMOS = [[1, 0], [0, 1], [0, -1]];
 const CORPO = 0, TELA = 1, VIDRO = 2, FIO = 3, POCA = 4;
 
 const VERTICE = `
@@ -20,7 +22,7 @@ in vec3 mundo, normal, local;
 uniform sampler2D imagem;
 uniform vec3 olho, medida;
 uniform int tipo;
-uniform float raio, espelho, forca, tempo, nevoa;
+uniform float raio, espelho, forca, tempo, nevoa, chao;
 out vec4 saida;
 void main() {
     vec3 n = normalize(normal), v = normalize(olho - mundo), r = reflect(-v, n);
@@ -60,7 +62,8 @@ void main() {
         a = roda * mix(.55, .5, claro) * forca + (acaso(gl_FragCoord.xy) - .5) * .012 * step(.002, roda);
     }
     // O reflexo some conforme se afasta do chão; a distância apaga tudo no fundo da página
-    if (espelho > 0.) a *= .34 * espelho * exp(-max(0., ${CHAO.toFixed(2)} - mundo.y) * 1.25);
+    if (espelho > 0.) a *= .34 * espelho * exp(-max(0., chao - mundo.y) * 1.25);
+    if (tipo <= ${TELA}) a *= forca;
     a = max(a, 0.) * (1. - smoothstep(14., nevoa, longe));
     a *= smoothstep(.9, 2.4, longe);
     cor = pow(1. - exp(-cor * 1.25), vec3(1. / 2.2));
@@ -73,10 +76,10 @@ function arrumar(img, celulares) {
     const { classList: c } = img, forma = img.naturalHeight / img.naturalWidth;
     const lugar = { x: 0, y: 0, z: 0, gira: 0, l: LARGO, de: [-1.4, .5, -3.2] };
     if (celulares) {
-        lugar.l = .94;
+        lugar.l = .82; lugar.y = .1;
         lugar.de = [0, -.5, 3.4];
-        if (c.contains('esq')) Object.assign(lugar, { x: -.86, y: -.1, z: -.34, gira: 8, de: [-3.4, .7, 1.2] });
-        if (c.contains('dir')) Object.assign(lugar, { x: .86, y: -.1, z: -.34, gira: -8, de: [3.4, 1, -1.6] });
+        if (c.contains('esq')) Object.assign(lugar, { x: -.76, y: 0, z: -.34, gira: 8, de: [-3.4, .7, 1.2] });
+        if (c.contains('dir')) Object.assign(lugar, { x: .76, y: 0, z: -.34, gira: -8, de: [3.4, 1, -1.6] });
     } else if (c.contains('sobre')) Object.assign(lugar, { l: 1.92, x: .78, y: -.72, z: .55, de: [2.6, 1.2, 2.6] });
     else if (c.contains('celular')) Object.assign(lugar, { l: .72, x: 1.2, y: -.6, z: .6, de: [2.4, 1.6, 2.8] });
     lugar.a = lugar.l * forma;
@@ -179,9 +182,18 @@ export function criarMundo(canvas, itens) {
         const perto = .3, fim = 80;
         const lente = new Float32Array([S, 0, 0, 0, 0, S * caixa.L / caixa.A, 0, 0, -caixa.x, -caixa.y, -(fim + perto) / (fim - perto), -1, 0, 0, -2 * fim * perto / (fim - perto), 0]);
         const queda = suave(-onde, 0, 1), i = Math.floor(Math.max(0, onde)), entre = suave(onde - i), anda = onde < 0 ? onde : i + entre;
-        // Entre dois projetos a câmera sobe um pouco e vira para o próximo
-        const arco = onde < 0 ? 0 : Math.sin(entre * Math.PI), z = -anda * PASSO + C, x = Math.max(0, anda) * DESVIO + mx * .55, y = queda * 4.2 + arco * .75 + my * -.3;
-        const vista = vezes(girar('z', arco * -2.2), vezes(girar('x', queda * 13 + arco * 3 + my * -1.2), vezes(girar('y', arco * 11 + mx * 3.2), mover(-x, -y, -z))));
+        // Os projetos ficam um fora da vista do outro, qualquer que seja o formato da tela; do último a câmera segue em frente
+        const largura = LARGO * caixa.L / caixa.l, altura = largura * caixa.A / caixa.L, lugares = [[0, 0, 0]], fundo = (C + 3) / C;
+        for (const [dx, dy] of RUMOS.slice(0, grupos.length - 1)) {
+            const [px, py, pz] = lugares.at(-1);
+            lugares.push([px + dx * (largura / 2 * (1 - caixa.x) * fundo + 2.4), py - dy * (altura / 2 * (1 + dy * caixa.y) * fundo + 2.4), pz - 3]);
+        }
+        const ultimo = lugares.at(-1), daqui = lugares[i];
+        const depois = lugares[i + 1] ?? [ultimo[0] + DESVIO, ultimo[1], ultimo[2] - PASSO], rumo = RUMOS[i] ?? [.4, 0];
+        const [cx, cy, cz] = onde < 0 ? [0, 0, -onde * PASSO] : daqui.map((v, k) => v + (depois[k] - v) * entre);
+        // No caminho a câmera recua um pouco e se inclina para o lado aonde vai
+        const arco = onde < 0 ? 0 : Math.sin(entre * Math.PI), z = cz + C + arco * 1.4, x = cx + mx * .55, y = cy + queda * 4.2 + my * -.3;
+        const vista = vezes(girar('z', arco * rumo[0] * -2.2), vezes(girar('x', queda * 13 + arco * rumo[1] * 9 + my * -1.2), vezes(girar('y', arco * rumo[0] * 11 + mx * 3.2), mover(-x, -y, -z))));
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         if (!mundo.pronto) return;
@@ -193,29 +205,36 @@ export function criarMundo(canvas, itens) {
         gl.uniform1f(u.nevoa, em ? 21 : 27);
         gl.uniform1f(u.luz, Math.sin(anda * 2.1 + aberto * 1.3) * .34 + mx * .22);
 
-        const ordem = grupos.map((_, j) => j).filter(j => j > anda - 1.02 && j < anda + 2.1).sort((a, b) => b - a);
+        const ordem = grupos.map((_, j) => j).filter(j => j > anda - 1.02 && j < anda + (onde < 0 ? 2.1 : 1.02)).sort((a, b) => b - a);
         const poses = new Map(ordem.map(j => {
             const a = j === frente ? aberto : 0, junta = 1 - suave(1 - Math.max(0, j - anda) * 1.15, 0, 1);
             const boia = Math.sin(tempo * .8 + j) * .018 * (1 - a);
-            return [j, { a, junta, base: [[mover(j * DESVIO, boia + a * .1, -j * PASSO), girar('x', -(3 + a * 51)), girar('y', -14 * (1 - a) - 10 * junta), girar('z', -1 + a * 30 - mx * a * 9), esticar(1 - a * .3)]].map(m => m.reduce(vezes))[0] }];
+            const [px, py, pz] = lugares[j];
+            // Visto muito de cima ou de baixo, o chão some
+            const presente = onde < 0 || j === frente ? 1 - suave(entre, .8, 1) * (j < lugares.length - 1) : suave(entre, 0, .1);
+            return [j, { a, junta, presente, chao: py + CHAO, rente: Math.max(0, 1 - Math.abs(cy - py) / 1.8), base: [[mover(px, py + boia + a * .1, pz), girar('x', -(3 + a * 51)), girar('y', -14 * (1 - a) - 10 * junta), girar('z', -1 + a * 30 - mx * a * 9), esticar(1 - a * .3)]].map(m => m.reduce(vezes))[0] }];
         }));
         const aparelhos = (j, espelhar) => {
-            const { a, junta, base } = poses.get(j);
+            const { a, junta, base, presente: forca } = poses.get(j);
             grupos[j].telas.forEach((t, k) => {
                 const solto = junta * junta, vai = c => t.de[c] * solto;
                 const lugar = [base, mover(t.x + vai(0), t.y + vai(1), t.z * (1 - a * .4) + vai(2) + a * (1.02 + k * .05)), girar('y', solto * (t.l > 2 ? 14 : t.x >= 0 ? -38 : 38)), girar('z', t.gira + solto * 12 + Math.sin(tempo * .7 + k * 2) * .5 * (1 - a))].reduce(vezes);
                 const m = espelhar ? vezes(espelhar, lugar) : lugar;
-                usar(t.corpo, CORPO, m);
-                usar(t.vista, TELA, vezes(m, mover(0, 0, t.fundo / 2 + .003)), { imagem: t.imagem });
+                usar(t.corpo, CORPO, m, { forca });
+                usar(t.vista, TELA, vezes(m, mover(0, 0, t.fundo / 2 + .003)), { imagem: t.imagem, forca });
             });
         };
         // Primeiro o chão: a poça de luz e o reflexo. Depois os aparelhos, e por fim o vidro, de trás para a frente
         gl.disable(gl.DEPTH_TEST);
-        for (const j of ordem) usar(poca, POCA, [mover(j * DESVIO, CHAO, -j * PASSO), girar('x', -90), esticar(11, 6.5, 1)].reduce(vezes), { forca: 1 - poses.get(j).a * .5 });
+        for (const j of ordem) usar(poca, POCA, [mover(lugares[j][0], poses.get(j).chao, lugares[j][2]), girar('x', -90), esticar(11, 6.5, 1)].reduce(vezes), { forca: (1 - poses.get(j).a * .5) * poses.get(j).rente * poses.get(j).presente });
         gl.enable(gl.DEPTH_TEST);
-        const espelhar = vezes(mover(0, CHAO * 2, 0), esticar(1, -1, 1));
-        gl.uniform1f(u.espelho, em ? .4 : 1);
-        for (const j of ordem) if (poses.get(j).a < .5) aparelhos(j, espelhar);
+        for (const j of ordem) {
+            const { a, chao, rente } = poses.get(j);
+            if (a >= .5 || rente < .01) continue;
+            gl.uniform1f(u.chao, chao);
+            gl.uniform1f(u.espelho, (em ? .4 : 1) * rente);
+            aparelhos(j, vezes(mover(0, chao * 2, 0), esticar(1, -1, 1)));
+        }
         gl.uniform1f(u.espelho, 0);
         gl.clear(gl.DEPTH_BUFFER_BIT);
         for (const j of ordem) aparelhos(j);

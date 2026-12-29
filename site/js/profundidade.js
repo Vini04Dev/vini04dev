@@ -6,7 +6,7 @@ import { criarMiniatura } from './miniaturas.js';
 
 const raiz = document.documentElement;
 const cartas = [...document.querySelectorAll('.janelas article')], baralho = document.querySelector('.janelas'), rodape = document.querySelector('footer');
-const partes = [], chegada = { el: document.querySelector('.chegada'), y: 0 };
+const partes = [], chegada = { el: document.querySelector('.chegada'), y: 0, solta: 0 };
 let visto = scrollY, antes = 0, rodando = false, alto = innerHeight;
 
 // Onde parar para ver cada site; sem o movimento eles não grudam, e não há resposta
@@ -21,6 +21,7 @@ function medir() {
     alto = innerHeight;
     for (const p of partes) p.y = altura(p.el);
     chegada.y = altura(chegada.el);
+    chegada.solta = chegada.y + chegada.el.offsetHeight - alto;
     // As cartas grudam na tela, então o lugar de cada uma vem da soma das anteriores
     const vao = parseFloat(getComputedStyle(baralho).rowGap);
     let y = altura(baralho);
@@ -42,21 +43,16 @@ function mover(y) {
         por(p.el, '--s', suave(k, p.de, p.ate));
         if (p.classe) p.el.classList.toggle(p.classe, k < p.ate);
     }
-    // O título dos sites vem do fundo do corredor, e a primeira carta sai de trás dele
-    const chegou = chegada.y, passo = (y - chegou) / alto;
-    por(chegada.el, '--t', suave(passo, .06, .56));
-    por(chegada.el, '--sai', suave(y, cartas[0].preso - alto * .62, cartas[0].preso - alto * .1));
+    // O título dos sites vem do fundo do corredor, para sozinho no meio da tela e sobe à frente da primeira carta
+    por(chegada.el, '--t', suave((y - chegada.y) / alto, .06, .5));
+    por(chegada.el, '--sai', suave(y, chegada.solta + alto * .12, chegada.solta + alto * .42));
     cartas.forEach((c, i) => {
         por(c, '--v', suave((y + alto - c.inicio) / Math.max(1, alto - (c.inicio - c.preso)), 0, 1));
         const proxima = cartas[i + 1];
-        const passeio = Math.max(0, Math.min(1, (y - c.preso + alto * .12) / (proxima ? proxima.inicio - alto * .8 - c.preso + alto * .12 : alto * .8)));
+        const passeio = Math.max(0, Math.min(1, (y - c.preso - alto * .03) / (proxima ? proxima.inicio - alto * .85 - c.preso : alto * .9)));
         if (c.passeio !== passeio) c.mostrar(c.passeio = passeio);
         por(c, '--r', proxima ? suave(y, proxima.inicio - alto, proxima.preso) : 0);
     });
-    // A primeira não sobe: fica no meio da tela e cresce, vindo de longe
-    const falta = Math.max(0, cartas[0].preso - y);
-    por(cartas[0], '--longe', Math.min(1, falta / (alto * .8)));
-    cartas[0].style.setProperty('--sobe', -falta + 'px');
     por(rodape, '--s', suave(y, raiz.scrollHeight - alto * 1.85, raiz.scrollHeight - alto * 1.02));
 }
 function quadro(agora) {
