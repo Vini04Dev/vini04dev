@@ -1,7 +1,7 @@
 // Troca os textos no lugar, sem recarregar: a página continua onde a pessoa estava.
 // As duas páginas saem do mesmo modelo, então os textos de uma e de outra vêm na mesma ordem
 const raiz = document.documentElement, botao = document.querySelector('.idioma'), paginas = {};
-const ATRIBUTOS = ['aria-label', 'data-copiado', 'data-vivo'];
+const ATRIBUTOS = ['aria-label', 'alt', 'data-copiado', 'data-vivo'];
 const TRECHOS = '.topo, .cena, .palco > article, .janelas article, .github, .artigo, .trajetoria li, .saberes > div, .contato';
 const buscar = url => paginas[url] ??= fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => new DOMParser().parseFromString(t, 'text/html'));
 

@@ -82,7 +82,7 @@
   "contatoTexto": "Tem uma pesquisa ou uma ideia? Me manda uma mensagem.",
   "copiar": "Copiar endereço",
   "copiado": "Copiado",
-  "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
+  "rodapeTexto": "Engenheiro de Software",
   "navegacao": "Seções",
   "outroNome": "English",
   "secoes": [
@@ -392,53 +392,40 @@
   ],
   "contribuicoes": "contribuições no último ano",
   "verGithub": "Ver meu GitHub",
-  "certificadosTitulo": "Certificados",
+  "certificadosTitulo": "Certificações",
   "certificados": [
     {
       "nome": "AWS Academy Graduate, Cloud Architecting",
-      "texto": "Amazon Web Services Training and Certification, julho de 2026",
+      "texto": "Amazon Web Services, julho de 2026",
       "links": [
         {
           "rotulo": "Ver credencial",
           "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
         }
+      ],
+      "selo": [
+        {
+          "imagemSelo": "aws-cloud-architecting",
+          "altSelo": "Selo AWS Academy Graduate, Cloud Architecting"
+        }
       ]
     },
     {
       "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
-      "texto": "NEESA/UFLA, membro, 60 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Mentoria Acadêmica I",
-      "texto": "UFLA, comissão organizadora, 12 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Oficina de Figma, da ideia ao protótipo",
-      "texto": "Congresso Unificado Paraíso, 4 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Carreira internacional e indústria automotiva",
-      "texto": "IEEE UFLA, ciclo de palestras, 2025",
-      "links": []
-    },
-    {
-      "nome": "Rumo à internacionalização",
-      "texto": "UFLA, inglês para fins acadêmicos, 2025",
-      "links": []
+      "texto": "Membro do NEESA/UFLA, de junho a outubro de 2025, 60 horas",
+      "links": [],
+      "selo": []
     }
   ],
   "idiomasTitulo": "Idiomas",
   "idiomas": [
     {
       "lingua": "Inglês",
-      "nivelLingua": "Proficiência avançada"
+      "nivelLingua": "Avançado, para trabalhar e pesquisar"
     },
     {
       "lingua": "Português",
-      "nivelLingua": "Língua materna"
+      "nivelLingua": "Nativo"
     }
   ],
   "enviarEmail": "Enviar e-mail",

@@ -138,7 +138,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
             <div>
                 <h3>{{certificadosTitulo}}</h3>
                 <ul>{{#certificados}}
-                    <li><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</li>{{/certificados}}
+                    <li>{{#selo}}<img src="/img/selos/{{imagemSelo}}.webp" alt="{{altSelo}}" width="160" height="160" loading="lazy">{{/selo}}<div><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div></li>{{/certificados}}
                 </ul>
             </div>
             <div>

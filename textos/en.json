@@ -82,7 +82,7 @@
   "contatoTexto": "Got a research project or an idea? Send me a message.",
   "copiar": "Copy address",
   "copiado": "Copied",
-  "rodapeTexto": "Software Engineering at UFLA, Brazil",
+  "rodapeTexto": "Software Engineer",
   "navegacao": "Sections",
   "outroNome": "Português",
   "secoes": [
@@ -392,49 +392,36 @@
   ],
   "contribuicoes": "contributions in the last year",
   "verGithub": "See my GitHub",
-  "certificadosTitulo": "Certificates",
+  "certificadosTitulo": "Certifications",
   "certificados": [
     {
       "nome": "AWS Academy Graduate, Cloud Architecting",
-      "texto": "Amazon Web Services Training and Certification, July 2026",
+      "texto": "Amazon Web Services, July 2026",
       "links": [
         {
           "rotulo": "See credential",
           "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
         }
+      ],
+      "selo": [
+        {
+          "imagemSelo": "aws-cloud-architecting",
+          "altSelo": "AWS Academy Graduate badge, Cloud Architecting"
+        }
       ]
     },
     {
       "nome": "Applied Software Engineering Study Group",
-      "texto": "NEESA/UFLA, member, 60 hours, 2025",
-      "links": []
-    },
-    {
-      "nome": "Academic Mentoring I",
-      "texto": "UFLA, organizing committee, 12 hours, 2025",
-      "links": []
-    },
-    {
-      "nome": "Figma workshop, from idea to prototype",
-      "texto": "Congresso Unificado Paraíso, 4 hours, 2025",
-      "links": []
-    },
-    {
-      "nome": "International careers and the automotive industry",
-      "texto": "IEEE UFLA, talk series, 2025",
-      "links": []
-    },
-    {
-      "nome": "Paths to internationalization",
-      "texto": "UFLA, English for academic purposes, 2025",
-      "links": []
+      "texto": "Member of NEESA/UFLA, June to October 2025, 60 hours",
+      "links": [],
+      "selo": []
     }
   ],
   "idiomasTitulo": "Languages",
   "idiomas": [
     {
       "lingua": "English",
-      "nivelLingua": "Advanced proficiency"
+      "nivelLingua": "Advanced, for work and research"
     },
     {
       "lingua": "Portuguese",
