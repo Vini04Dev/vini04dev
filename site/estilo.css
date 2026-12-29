@@ -200,29 +200,14 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .contato > .poleiro { width: clamp(9rem, 17vw, 15rem); margin-bottom: .6rem; }
 .contato h2 { margin-bottom: 1.4rem; font-size: clamp(2.7rem, 9.5vw, 8rem); }
 .contato > p { max-width: 26rem; color: var(--suave); font-size: 1.25rem; }
-.email { position: relative; display: flex; align-items: center; gap: .8rem; max-width: 100%; margin-top: 2.4rem; padding: .75rem .75rem .75rem 1.9rem; font-size: clamp(1rem, 4.4vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; background: var(--placa); border-radius: 99px; }
-.email button { min-width: 6.2em; padding: .7em 1.2em; font-size: 1.05rem; }
-.conversas { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem clamp(2rem, 6vw, 5rem); margin-top: 3.4rem; padding: 0; text-align: left; list-style: none; }
-.conversas span { display: block; color: var(--suave); font-size: 1rem; }
-.conversas a { font-weight: 500; }
-@media (max-width: 760px) {
-    .email { padding-left: 1.2rem; gap: .6rem; }
-    .email button { min-width: 5.6em; font-size: 1rem; }
-    .conversas { grid-template-columns: 1fr; width: 100%; }
-    .conversas a { display: flex; justify-content: space-between; align-items: baseline; }
-}
+.contato > .email { max-width: none; margin-top: 2.6rem; color: var(--tinta); font-size: clamp(1.5rem, 6.4vw, 3.4rem); font-weight: 600; letter-spacing: -.045em; }
+.contato .links { justify-content: center; margin-top: 1.6rem; }
+.copiar { min-width: 12.2rem; }
 
-.marca { display: flex; align-items: center; gap: .55rem; padding: .2rem .5rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.03em; }
-
-/* Rodapé */
-footer { display: grid; grid-template-columns: 1.5fr 1.4fr auto; gap: 2.5rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(5rem, 11vw, 9rem) auto 0; padding-block: 3rem 2rem; font-size: 1rem; border-top: 1px solid rgb(var(--fio) / .14); }
-footer .marca { width: fit-content; margin-left: -.5rem; }
-.quem p, footer dt, .fim { color: var(--suave); }
-.quem p { margin-top: .6rem; }
-footer dl { display: grid; align-content: start; gap: 1rem; }
-footer dd { margin: 0; font-weight: 500; }
-footer ul { display: grid; grid-template-columns: auto auto; align-content: start; gap: .7rem 2.5rem; padding: 0; font-weight: 500; list-style: none; }
-.fim { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 1.4rem; }
-@media (hover: hover) { footer a:not(.marca), .conversas a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; } footer a:hover, .conversas a:hover { text-decoration-color: currentColor; } }
-@media (max-width: 860px) { footer { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { footer { margin-bottom: 4.5rem; } .canto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.3rem); width: 3.8rem; } }
+/* Rodapé, com uma última dobra de seda */
+footer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 4rem; margin-top: clamp(4rem, 9vw, 8rem); padding: clamp(9rem, 17vw, 15rem) max(1.5rem, calc(50vw - 40rem)) 2.6rem; background: radial-gradient(75% 105% at 62% 118%, var(--placa) 62%, transparent 62.3%), radial-gradient(78% 112% at 62% 121%, rgb(var(--fio) / .62) 60%, rgb(var(--fio) / .1) 66%, transparent 76%), radial-gradient(70% 120% at 4% 128%, var(--fundo) 60%, transparent 60.3%), radial-gradient(74% 128% at 4% 132%, rgb(var(--fio) / .4) 58%, transparent 74%); }
+footer p { font-weight: 600; }
+footer span { display: block; color: var(--suave); font-weight: 400; }
+footer ul { display: flex; flex-wrap: wrap; gap: .6rem 2rem; padding: 0; font-weight: 500; list-style: none; }
+@media (hover: hover) { footer a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; } footer a:hover { text-decoration-color: currentColor; } }
+@media (max-width: 760px) { footer { padding-bottom: 6.4rem; } .canto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.3rem); width: 3.8rem; } }

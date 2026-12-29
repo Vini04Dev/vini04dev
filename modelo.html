@@ -135,32 +135,22 @@
         <span class="poleiro"></span>
         <h2>{{contatoTitulo}}</h2>
         <p>{{contatoTexto}}</p>
-        <div class="email">
-            <a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a>
-            <button class="botao cheio" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
+        <p class="email">vini0102033@gmail.com</p>
+        <div class="links">
+            <a class="botao cheio" href="mailto:vini0102033@gmail.com">{{enviarEmail}}</a>
+            <button class="botao copiar" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
         </div>
-        <ul class="conversas">{{#conversas}}
-            <li><a href="{{url}}"><span>{{rede}}</span>{{valor}}</a></li>{{/conversas}}
-        </ul>
     </section>
 </main>
 <span class="poleiro canto"></span>
 <footer>
-    <div class="quem">
-        <a class="marca" href="#conteudo"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
-        <p>Vinícius Santos<br>{{rodapeTexto}}</p>
-    </div>
-    <dl>
-        <div><dt>E-mail</dt><dd><a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a></dd></div>
-        <div><dt>{{telefone}}</dt><dd><a href="tel:+5535910221632">+55 35 91022-1632</a></dd></div>
-    </dl>
+    <p>Vinícius Santos<span>{{rodapeTexto}}</span></p>
     <ul>
-        <li><a href="https://github.com/Vini04Dev">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a></li>
         <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/7441096802853748">Lattes</a></li>
         <li><a href="https://orcid.org/0009-0005-3358-8255">ORCID</a></li>
+        <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
     </ul>
-    <p class="fim">© 2026 vini04dev<a href="#conteudo">{{voltarTopo}}</a></p>
 </footer>
 </body>
 </html>

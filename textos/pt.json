@@ -80,28 +80,9 @@
   ],
   "contatoTitulo": "Vamos conversar?",
   "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
-  "copiar": "Copiar",
+  "copiar": "Copiar endereço",
   "copiado": "Copiado",
-  "conversas": [
-    {
-      "rede": "LinkedIn",
-      "valor": "Vinícius Santos",
-      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
-    },
-    {
-      "rede": "GitHub",
-      "valor": "Vini04Dev",
-      "url": "https://github.com/Vini04Dev"
-    },
-    {
-      "rede": "WhatsApp",
-      "valor": "+55 35 91022-1632",
-      "url": "https://wa.me/5535910221632"
-    }
-  ],
   "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
-  "telefone": "Telefone",
-  "voltarTopo": "Voltar ao topo",
   "navegacao": "Seções",
   "outroNome": "English",
   "secoes": [
@@ -282,5 +263,6 @@
       "lingua": "Português",
       "nivelLingua": "Língua materna"
     }
-  ]
+  ],
+  "enviarEmail": "Enviar e-mail"
 }

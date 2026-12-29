@@ -1,7 +1,7 @@
 import { mascote } from './companheiro.js';
 
 // O mascote comemora quando alguém copia o e-mail
-const botao = document.querySelector('.email button'), email = document.querySelector('.email a');
+const botao = document.querySelector('.copiar'), email = document.querySelector('.email');
 const rotulo = botao.textContent;
 let volta;
 
