@@ -166,7 +166,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         .map(nome => [nome, gl.getUniformLocation(programa, nome)]));
 
     const atual = { x: 0, y: 0, piscar: 0, alegria: 0, forca: 0, piscadela: 0, espiar: 0, amasso: 0, impulso: 0 };
-    let humor = 'normal', proximaPiscada = 1.6, felizAte = 0, piscadelaAte = 0, espiarAte = 0, visivel = true, inicio = performance.now(), antes = inicio;
+    let humor = 'normal', proximaPiscada = 1.6, felizAte = 0, piscadelaAte = 0, espiarAte = 0, visivel = true, rodando = true, inicio = performance.now(), antes = inicio;
 
     function desenhar(agora) {
         const t = (agora - inicio) / 1000, passo = Math.min(.05, (agora - antes) / 1000);
@@ -225,13 +225,14 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         gl.uniform1f(u.amasso, atual.amasso + respira);
         gl.uniform1f(u.grao, grao);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (visivel && !parado) requestAnimationFrame(desenhar);
+        rodando = visivel && !parado;
+        if (rodando) requestAnimationFrame(desenhar);
     }
 
-    new IntersectionObserver(([e]) => {
-        const volta = e.isIntersecting && !visivel;
-        visivel = e.isIntersecting;
-        if (volta) { antes = performance.now(); requestAnimationFrame(desenhar); }
+    // Em um pulo longo, "saiu" e "voltou" chegam juntos: vale o último
+    new IntersectionObserver(avisos => {
+        visivel = avisos.at(-1).isIntersecting;
+        if (visivel && !rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(desenhar); }
     }).observe(canvas);
     requestAnimationFrame(desenhar);
 
