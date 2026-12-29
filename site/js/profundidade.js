@@ -1,8 +1,9 @@
 // Profundidade ligada à rolagem no resto da página: cada parte tem um trecho de tela em que chega,
 // se junta ou recua, e o CSS decide o que fazer com esse número de 0 a 1
+import { calmo } from './calmo.js';
 import { suave } from './malhas.js';
 
-const raiz = document.documentElement, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raiz = document.documentElement;
 const cartas = [...document.querySelectorAll('.janelas article')], baralho = document.querySelector('.janelas'), rodape = document.querySelector('footer');
 const partes = [];
 let visto = scrollY, antes = 0, rodando = false, alto = innerHeight;
@@ -72,6 +73,11 @@ if (!calmo) {
         const z = acaso(1) * 1500 - 1050;
         for (const [nome, valor] of [['--x', acaso(2) * 36 - 18], ['--y', acaso(3) * 22 - 6], ['--z', z], ['--f', Math.abs(z) / 110]]) li.style.setProperty(nome, valor.toFixed(2));
     });
+    // Uma carta coberta ainda está na tela para o navegador: o foco do teclado a traz de volta
+    for (const c of cartas) c.addEventListener('focusin', () => { if (parseFloat(c['--r']) > .05 || parseFloat(c['--v']) < .9) scrollTo({ top: c.preso + 4 }); });
+    for (const lista of document.querySelectorAll('.area ul')) lista.addEventListener('focusin', () => { if (lista.matches('.juntando')) lista.scrollIntoView({ block: 'center' }); });
+    // O mesmo vale para o rodapé, que fica por baixo da página até o fim
+    rodape.addEventListener('focusin', () => { if (parseFloat(rodape['--s']) < .95) scrollTo({ top: raiz.scrollHeight }); });
     addEventListener('scroll', acordar, { passive: true });
     addEventListener('resize', medir);
     new ResizeObserver(medir).observe(document.body);

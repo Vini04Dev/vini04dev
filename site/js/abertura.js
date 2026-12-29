@@ -1,17 +1,17 @@
+import { calmo } from './calmo.js';
 import { criarMascote } from './mascote.js';
 import { mascote as titular, acompanhar } from './companheiro.js';
 
 // Abertura: um mascote pequeno vem pulando enquanto a página carrega, faz força, cresce e vai para a barra.
 // Depois o do topo espia pela beirada da tela e salta para o lugar dele.
 const raiz = document.documentElement, tela = document.querySelector('.abertura'), canvas = tela.querySelector('canvas'), conta = tela.querySelector('p');
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const espera = ms => new Promise(pronto => setTimeout(pronto, ms));
 const animar = (alvo, quadros, opcoes) => alvo.animate(quadros, { fill: 'forwards', ...opcoes }).finished;
 let pressa = false;
 
-// Quanto da página já chegou, de 0 a 1: fontes, código e todas as imagens
+// Quanto da página já chegou, de 0 a 1: fontes, código e as imagens do começo; o resto chega conforme a rolagem
 function carregar() {
-    const imagens = [...document.images].map(img => {
+    const imagens = [...document.querySelectorAll('.inicio img, .palco article:first-of-type img')].map(img => {
         img.loading = 'eager';
         return img.complete ? 0 : new Promise(pronto => { img.onload = img.onerror = pronto; });
     });
@@ -19,7 +19,7 @@ function carregar() {
     if (document.readyState !== 'complete') partes.push(new Promise(pronto => addEventListener('load', pronto, { once: true })));
     for (const parte of partes) Promise.resolve(parte).then(() => { estado.feito += 1 / partes.length; });
     // Com internet muito lenta, a página abre e o resto termina de chegar depois
-    setTimeout(() => { estado.feito = 1; }, 9000);
+    setTimeout(() => { estado.feito = 1; }, 4500);
     return estado;
 }
 
