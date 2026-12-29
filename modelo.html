@@ -73,7 +73,10 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
                 <article>
                     <div class="dizer">
                         <h4>{{nome}}</h4>
-                        <p>{{texto}}</p>
+                        <div class="virada">
+                            <p>{{texto}}</p>
+                            <ul>{{#pontos}}<li>{{item}}</li>{{/pontos}}</ul>
+                        </div>
                         <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
                         <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
                     </div>

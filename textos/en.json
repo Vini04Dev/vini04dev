@@ -141,9 +141,9 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Delivery riders often finish the day without knowing how much is left. The app brings together earnings, expenses, bills and motorcycle care, and shows the balance right away.",
+      "texto": "A finance PWA for delivery riders. It brings together earnings, expenses, bills and motorcycle maintenance, and shows the balance right away.",
       "papel": "My own project, from database to interface.",
-      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "tecnicas": "Next.js 16, React 19, TypeScript, TanStack Query, Supabase",
       "forma": "celulares",
       "telas": [
         {
@@ -159,12 +159,35 @@
           "tipo": "celular"
         }
       ],
-      "links": []
+      "links": [],
+      "pontos": [
+        "Access rules live in Postgres itself (RLS): each account only reaches its own data",
+        "Money in an exact type, with rules enforced by constraints and triggers",
+        "Database versioned in 22 migrations, plus 54 automated tests"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Next.js and React"
+        },
+        {
+          "camada": "Data",
+          "feita": "TanStack Query"
+        },
+        {
+          "camada": "Access",
+          "feita": "Supabase Auth and RLS"
+        },
+        {
+          "camada": "Database",
+          "feita": "Postgres"
+        }
+      ]
     },
     {
       "nome": "CasualSoft",
-      "texto": "In a shoe factory, each order becomes production sheets that go through cutting, stitching, assembly and shipping. The system shows where each one is and what is in stock.",
-      "papel": "Team project. I work on products, sheets, orders, reports and stock.",
+      "texto": "Production and stock for a shoe factory. Each order becomes barcoded job tickets, tracked sector by sector from cutting to shipping.",
+      "papel": "Team project, on the back end: products, tickets, orders, reports and stock.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
       "forma": "",
       "telas": [
@@ -177,13 +200,36 @@
           "tipo": "tela sobre"
         }
       ],
-      "links": []
+      "links": [],
+      "pontos": [
+        "REST API split into routes, controllers and repositories",
+        "A history for every ticket, with sector, date and time of each move",
+        "Reports, printing and the daily plan built from MySQL"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "HTML, CSS and JavaScript"
+        },
+        {
+          "camada": "Routes",
+          "feita": "REST API in Express"
+        },
+        {
+          "camada": "Rules",
+          "feita": "Controllers in Node.js"
+        },
+        {
+          "camada": "Database",
+          "feita": "Repositories and MySQL"
+        }
+      ]
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Athletes request a city grant from their phones. The Department of Sports reviews it, releases the money and checks the spending report in the same system.",
-      "papel": "Team project. I worked on the initial structure, sign-in and athlete registration.",
-      "tecnicas": "JavaScript, Cloudflare, Supabase",
+      "texto": "A city grant for athletes, from request to spending report. Athletes use their phones; the Department reviews and releases the money on a dashboard.",
+      "papel": "Team project. My part: initial structure, authentication and athlete sign-up.",
+      "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
         {
@@ -200,11 +246,34 @@
           "rotulo": "See documents",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
+      ],
+      "pontos": [
+        "Serverless API on Cloudflare Functions, with permissions also checked in the database",
+        "Session in an HttpOnly cookie and two-step verification for the Department",
+        "Automated tests for the API, the rules and the permissions"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Phone and dashboard"
+        },
+        {
+          "camada": "API",
+          "feita": "Cloudflare Functions"
+        },
+        {
+          "camada": "Session",
+          "feita": "Roles and two steps"
+        },
+        {
+          "camada": "Database",
+          "feita": "Postgres with RLS"
+        }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Customers build their açaí on their phone and follow the order. The owner receives it instantly and manages menu, opening hours and sales from a dashboard.",
+      "texto": "Ordering for an açaí shop. Customers build their cup and follow the preparation; the owner handles orders, menu, hours and sales on a dashboard.",
       "papel": "My own project, from landing page to API. Demo version.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
       "forma": "",
@@ -223,6 +292,29 @@
           "rotulo": "See code",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
+      ],
+      "pontos": [
+        "Prices are always calculated on the server; amounts sent by the browser are ignored",
+        "A single rules module serves both the API and the demo",
+        "Money in cents and a random key to track each order"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Store and owner dashboard"
+        },
+        {
+          "camada": "Rules",
+          "feita": "Prices, hours and validation"
+        },
+        {
+          "camada": "API",
+          "feita": "Express, HttpOnly session"
+        },
+        {
+          "camada": "Database",
+          "feita": "Postgres"
+        }
       ]
     }
   ],
@@ -238,8 +330,8 @@
           "url": ""
         }
       ],
-      "texto": "Personal website of a digital entrepreneur, in three languages. Screens orbit the portrait in 3D and scrolling reveals a website for each profession.",
-      "tecnicas": "HTML, CSS, JavaScript and Node.js, no libraries"
+      "texto": "Personal website in English, Portuguese and Spanish. A custom Node generator builds the static pages, and the 3D screens orbiting the portrait use only CSS and JavaScript.",
+      "tecnicas": "Node.js, HTML, CSS and JavaScript, no dependencies"
     },
     {
       "nome": "Delgado Team",
@@ -251,13 +343,13 @@
           "url": ""
         }
       ],
-      "texto": "Website of a jiu-jitsu school in Minas Gerais, Brazil. As the page scrolls, two fighters go from the first grip to the armlock.",
-      "tecnicas": "HTML, CSS, JavaScript and three.js"
+      "texto": "Website of a jiu-jitsu school. A 3D scene tied to the scroll takes two fighters from the grip to the armlock.",
+      "tecnicas": "three.js, JavaScript, HTML and CSS"
     },
     {
       "nome": "Zé Store",
-      "texto": "Clothes, electronics and jewelry in one store, with filters, a cart and scenes that move with the scroll.",
-      "tecnicas": "HTML, CSS and JavaScript",
+      "texto": "Demo store with no framework and no build step. The cart stays in sync across open tabs, and the glass bar bends what passes behind it with a displacement map.",
+      "tecnicas": "Plain JavaScript, HTML and CSS",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -273,8 +365,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Ask about Saint Seiya. It searches the documents, writes the answer with a model that runs on your own computer and shows its sources.",
-      "tecnicas": "Python, BM25, embeddings and Qwen2.5",
+      "texto": "Questions and answers about Saint Seiya, all on your own computer. It combines word search and meaning search, shows its sources and got 24 of 27 test questions right.",
+      "tecnicas": "Python, Flask, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -286,7 +378,7 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird without a keyboard. The webcam reads your hand gestures and each one becomes a move in the game.",
+      "texto": "Flappy Bird played with your hand. MediaPipe follows 21 points in its own thread, and distances are measured by the palm, so it works near or far from the camera.",
       "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
