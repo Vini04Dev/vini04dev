@@ -254,6 +254,10 @@
       ],
       "links": [
         {
+          "rotulo": "Visit",
+          "url": "https://sesspsoft.pages.dev"
+        },
+        {
           "rotulo": "See documents",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
