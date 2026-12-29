@@ -1,5 +1,6 @@
 // O detalhe de cada sistema. Cada um tem endereço próprio (#no-corre), e o voltar do navegador fecha
 import { calmo } from './calmo.js';
+import { vestir } from './capa.js';
 import { iconeDe, placaDe, trazer } from './carrossel.js';
 
 const raiz = document.documentElement, detalhes = [...document.querySelectorAll('.detalhe')];
@@ -120,6 +121,7 @@ function atualizar() {
             velho?.close();
             novo.showModal();
             novo.scrollTop = 0;
+            vestir(capa(novo), novo.id);
             novo.querySelector('h2').focus({ preventScroll: true });
             trazer(novo.id, true);
         };
@@ -127,7 +129,7 @@ function atualizar() {
         Promise.all(imagens).then(() => { if (aberto === novo) trocar(mudar, placa, capa(novo)); });
     } else {
         const placa = placaDe(velho.id);
-        trocar(() => { velho.close(); placa.focus({ preventScroll: true }); }, visivel, iconeDe(velho.id));
+        trocar(() => { velho.close(); vestir(null); placa.focus({ preventScroll: true }); }, visivel, iconeDe(velho.id));
     }
 }
 // Os links para um detalhe trocam só o endereço; a página não rola

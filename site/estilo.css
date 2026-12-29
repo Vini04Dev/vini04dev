@@ -296,7 +296,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .fechar::after { rotate: -45deg; }
 /* Com espaço ao lado, o botão sai de cima do conteúdo */
 @media (min-width: 1400px) { .fechar { margin: .4rem -4.2rem -3.6rem 0; } }
-.capa { position: relative; display: grid; grid-template-columns: 46% 17.5%; align-items: center; justify-content: space-between; overflow: hidden; isolation: isolate; aspect-ratio: 3; padding: 0 7% 5.5% 6%; background: var(--base); border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
+.capa { position: relative; display: grid; grid-template-columns: 40% 19%; align-items: center; justify-content: space-between; overflow: hidden; isolation: isolate; aspect-ratio: 3; padding: 0 8.5% 2% 6%; background: var(--base); border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
 .capa img { display: block; width: 100%; height: auto; }
 #carioca-acai .letreiro { width: 80%; }
 /* Cada faixa vai da própria onda até o pé da capa, por cima da anterior */
@@ -367,8 +367,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (max-width: 860px) {
     .detalhe { padding: 0; }
     .ficha { padding-bottom: 1.5rem; border-radius: 0; }
-    .capa { grid-template-columns: 52% 20%; height: 12rem; aspect-ratio: auto; padding: 0 22% 2.4rem 6%; }
-    .ondas i { width: calc(100% + 16rem); -webkit-mask-size: 8rem 16rem; mask-size: 8rem 16rem; animation-name: onda-menor; }
+    .capa { grid-template-columns: 50% 25%; height: 13rem; aspect-ratio: auto; padding: 1.2rem 9% 0 6%; }
     .resumo, .decisoes { grid-template-columns: minmax(0, 1fr); }
     .abas { margin-inline: 0; }
     .telefone .abas { margin-inline: auto; }
