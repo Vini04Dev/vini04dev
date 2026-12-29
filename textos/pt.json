@@ -17,5 +17,67 @@
     "automações com IA",
     "software bem arquitetado",
     "IA que enxerga"
+  ],
+  "projetosTitulo": "Projetos",
+  "projetos": [
+    {
+      "nome": "No Corre!",
+      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "nota": "Código privado",
+      "links": []
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    },
+    {
+      "nome": "Saint Seiya RAG",
+      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra os trechos que usou.",
+      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
+        }
+      ]
+    },
+    {
+      "nome": "Flappy Hands",
+      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
+      "tecnicas": "Python, MediaPipe, pygame",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/flappy-hands"
+        }
+      ]
+    },
+    {
+      "nome": "Zé Store",
+      "texto": "Loja virtual com catálogo, filtros e carrinho, em JavaScript puro e com cenas que andam com a rolagem.",
+      "tecnicas": "JavaScript, CSS",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/ze-store/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/ze-store"
+        }
+      ]
+    }
   ]
 }

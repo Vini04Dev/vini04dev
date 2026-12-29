@@ -40,6 +40,20 @@
         </div>
         <canvas class="mascote" role="img" aria-label="{{mascote}}"></canvas>
     </section>
+
+    <section class="secao" id="projetos">
+        <h2>{{projetosTitulo}}</h2>
+        <div class="projetos">{{#projetos}}
+            <article>
+                <h3>{{nome}}</h3>
+                <div>
+                    <p>{{texto}}</p>
+                    <p class="tecnicas">{{tecnicas}}</p>
+                </div>
+                <div class="acoes"><span>{{nota}}</span>{{#links}}<a href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </article>{{/projetos}}
+        </div>
+    </section>
 </main>
 </body>
 </html>

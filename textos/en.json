@@ -17,5 +17,67 @@
     "AI automation",
     "well-architected software",
     "AI that can see"
+  ],
+  "projetosTitulo": "Projects",
+  "projetos": [
+    {
+      "nome": "No Corre!",
+      "texto": "Money tracker for motorcycle couriers: income, expenses, bills and goals in a few taps.",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "nota": "Private code",
+      "links": []
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Website, digital menu and order dashboard for an açaí shop, from the customer's phone to the owner's screen.",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    },
+    {
+      "nome": "Saint Seiya RAG",
+      "texto": "Answers questions about Saint Seiya with a small model running on the computer itself, and shows the passages it used.",
+      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
+        }
+      ]
+    },
+    {
+      "nome": "Flappy Hands",
+      "texto": "Flappy Bird played with your hand in front of the webcam: each gesture is a move.",
+      "tecnicas": "Python, MediaPipe, pygame",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/flappy-hands"
+        }
+      ]
+    },
+    {
+      "nome": "Zé Store",
+      "texto": "Online store with catalog, filters and cart, in plain JavaScript and with scroll-driven scenes.",
+      "tecnicas": "JavaScript, CSS",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Live demo",
+          "url": "https://vini04dev.github.io/ze-store/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/ze-store"
+        }
+      ]
+    }
   ]
 }
