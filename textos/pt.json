@@ -141,42 +141,86 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
-      "papel": "Feito por mim, do banco à interface",
+      "texto": "Quem vive de entrega nem sempre sabe quanto sobrou no fim do dia. O app junta ganhos, gastos, contas e cuidados com a moto, e mostra o saldo na hora.",
+      "papel": "Projeto próprio, do banco de dados à interface.",
       "tecnicas": "Next.js, React, TypeScript, Supabase",
-      "imagem": "nocorre",
+      "forma": "celulares",
+      "telas": [
+        {
+          "arquivo": "nocorre-relatorios",
+          "tipo": "celular esq"
+        },
+        {
+          "arquivo": "nocorre-moto",
+          "tipo": "celular dir"
+        },
+        {
+          "arquivo": "nocorre-saldo",
+          "tipo": "celular"
+        }
+      ],
       "links": []
     },
     {
       "nome": "CasualSoft",
-      "texto": "Controle de produção e estoque da CasualConfort, fábrica de calçados: fichas, pedidos, etiquetas e relatórios.",
-      "papel": "Em equipe, com atuação em produtos, fichas, pedidos e estoque",
+      "texto": "Numa fábrica de calçados, cada pedido vira fichas que passam por corte, pesponto, montagem e expedição. O sistema mostra em que setor cada uma está e o que há em estoque.",
+      "papel": "Em equipe, com atuação em produtos, fichas, pedidos, relatórios e estoque.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
-      "imagem": "casualsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "casualsoft-plano",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "casualsoft-fichas",
+          "tipo": "tela sobre"
+        }
+      ],
       "links": []
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Pedidos de auxílio atleta da prefeitura de São Sebastião do Paraíso, da solicitação à prestação de contas.",
-      "papel": "Em equipe, com atuação na autenticação e no cadastro do atleta",
+      "texto": "O atleta pede o auxílio da prefeitura pelo celular. A Secretaria de Esportes analisa, libera a verba e confere a prestação de contas no mesmo sistema.",
+      "papel": "Em equipe, com atuação na estrutura inicial, na autenticação e no cadastro do atleta.",
       "tecnicas": "JavaScript, Cloudflare, Supabase",
-      "imagem": "sesspsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "sesspsoft-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "sesspsoft-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Documentação",
+          "rotulo": "Ver documentação",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
-      "papel": "Feito por mim, junto com o cliente",
+      "texto": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido na hora e controla cardápio, horários e vendas em um painel.",
+      "papel": "Projeto próprio, da página de entrada à API. Versão de demonstração.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
-      "imagem": "carioca",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "carioca-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "carioca-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Código",
+          "rotulo": "Ver código",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
       ]

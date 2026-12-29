@@ -141,42 +141,86 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Money tracking for delivery riders: earnings, expenses, bills and goals in a few taps.",
-      "papel": "Built on my own",
+      "texto": "Delivery riders often finish the day without knowing how much is left. The app brings together earnings, expenses, bills and motorcycle care, and shows the balance right away.",
+      "papel": "My own project, from database to interface.",
       "tecnicas": "Next.js, React, TypeScript, Supabase",
-      "imagem": "nocorre",
+      "forma": "celulares",
+      "telas": [
+        {
+          "arquivo": "nocorre-relatorios",
+          "tipo": "celular esq"
+        },
+        {
+          "arquivo": "nocorre-moto",
+          "tipo": "celular dir"
+        },
+        {
+          "arquivo": "nocorre-saldo",
+          "tipo": "celular"
+        }
+      ],
       "links": []
     },
     {
       "nome": "CasualSoft",
-      "texto": "Production and stock control for CasualConfort, a shoe factory: production sheets, orders, labels and reports.",
-      "papel": "Team project, in products, sheets, orders and stock",
+      "texto": "In a shoe factory, each order becomes production sheets that go through cutting, stitching, assembly and shipping. The system shows where each one is and what is in stock.",
+      "papel": "Team project. I work on products, sheets, orders, reports and stock.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
-      "imagem": "casualsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "casualsoft-plano",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "casualsoft-fichas",
+          "tipo": "tela sobre"
+        }
+      ],
       "links": []
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Athlete grant requests for the city of São Sebastião do Paraíso, from the application to the final report.",
-      "papel": "Team project, in sign-in and athlete registration",
+      "texto": "Athletes request a city grant from their phones. The Department of Sports reviews it, releases the money and checks the spending report in the same system.",
+      "papel": "Team project. I worked on the initial structure, sign-in and athlete registration.",
       "tecnicas": "JavaScript, Cloudflare, Supabase",
-      "imagem": "sesspsoft",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "sesspsoft-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "sesspsoft-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Documents",
+          "rotulo": "See documents",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Website, digital menu and order dashboard for an açaí shop, from the customer's phone to the owner's screen.",
-      "papel": "Built on my own, with a client",
+      "texto": "Customers build their açaí on their phone and follow the order. The owner receives it instantly and manages menu, opening hours and sales from a dashboard.",
+      "papel": "My own project, from landing page to API. Demo version.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
-      "imagem": "carioca",
+      "forma": "",
+      "telas": [
+        {
+          "arquivo": "carioca-painel",
+          "tipo": "tela"
+        },
+        {
+          "arquivo": "carioca-celular",
+          "tipo": "celular"
+        }
+      ],
       "links": [
         {
-          "rotulo": "Code",
+          "rotulo": "See code",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
       ]
