@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/estilo.css">
 <script type="module" src="/js/topo.js"></script>
 <script type="module" src="/js/escrita.js"></script>
+<script type="module" src="/js/contato.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -83,6 +84,19 @@
                 </div>
             </li>{{/trajetoria}}
         </ol>
+    </section>
+
+    <section class="secao contato" id="contato">
+        <canvas class="visita" aria-hidden="true"></canvas>
+        <h2>{{contatoTitulo}}</h2>
+        <p>{{contatoTexto}}</p>
+        <div class="email">
+            <a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a>
+            <button type="button" data-copiado="{{copiado}}">{{copiar}}</button>
+        </div>
+        <ul class="conversas">{{#conversas}}
+            <li><a href="{{url}}"><span>{{rede}}</span>{{valor}}</a></li>{{/conversas}}
+        </ul>
     </section>
 </main>
 </body>

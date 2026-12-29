@@ -118,5 +118,26 @@
       "nome": "Inovação, Ciência e Tecnologia, UFLA",
       "texto": "Bacharelado interdisciplinar, com TCC sobre acessibilidade."
     }
+  ],
+  "contatoTitulo": "Vamos conversar?",
+  "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
+  "copiar": "Copiar",
+  "copiado": "Copiado",
+  "conversas": [
+    {
+      "rede": "LinkedIn",
+      "valor": "Vinícius Santos",
+      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
+    },
+    {
+      "rede": "GitHub",
+      "valor": "Vini04Dev",
+      "url": "https://github.com/Vini04Dev"
+    },
+    {
+      "rede": "WhatsApp",
+      "valor": "+55 35 91022-1632",
+      "url": "https://wa.me/5535910221632"
+    }
   ]
 }

@@ -118,5 +118,26 @@
       "nome": "Innovation, Science and Technology, UFLA",
       "texto": "Interdisciplinary bachelor’s degree, with a final paper on accessibility."
     }
+  ],
+  "contatoTitulo": "Let's talk?",
+  "contatoTexto": "Got an internship, a research project or an idea? Send me a message.",
+  "copiar": "Copy",
+  "copiado": "Copied",
+  "conversas": [
+    {
+      "rede": "LinkedIn",
+      "valor": "Vinícius Santos",
+      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
+    },
+    {
+      "rede": "GitHub",
+      "valor": "Vini04Dev",
+      "url": "https://github.com/Vini04Dev"
+    },
+    {
+      "rede": "WhatsApp",
+      "valor": "+55 35 91022-1632",
+      "url": "https://wa.me/5535910221632"
+    }
   ]
 }
