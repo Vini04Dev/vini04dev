@@ -10,6 +10,7 @@ function mostrar() {
     if (!dados) return;
     const { total, dias, em } = dados, idioma = document.documentElement.lang;
     secao.querySelector('strong').textContent = total;
+    for (const n of secao.querySelectorAll('[data-numero]')) n.textContent = dados[n.dataset.numero] ?? n.textContent;
     linhaDias.replaceChildren(...dias.map(d => criar('i', { className: 'n' + d.nivel, title: `${d.dia}: ${d.vezes}` })));
     linhaMeses.replaceChildren(...meses(dias, idioma).map(m => {
         const mes = criar('b', { textContent: m.mes });

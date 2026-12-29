@@ -331,7 +331,6 @@
     {
       "nome": "Marcus Neto",
       "imagem": "marcus-neto",
-      "parada": "marcus-neto",
       "links": [
         {
           "rotulo": "Visit",
@@ -345,7 +344,6 @@
     {
       "nome": "Delgado Team",
       "imagem": "delgado-team",
-      "parada": "delgado-team",
       "links": [
         {
           "rotulo": "Visit",
@@ -361,7 +359,6 @@
       "texto": "Demo e-commerce, with a catalog, product page and cart.",
       "tecnicas": "Plain JavaScript, HTML and CSS",
       "imagem": "ze-store",
-      "parada": "ze-store",
       "links": [
         {
           "rotulo": "Visit",
@@ -379,7 +376,6 @@
       "texto": "Question and answer assistant about Saint Seiya, with hybrid search and a local model. It got 24 of 27 test questions right.",
       "tecnicas": "Python, Flask, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
-      "parada": "saint-seiya",
       "links": [
         {
           "rotulo": "Code",
@@ -393,14 +389,13 @@
       "texto": "Flappy Bird controlled by hand gestures, recognized by the camera.",
       "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
-      "parada": "flappy-hands-parado",
       "links": [
         {
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/flappy-hands"
         }
       ],
-      "alt": "A match played with the hand on camera"
+      "alt": "A round of the game, with the bird between the pipes"
     }
   ],
   "contribuicoes": "contributions in the last year",
@@ -575,5 +570,9 @@
   "contribuicoesNoDia": "contributions on",
   "pausar": "Pause motion",
   "selecionado": "Address selected. Press Ctrl+C to copy",
-  "subir": "Back to top"
+  "subir": "Back to top",
+  "repositoriosPublicos": "public repositories",
+  "diasAtivos": "days with contributions",
+  "diasSeguidos": "days in a row, the longest streak",
+  "maisUsadas": "most used languages"
 }

@@ -102,7 +102,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
         <div class="chegada"><h3 class="janelas-titulo">{{sitesTitulo}}<span class="poleiro"></span></h3></div>
         <div class="janelas">{{#sites}}
             <article>
-                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy"></picture>
+                <picture data-quadros="{{imagem}}"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy"></picture>
                 <div>
                     <h4>{{nome}}</h4>
                     <p>{{texto}}</p>
@@ -118,6 +118,12 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 <p class="atualizado" data-vivo="{{aovivo}}">{{copiaDe}} {{dataGithub}}</p>
             </div>
             <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
+            <dl class="numeros">
+                <div><dt>{{repositoriosPublicos}}</dt><dd data-numero="repositorios">{{repositorios}}</dd></div>
+                <div><dt>{{diasAtivos}}</dt><dd data-numero="ativos">{{ativos}}</dd></div>
+                <div><dt>{{diasSeguidos}}</dt><dd data-numero="sequencia">{{sequencia}}</dd></div>
+                <div><dt>{{maisUsadas}}</dt><dd data-numero="linguagens">{{linguagens}}</dd></div>
+            </dl>
             <div class="calendario" aria-hidden="true" data-contribuicoes="{{contribuicoesNoDia}}"><div>{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}</div><div>{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div></div>
         </div>
         </div>

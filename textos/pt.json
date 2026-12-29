@@ -331,7 +331,6 @@
     {
       "nome": "Marcus Neto",
       "imagem": "marcus-neto",
-      "parada": "marcus-neto",
       "links": [
         {
           "rotulo": "Ver no ar",
@@ -345,7 +344,6 @@
     {
       "nome": "Delgado Team",
       "imagem": "delgado-team",
-      "parada": "delgado-team",
       "links": [
         {
           "rotulo": "Ver no ar",
@@ -361,7 +359,6 @@
       "texto": "E-commerce de demonstração, com catálogo, página de produto e carrinho.",
       "tecnicas": "JavaScript puro, HTML e CSS",
       "imagem": "ze-store",
-      "parada": "ze-store",
       "links": [
         {
           "rotulo": "Ver no ar",
@@ -379,7 +376,6 @@
       "texto": "Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.",
       "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
-      "parada": "saint-seiya",
       "links": [
         {
           "rotulo": "Código",
@@ -393,14 +389,13 @@
       "texto": "Flappy Bird controlado por gestos da mão, reconhecidos pela câmera.",
       "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
-      "parada": "flappy-hands-parado",
       "links": [
         {
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/flappy-hands"
         }
       ],
-      "alt": "Partida do jogo com a mão na câmera"
+      "alt": "Partida do jogo, com o pássaro entre os canos"
     }
   ],
   "contribuicoes": "contribuições no último ano",
@@ -575,5 +570,9 @@
   "contribuicoesNoDia": "contribuições em",
   "pausar": "Pausar movimento",
   "selecionado": "Endereço selecionado. Use Ctrl+C para copiar",
-  "subir": "Voltar ao topo"
+  "subir": "Voltar ao topo",
+  "repositoriosPublicos": "repositórios públicos",
+  "diasAtivos": "dias com contribuições",
+  "diasSeguidos": "dias seguidos, a maior sequência",
+  "maisUsadas": "linguagens mais usadas"
 }

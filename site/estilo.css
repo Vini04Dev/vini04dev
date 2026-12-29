@@ -212,8 +212,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .janelas-titulo { margin-top: clamp(4rem, 9vw, 7rem); }
 .janelas { display: grid; gap: 2rem; margin-top: 2.4rem; }
 .janelas article { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1.6rem, 4vw, 4rem); padding: clamp(1rem, 1.6vw, 1.5rem); background: linear-gradient(150deg, rgb(var(--fio) / .10), rgb(var(--fio) / .02) 55%), var(--placa); border-radius: clamp(1.6rem, 3vw, 2.8rem); box-shadow: inset 0 1.5px 0 rgb(var(--fio) / .28), inset 0 0 0 1px rgb(var(--fio) / .09), 0 -1.5rem 4rem -1rem rgb(0 0 0 / var(--sombra)); }
-.janelas picture { display: block; overflow: hidden; aspect-ratio: 1.6; border-radius: clamp(1rem, 2vw, 1.8rem); }
+.janelas picture { position: relative; display: block; overflow: hidden; aspect-ratio: 1.6; border-radius: clamp(1rem, 2vw, 1.8rem); }
 .janelas img { display: block; width: 100%; height: 100%; object-fit: cover; scale: calc(1.14 - var(--v, 1) * .14); }
+.janelas canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .janelas article > div { padding-right: 1.5rem; }
 .janelas h4 { font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 600; line-height: 1.05; letter-spacing: -.04em; }
 .janelas p { max-width: 32rem; margin-top: .8rem; }
@@ -227,7 +228,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .janelas article > div { padding: 0 .6rem .8rem; }
 }
 @media (min-height: 40rem) {
-    .funda .janelas { gap: 92svh; padding-bottom: 92svh; }
+    .funda .janelas { gap: 92svh; }
+    /* Depois da última carta sobra um espaço, para ela também ter o tempo dela */
+    .funda .janelas::after { content: ''; }
     .funda .janelas article { position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; filter: brightness(calc(1 - var(--r, 0) * .45)); }
     .viva .janelas article:first-child { transform: translateY(calc(var(--sobe, 0px) - var(--r, 0) * 1.6rem)) perspective(1600px) translateZ(calc(var(--longe, 0) * -5200px - var(--r, 0) * 190px)) rotateX(calc(var(--r, 0) * -5deg)); transform-origin: 50% 50%; opacity: calc(3.4 - var(--longe, 0) * 3.6); }
 }
@@ -260,12 +263,18 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .calendario .n2 { background: rgb(var(--fio) / .56); }
 .calendario .n3 { background: rgb(var(--fio) / .78); }
 .calendario .n4 { background: rgb(var(--fio)); box-shadow: 0 0 .9rem rgb(var(--fio) / .55); }
+.numeros { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 1.4rem clamp(2rem, 5vw, 4.5rem); }
+.numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.numeros dt { color: var(--suave); font-size: 1rem; }
+.numeros dd { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
 .atualizado { margin-top: .8rem; color: var(--suave); }
 .atualizado.vivo::before { content: ''; display: inline-block; width: .95rem; height: .95rem; margin: 0 .55rem -.12rem 0; background: var(--grao), radial-gradient(circle at 34% 26%, #a5ead3, #43b795 48%, #27856b); background-blend-mode: soft-light; border-radius: 50%; box-shadow: inset 0 1px 1px rgb(255 255 255 / .45), 0 .25rem .6rem -.2rem rgb(0 0 0 / .6); animation: respirar 3.6s ease-in-out infinite; }
 /* Respira junto com o mascote */
 @keyframes respirar { 50% { scale: .82; } }
 @media (max-width: 760px) {
     .github { grid-template-columns: 1fr; justify-items: start; }
+    .numeros { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .numeros div:nth-child(n + 3) { grid-column: 1 / -1; }
     .relevo { height: 92vw; margin-block: -3rem -1rem; }
     /* No celular cabem os últimos seis meses */
     .calendario { width: 100%; }
@@ -341,9 +350,9 @@ footer .seda { position: absolute; z-index: -1; inset: auto calc(50% - 50vw) 0; 
 footer { position: relative; display: grid; grid-template-columns: 1fr auto auto; align-items: end; gap: 1.6rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(9rem, 26svh, 16rem) auto 0; }
 .assinatura { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: center; margin-top: clamp(1rem, 4vw, 3rem); padding-bottom: .1em; font-size: min((100vw - 3rem) / 4.5, 17.6rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
 .assinatura { color: transparent; background: linear-gradient(180deg, var(--tinta) 22%, rgb(var(--fio) / .16) 92%); -webkit-background-clip: text; background-clip: text; }
-/* O pé do V fica a 84,5% da altura do desenho: a sobra de baixo não conta para a linha */
-footer .poleiro { flex: none; width: .86em; margin: 0 -.03em -.133em -.05em; }
-footer .botao { padding: .6rem 1.4rem; font-size: 1rem; }
+/* O pé do V fica a 85,4% da altura do desenho: a sobra de baixo não conta para a linha */
+footer .poleiro { flex: none; width: .86em; margin: 0 -.03em 0 -.05em; translate: 0 .142em; }
+footer .botao { justify-self: start; padding: .6rem 1.4rem; font-size: 1rem; }
 footer p { font-weight: 600; }
 footer span { display: block; color: var(--suave); font-weight: 400; }
 footer li > * { display: inline-block; padding: .6rem 0; color: inherit; font: inherit; background: none; border: 0; cursor: pointer; }
