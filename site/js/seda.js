@@ -2,7 +2,9 @@
 const FRAGMENTO = `#version 300 es
 precision highp float;
 uniform vec2 tela, foco, cursor;
-uniform float tempo, base, esticada, claro;
+uniform float tempo, base, esticada, claro, abre;
+// Quanto da tela já está coberto por tecido: o resto deixa ver o que vem atrás
+float coberto;
 out vec4 saida;
 float acaso(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
@@ -34,6 +36,7 @@ void cobrir(inout vec3 cor, inout vec3 perola, vec2 p, float d, float forca, flo
     tecido += mix(vec3(.62, .68, .78), luz, .5) * risco * listras;
     float borda = smoothstep(-pixel, pixel, d);
     cor = mix(cor, tecido, borda);
+    coberto = max(coberto, borda);
     // Tema claro: seda pérola, com sombra na dobra de trás e brilho branco na borda
     perola *= 1. - (.10 + .16 * perto) * exp(min(d, 0.) / .07) * fora;
     vec3 cetim = vec3(.865, .885, .915) + .012 * sin(d * 26. + p.x * 2.) - vec3(.055, .050, .040) * (1. - exp(-dentro / .28));
@@ -47,29 +50,31 @@ void main() {
     vec2 q = p - vec2(foco.x, 0.);
     float t = tempo;
     vec3 cor = vec3(.020, .022, .028), perola = vec3(.865, .885, .915);
-    // De trás para a frente; as da frente respondem mais ao cursor
-    #define CAMADA(fundo) vec2(q.x + cursor.x * .05 * fundo, q.y + cursor.y * .025 * fundo)
+    coberto = 1. - smoothstep(0., .3, abre);
+    // De trás para a frente; as da frente respondem mais ao cursor e, ao abrir, caem primeiro
+    #define QUEDA(fundo) (abre * abre * (.9 + fundo * 1.5) + abre * .16 * sin(q.x * (2. + fundo * 2.) + fundo * 7.))
+    #define CAMADA(fundo) vec2(q.x + cursor.x * .05 * fundo, q.y + cursor.y * .025 * fundo - QUEDA(fundo))
     vec2 a = CAMADA(.2), b = CAMADA(.4), c = CAMADA(.6), d = CAMADA(.8);
     cobrir(cor, perola, p, dobra(a, .20, -.05, vec3(.13, 2.1, 3.9 + t * .05), vec3(.02, 5.0, t * .11)), .45, .12, 0.);
     cobrir(cor, perola, p, dobra(b, base - .52, -.16, vec3(.24, 1.9, 5.0 - t * .04), vec3(.02, 4.2, t * .09)), .60, .12, .34 * smoothstep(-.35, .12, q.x));
     cobrir(cor, perola, p, dobra(c, base - .20, .10, vec3(.22, 2.2, 1.5 + t * .045), vec3(.02, 5.1, -t * .08)), .90, .10, 0.);
     cobrir(cor, perola, p, dobra(d, base - .02, -.10, vec3(.13, 2.6, 2.3 - t * .05), vec3(.015, 4.4, t * .1)), .55, .09, .20 * (1. - smoothstep(-1.15, -.75, q.x)));
     // A da frente sustenta o mascote, então só balança de leve
-    cobrir(cor, perola, p, dobra(q, base + .11, 0., vec3(.115, 1.9, -1.571 + sin(t * .16) * .10), vec3(.008, 4.1, t * .07)), .75, .10, 0.);
+    cobrir(cor, perola, p, dobra(q - vec2(0., QUEDA(1.)), base + .11, 0., vec3(.115, 1.9, -1.571 + sin(t * .16) * .10), vec3(.008, 4.1, t * .07)), .75, .10, 0.);
     cor = 1. - exp(-cor * 1.35);
     cor = pow(max(cor, 0.), vec3(.92));
     // Embaixo o tecido se desfaz na cor da página
     float fim = smoothstep(.76, 1., p.y);
     cor = mix(mix(cor, vec3(.0314, .0353, .0431), fim), mix(perola, vec3(.9255, .9373, .9529), fim), claro);
     cor += (acaso(gl_FragCoord.xy) - .5) / 160.;
-    saida = vec4(cor, 1.);
+    saida = vec4(cor, 1.) * coberto * (1. - fim * smoothstep(0., .25, abre));
 }`;
 
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 export function criarSeda(canvas, mascote) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return;
     const programa = gl.createProgram();
     for (const [tipo, codigo] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }'], [gl.FRAGMENT_SHADER, FRAGMENTO]]) {
@@ -86,11 +91,12 @@ export function criarSeda(canvas, mascote) {
     const posicao = gl.getAttribLocation(programa, 'p');
     gl.enableVertexAttribArray(posicao);
     gl.vertexAttribPointer(posicao, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['tela', 'foco', 'cursor', 'tempo', 'base', 'esticada', 'claro'].map(n => [n, gl.getUniformLocation(programa, n)]));
+    const u = Object.fromEntries(['tela', 'foco', 'cursor', 'tempo', 'base', 'esticada', 'claro', 'abre'].map(n => [n, gl.getUniformLocation(programa, n)]));
 
     const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 };
     const temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
-    let visivel = true, ultimo = 0, claro = temaClaro();
+    const topo = canvas.parentElement;
+    let visivel = true, ultimo = 0, claro = temaClaro(), abre = 0;
 
     function medir() {
         const area = canvas.getBoundingClientRect(), v = mascote.getBoundingClientRect();
@@ -108,8 +114,11 @@ export function criarSeda(canvas, mascote) {
         if (parado) requestAnimationFrame(desenhar);
     }
     function desenhar(agora) {
-        // O tecido é lento: 30 quadros por segundo bastam
-        if (agora - ultimo > 30) {
+        // O tecido é lento: 30 quadros por segundo bastam, menos quando ele está caindo
+        const novo = Math.min(1, (parseFloat(topo.style.getPropertyValue('--q')) || 0) / .78), caindo = novo !== abre;
+        if (caindo || (agora - ultimo > 30 && abre < 1)) {
+            abre = novo;
+            gl.uniform1f(u.abre, abre);
             ultimo = agora;
             atual.x += (alvo.x - atual.x) * .06;
             atual.y += (alvo.y - atual.y) * .06;
