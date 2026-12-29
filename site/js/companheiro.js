@@ -49,7 +49,7 @@ export function acompanhar() {
     // Quando a placa da frente cai, ele salta para não cair junto
     document.querySelector('.cena').addEventListener('troca', () => {
         if (calmo || pulando || !aqui.closest('.cena')) return;
-        canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = mascote.pousar;
+        canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = () => mascote.pousar();
     });
     olhar();
 }
