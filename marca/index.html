@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascote vini04dev</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --fundo: #f3f7f8; --tinta: #0b1236; --suave: #5d6a86; --placa: rgba(255,255,255,.7); }
+.noite { --fundo: #070b1c; --tinta: #eef6ff; --suave: #8c9bbd; --placa: rgba(255,255,255,.07); }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Figtree, sans-serif; color: var(--tinta); background: var(--fundo); transition: background .5s, color .5s; }
+canvas { display: block; cursor: pointer; }
+section { width: min(1240px, 90vw); margin-inline: auto; padding-block: 5rem; }
+.palco { display: grid; justify-items: center; align-content: center; min-height: 100svh; padding-block: 2rem; }
+.grande { width: min(52svh, 78vw); aspect-ratio: 1; }
+.marca { display: flex; align-items: flex-end; margin-top: 1.5rem; font-size: clamp(3.4rem, 10vw, 8.5rem); font-weight: 600; line-height: .8; letter-spacing: -.055em; }
+.marca canvas { width: 1.02em; height: 1.02em; margin: 0 -.05em -.13em 0; }
+.marca span span { font-weight: 300; }
+.humores { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2.6rem; padding: 6px; background: var(--placa); border-radius: 99px; }
+button { padding: .7rem 1.2rem; color: inherit; font: 500 1rem Figtree; background: none; border: 0; border-radius: 99px; cursor: pointer; }
+button[aria-pressed=true] { color: var(--fundo); background: var(--tinta); }
+h2 { margin-bottom: 2rem; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.04em; }
+.tamanhos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3.5rem; }
+section img { display: block; width: 100%; margin-bottom: 1.6rem; border-radius: 1vw; }
+</style>
+</head>
+<body>
+<section class="palco">
+    <canvas class="grande" id="grande" aria-label="Mascote em forma de V, de vidro fosco"></canvas>
+    <div class="humores">
+        <button data-humor="normal" aria-pressed="true">Normal</button>
+        <button data-humor="alegre" aria-pressed="false">Alegre</button>
+        <button data-humor="pensando" aria-pressed="false">Pensando</button>
+        <button data-humor="dormindo" aria-pressed="false">Dormindo</button>
+        <button id="piscadela">Piscadela</button>
+        <button id="noite" aria-pressed="false">Fundo escuro</button>
+    </div>
+</section>
+<section>
+    <h2>Como marca</h2>
+    <div class="marca"><canvas data-v></canvas><span>ini04<span>dev</span></span></div>
+</section>
+<section>
+    <h2>Do tamanho de ícone</h2>
+    <div class="tamanhos">
+        <canvas data-v style="width:180px;height:180px"></canvas>
+        <canvas data-v style="width:96px;height:96px"></canvas>
+        <canvas data-v style="width:56px;height:56px"></canvas>
+        <canvas data-v style="width:32px;height:32px"></canvas>
+    </div>
+</section>
+<section>
+    <h2>Banner do LinkedIn</h2>
+    <img src="banner/banner-linkedin-pt.png" alt="Banner em português">
+    <img src="banner/banner-linkedin-en.png" alt="Banner em inglês">
+</section>
+<script type="module">
+import { criarMascote } from '../site/js/mascote.js';
+const grande = criarMascote(document.getElementById('grande'));
+document.querySelectorAll('[data-v]').forEach(c => criarMascote(c, { grao: Math.min(1, c.clientWidth / 160) }));
+const humores = document.querySelectorAll('[data-humor]');
+humores.forEach(b => b.addEventListener('click', () => {
+    humores.forEach(x => x.setAttribute('aria-pressed', x === b));
+    grande.humor(b.dataset.humor);
+}));
+document.getElementById('piscadela').addEventListener('click', () => grande.piscadela());
+const noite = document.getElementById('noite');
+noite.addEventListener('click', () => noite.setAttribute('aria-pressed', document.body.classList.toggle('noite')));
+</script>
+</body>
+</html>

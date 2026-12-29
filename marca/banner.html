@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Banner do LinkedIn (?en para a versão em inglês)</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { overflow: hidden; font-family: Figtree, sans-serif; }
+.banner { --destaque: #fff; --cursor: #dfe7f2; position: relative; aspect-ratio: 4; overflow: hidden; color: #f7f8fa; background: #0c0d10; container-type: inline-size; }
+.banner .seda, .banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.banner div { position: absolute; left: 33%; top: 50%; translate: 0 -50%; }
+.banner p { font-size: 3.55cqw; font-weight: 600; line-height: 1.1; letter-spacing: -.04em; }
+.banner em { position: relative; margin-left: .10em; padding-left: .14em; color: var(--destaque); font-style: normal; }
+.banner em::before { content: ''; position: absolute; left: 0; top: .02em; width: .055em; height: 1.08em; background: var(--cursor); border-radius: 1em; box-shadow: 0 0 .5em var(--cursor); }
+.banner em::after { content: ''; position: absolute; z-index: -1; left: 0; top: .08em; width: 1.7em; height: .95em; background: linear-gradient(90deg, color-mix(in srgb, var(--cursor) 58%, transparent), transparent); filter: blur(.16em); }
+.banner div { z-index: 1; }
+.banner strong { display: flex; gap: 1.7cqw; margin-top: 1.5cqw; font-size: 1.62cqw; font-weight: 600; letter-spacing: -.015em; }
+.banner small { display: block; margin-top: .55cqw; color: #c6cad4; font-size: 1.5cqw; }
+.banner b { display: block; margin-top: 1.5cqw; color: var(--destaque); font-size: 1.75cqw; font-weight: 600; letter-spacing: -.02em; }
+.banner .no-banner { position: absolute; left: 75.5%; top: 9%; width: 21%; aspect-ratio: 1; }
+</style>
+</head>
+<body>
+<div class="banner">
+    <canvas class="seda"></canvas>
+    <div>
+        <p id="titulo">Full stack e <em>IA</em>,<br>da pesquisa ao produto.</p>
+        <strong><span>Python</span><span>Node.js</span><span>TypeScript</span><span>MySQL</span></strong>
+        <small id="areas">Arquitetura de software e visão computacional</small>
+        <b>vini04dev</b>
+    </div>
+    <canvas class="no-banner"></canvas>
+</div>
+<script type="module">
+import { criarMascote } from '../site/js/mascote.js';
+import { desenharSeda } from './seda.js';
+if (location.search === '?en') {
+    document.getElementById('titulo').innerHTML = 'Full stack and <em>AI</em>,<br>from research to product.';
+    document.getElementById('areas').textContent = 'Software architecture and computer vision';
+}
+desenharSeda(document.querySelector('.seda'), [.55, .60, .70], [.88, .92, 1]);
+criarMascote(document.querySelector('.no-banner'), { atento: false, olhar: [-.1, .05] }).humor('piscadela');
+</script>
+</body>
+</html>
