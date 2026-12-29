@@ -37,6 +37,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/profundidade.js"></script>
 <script type="module" src="/js/carrossel.js"></script>
+<script type="module" src="/js/detalhe.js"></script>
 <script type="module" src="/js/tecnologias.js"></script>
 <script type="module" src="/js/github.js"></script>
 <script type="module" src="/js/relevo.js"></script>
@@ -224,6 +225,46 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <p class="aviso" role="status"></p>
     <!-- O mascote pula para o lugar do V e completa a marca -->
     <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>
-</footer>
+</footer>{{#porDentro}}
+<dialog class="detalhe" id="{{id}}" aria-labelledby="{{id}}-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="{{fecharDetalhe}}"></button>
+        <img class="capa" src="/img/sistemas/capa-{{id}}.webp" alt="" width="2000" height="658" loading="lazy">
+        <div class="resumo">
+            <div>
+                <p class="situacao">{{situacao}}</p>
+                <h2 id="{{id}}-nome" tabindex="-1">{{nome}}</h2>
+                <p>{{descricao}}</p>
+                <h3>{{minhaParte}}</h3>
+                <p>{{papel}}</p>
+                <ul class="pilha">{{#pilha}}<li>{{item}}</li>{{/pilha}}</ul>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </div>
+            <div class="janela {{janela}}">
+                <div class="abas" role="tablist" aria-label="{{telasRotulo}}">{{#telasDele}}<button type="button" role="tab" aria-controls="{{id}}-visor">{{tela}}</button>{{/telasDele}}</div>
+                <div class="visor" id="{{id}}-visor" role="tabpanel" tabindex="0">{{#telasDele}}<img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" loading="lazy">{{/telasDele}}</div>
+                <p class="dica">{{roleJanela}}</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>{{arquiteturaTitulo}}</h3><p>{{resumo}}</p></div>
+            <div class="mapa" data-ligacoes="{{ligacoes}}">
+                <svg aria-hidden="true"></svg>{{#colunas}}
+                <div>{{#nos}}<div class="no {{tipo}}" data-no="{{no}}"><b>{{rotuloNo}}</b>{{nota}}</div>{{/nos}}</div>{{/colunas}}
+            </div>
+            <ul class="tipos">{{#legendaMapa}}<li class="{{tipo}}">{{rotuloTipo}}</li>{{/legendaMapa}}</ul>
+        </section>
+        <section>
+            <h3>{{decisoesTitulo}}</h3>
+            <ul class="decisoes">{{#decisoes}}<li>{{item}}</li>{{/decisoes}}</ul>
+        </section>
+        <section>
+            <h3>{{identidadeTitulo}}</h3>{{#tiras}}
+            <div class="estados" style="--tira: url(/img/sistemas/{{tira}}.webp); --tira-escura: url(/img/sistemas/{{tiraEscura}}.webp)">{{#estados}}<figure><i></i><figcaption>{{item}}</figcaption></figure>{{/estados}}</div>{{/tiras}}
+            <div class="pecas">{{#pecas}}<figure class="{{classePeca}}"><img src="/img/sistemas/{{peca}}.webp" alt="" loading="lazy"><figcaption>{{legenda}}</figcaption></figure>{{/pecas}}</div>
+        </section>
+        <a class="botao proximo" href="#{{proximoId}}">{{proximo}} {{proximoNome}}</a>
+    </div>
+</dialog>{{/porDentro}}
 </body>
 </html>

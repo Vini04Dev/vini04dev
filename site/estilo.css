@@ -291,6 +291,111 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .por-dentro h3 .poleiro { display: block; width: 4.2rem; margin: 0 auto .2rem; }
 }
 
+/* O detalhe de um sistema */
+.detalhe { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: clamp(0rem, 3vw, 2.5rem); overflow: hidden auto; overscroll-behavior: contain; color: var(--tinta); background: none; border: 0; scrollbar-width: thin; }
+.detalhe::backdrop { background: rgb(4 5 7 / .84); }
+[data-tema=claro] .detalhe::backdrop { background: rgb(206 212 222 / .84); }
+.ficha { position: relative; width: min(76rem, 100%); margin-inline: auto; padding: clamp(.6rem, 1vw, .9rem); background: linear-gradient(170deg, rgb(var(--fio) / .08), transparent 40rem), var(--placa); border-radius: clamp(1.6rem, 3vw, 2.8rem); box-shadow: inset 0 1.5px 0 rgb(var(--fio) / .28), inset 0 0 0 1px rgb(var(--fio) / .09), 0 3rem 6rem -2rem rgb(0 0 0 / var(--sombra)); }
+.ficha h2:focus { outline: none; }
+.fechar { position: sticky; z-index: 3; top: 1rem; float: right; margin: 1rem 1rem -4.2rem 0; background: var(--vidro); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.fechar::before, .fechar::after { content: ''; grid-area: 1 / 1; width: 1.15rem; height: 2.5px; background: currentColor; border-radius: 9px; rotate: 45deg; }
+.fechar::after { rotate: -45deg; }
+/* Com espaço ao lado, o botão sai de cima do conteúdo */
+@media (min-width: 1400px) { .fechar { margin: .4rem -4.2rem -3.6rem 0; } }
+.capa { display: block; width: 100%; height: auto; aspect-ratio: 3.05; object-fit: cover; border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
+.resumo { display: grid; grid-template-columns: 1fr 1.25fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); }
+.resumo, .ficha section { padding: clamp(1.8rem, 3.4vw, 3.2rem) clamp(.8rem, 3vw, 2.6rem) 0; }
+.resumo h2 { margin-block: .2rem 1.1rem; font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
+.resumo h3 { margin: 1.5rem 0 .3rem; font-size: 1.125rem; letter-spacing: -.01em; }
+.resumo h3 + p, .situacao, .titulo p, .dica { color: var(--suave); }
+.resumo p { text-wrap: pretty; }
+.pilha { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.pilha li { padding: .3rem .9rem; font-size: 1rem; font-weight: 500; background: rgb(var(--fio) / .08); border-radius: 99px; }
+.ficha .acoes { margin-top: 1.4rem; }
+.ficha section h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+/* As telas de verdade, em uma janela que rola por dentro */
+.janela { --canto: clamp(1rem, 1.8vw, 1.6rem); min-width: 0; }
+.abas { display: flex; gap: .2rem; width: fit-content; max-width: 100%; margin: 0 auto 1rem; padding: .3rem; overflow-x: auto; background: rgb(var(--fio) / .07); border-radius: 99px; scrollbar-width: none; }
+.abas button { flex: none; padding: .45rem 1rem; color: var(--suave); font: 500 1rem/1.4 Figtree, sans-serif; background: none; border: 0; border-radius: 99px; cursor: pointer; transition: color .25s, background .25s; }
+.abas [aria-selected=true] { color: var(--contraste); background: var(--prata); }
+.visor { position: relative; overflow: hidden auto; aspect-ratio: 1.6; background: #fff; border-radius: var(--canto); box-shadow: 0 0 0 .4rem rgb(var(--fio) / .1), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); overscroll-behavior: auto; scrollbar-width: thin; }
+.visor img { display: block; width: 100%; height: auto; }
+.visor img[hidden] { display: none; }
+.dica { margin-top: 1.2rem; font-size: 1rem; text-align: center; visibility: hidden; }
+.longa .dica { visibility: visible; }
+.telefone .visor { width: min(15.5rem, 100%); margin-inline: auto; aspect-ratio: .5; border: .5rem solid #0b0c0f; border-radius: 2.6rem; box-shadow: 0 0 0 1.5px rgb(var(--fio) / .35), 0 2.4rem 4rem -1.6rem rgb(0 0 0 / var(--sombra)); scrollbar-width: none; }
+/* Arquitetura: as linhas são medidas no navegador (detalhe.js) */
+.titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; }
+.mapa { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: clamp(3rem, 8vw, 7rem); margin-top: 1.4rem; padding: clamp(1.4rem, 3vw, 2.6rem); background: rgb(var(--fio) / .045); border-radius: clamp(1.2rem, 2.4vw, 2.1rem); }
+.mapa > div { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 1.6rem; max-width: 15rem; }
+.mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa path { fill: none; stroke: rgb(var(--fio) / .3); stroke-width: 1.5; transition: stroke .3s; }
+.mapa .pulso { stroke: var(--prata); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; animation: pulso 3.3s cubic-bezier(.5, 0, .4, 1) infinite; }
+@keyframes pulso { 0% { stroke-dashoffset: .12; } 62%, 100% { stroke-dashoffset: -1.02; } }
+.mapa text { fill: var(--suave); font-size: .9rem; font-weight: 500; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--placa); stroke-width: .7rem; stroke-linejoin: round; }
+.no { padding: .8rem 1.1rem; color: var(--suave); font-size: .95rem; line-height: 1.35; background: var(--placa); border-radius: 1.1rem; box-shadow: inset 0 0 0 1.5px rgb(var(--fio) / .22); transition: opacity .3s; }
+.no b { display: block; color: var(--tinta); font-size: 1.05rem; font-weight: 600; }
+.no.servico { color: var(--contraste); background: var(--prata); box-shadow: none; }
+.no.servico b { color: inherit; }
+.no.dados { background: color-mix(in srgb, var(--placa), rgb(var(--fio)) 14%); box-shadow: none; }
+.no.externo { background: none; border: 1.5px dashed rgb(var(--fio) / .4); box-shadow: none; }
+.mapa g { transition: opacity .3s; }
+.focado .no:not(.aceso), .focado g:not(.aceso) { opacity: .22; }
+.focado .aceso path:first-child { stroke: rgb(var(--fio) / .75); }
+.tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.5rem; margin-top: 1rem; padding: 0; color: var(--suave); font-size: 1rem; list-style: none; }
+.tipos li::before { content: ''; display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: .25rem; box-shadow: inset 0 0 0 1.5px rgb(var(--fio) / .4); }
+.tipos .servico::before { background: var(--prata); }
+.tipos .dados::before { background: rgb(var(--fio) / .25); box-shadow: none; }
+.tipos .externo::before { border: 1.5px dashed rgb(var(--fio) / .6); box-shadow: none; }
+.decisoes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem clamp(2rem, 5vw, 4.5rem); margin-top: 1.4rem; padding: 0; list-style: none; }
+.decisoes li { padding-top: 1.1rem; border-top: 1.5px solid rgb(var(--fio) / .16); text-wrap: pretty; }
+/* Identidade: os desenhos ficam no fundo da própria marca */
+.estados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem .5rem; margin-top: 1.4rem; padding: clamp(1.2rem, 2.6vw, 2.2rem); color: #1c1a24; background: var(--fundo-claro); border-radius: clamp(1.2rem, 2.4vw, 2.1rem); }
+.estados i { display: block; aspect-ratio: 1.25; background: var(--tira) 0 0 / 800% 100%; }
+.estados figure:nth-child(2) i { background-position-x: calc(1 / 7 * 100%); }
+.estados figure:nth-child(3) i { background-position-x: calc(2 / 7 * 100%); }
+.estados figure:nth-child(4) i { background-position-x: calc(3 / 7 * 100%); }
+.estados figure:nth-child(5) i { background-position-x: calc(4 / 7 * 100%); }
+.estados figure:nth-child(6) i { background-position-x: calc(5 / 7 * 100%); }
+.estados figure:nth-child(7) i { background-position-x: calc(6 / 7 * 100%); }
+.estados figure:nth-child(8) i { background-position-x: calc(7 / 7 * 100%); }
+.estados figcaption { font-weight: 500; line-height: 1.25; text-align: center; }
+#no-corre { --fundo-claro: #f4f4f5; }
+#casualsoft { --fundo-claro: #f8f4fa; }
+#sesspsoft { --fundo-claro: #f3f7fc; }
+[data-tema=escuro] :is(#casualsoft, #sesspsoft) .estados { color: #f7f8fa; }
+[data-tema=escuro] :is(#casualsoft, #sesspsoft) .estados i { background-image: var(--tira-escura); }
+[data-tema=escuro] #casualsoft { --fundo-claro: #170a1d; }
+[data-tema=escuro] #sesspsoft { --fundo-claro: #051532; }
+.pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 1rem; margin-top: 1rem; }
+.pecas img { display: block; width: 100%; height: auto; border-radius: clamp(.9rem, 1.8vw, 1.6rem); }
+.pecas .larga { display: flex; flex-direction: column; grid-column: span 2; }
+.larga img { flex: 1 1 0; min-height: 0; object-fit: cover; }
+.pecas figcaption { margin-top: .5rem; color: var(--suave); font-size: 1rem; text-align: center; }
+.proximo { display: block; width: fit-content; margin: clamp(2rem, 4vw, 3.4rem) auto clamp(1.2rem, 2vw, 2rem); }
+@media (max-width: 860px) {
+    .detalhe { padding: 0; }
+    .ficha { padding-bottom: 1.5rem; border-radius: 0; }
+    .capa { height: 11.5rem; aspect-ratio: auto; object-position: 4% 50%; }
+    .resumo, .decisoes { grid-template-columns: minmax(0, 1fr); }
+    .abas { margin-inline: 0; }
+    .telefone .abas { margin-inline: auto; }
+    .estados { grid-template-columns: 1fr 1fr; }
+    .pecas { gap: .9rem .6rem; }
+    .pecas:not(:has(.larga)) { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+    .mapa { flex-direction: column; gap: 3.6rem; padding-inline: .7rem; }
+    .mapa > div { flex-direction: row; gap: .5rem; max-width: none; }
+    .no { flex: 1; min-width: 0; max-width: 15rem; padding: .7rem .6rem; font-size: .84rem; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+    .mapa > div:has(> :nth-child(4)) { flex-wrap: wrap; row-gap: .9rem; }
+    .mapa > div:has(> :nth-child(4)) .no { flex: 1 0 40%; }
+    .no b { font-size: .95rem; line-height: 1.2; }
+}
+/* O ícone cresce até virar a capa */
+::view-transition-group(sistema) { animation-duration: .62s; animation-timing-function: cubic-bezier(.3, 1.12, .4, 1); }
+.abrindo-detalhe::view-transition-old(sistema), .abrindo-detalhe::view-transition-new(sistema) { height: 100%; object-fit: cover; border-radius: 1.8rem; mix-blend-mode: normal; }
+
 /* GitHub: um ponto de luz para cada dia */
 .github { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2.2rem 2rem; margin-top: clamp(5rem, 11vw, 9rem); }
 .github h3 { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
