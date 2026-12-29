@@ -32,7 +32,7 @@ function olhar() {
     if (pulando) return;
     if (aqui !== canto && longe(aqui) < .96) return;
     const perto = poleiros.map(p => [longe(p), p]).sort((a, b) => a[0] - b[0])[0];
-    const destino = perto[0] < .78 ? perto[1] : canto;
+    const destino = perto[0] < .9 ? perto[1] : canto;
     if (destino !== aqui) pular(destino);
 }
 if (mascote) {
