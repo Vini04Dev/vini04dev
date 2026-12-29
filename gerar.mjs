@@ -42,7 +42,7 @@ function gerar() {
 
 gerar();
 if (process.argv.includes('--servir')) {
-    const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
+    const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' };
     createServer(async (pedido, resposta) => {
         if (pedido.url === '/api/github') {
             const dados = await contribuicoes().catch(() => null);

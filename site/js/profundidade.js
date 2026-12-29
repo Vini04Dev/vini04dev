@@ -49,8 +49,8 @@ function mover(y) {
     cartas.forEach((c, i) => {
         por(c, '--v', suave((y + alto - c.inicio) / Math.max(1, alto - (c.inicio - c.preso)), 0, 1));
         const proxima = cartas[i + 1];
-        const passeio = Math.max(0, Math.min(1, (y - c.preso - alto * .03) / (proxima ? proxima.inicio - alto * .85 - c.preso : alto * .9)));
-        if (c.passeio !== passeio) c.mostrar(c.passeio = passeio);
+        // A gravação toca com a carta inteira na tela, até a próxima cobrir metade dela
+        c.mostrar(y >= c.preso - 2 && y < (proxima ? proxima.inicio - alto * .5 : c.preso + alto));
         por(c, '--r', proxima ? suave(y, proxima.inicio - alto, proxima.preso) : 0);
     });
     por(rodape, '--s', suave(y, raiz.scrollHeight - alto * 1.85, raiz.scrollHeight - alto * 1.02));
