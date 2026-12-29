@@ -101,6 +101,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
    --d é a distância de cada uma até a frente: 0 na frente, 1 é a próxima, -1 já caiu */
 .palco > h3, .janelas-titulo { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
 #projetos > h2 { margin-bottom: 1.4rem; }
+.viva { margin-top: -7.5rem; }
 .dizer h4 { font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 .dizer p { max-width: 29rem; margin-top: 1.1rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
 .dizer .tecnicas { margin-top: .9rem; font-size: 1rem; }
@@ -111,7 +112,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .mostra { position: relative; width: var(--l); aspect-ratio: 1.6; }
 .mostra img { position: absolute; display: block; }
 .mostra .tela { inset: 0; width: 100%; border-radius: 1.1rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 0 0 .5rem rgb(150 162 184 / .16), 0 0 0 calc(.5rem + 1px) rgb(255 255 255 / .1), 0 3rem 4rem -1.5rem rgb(0 0 0 / .8); }
-.mostra .sobre { inset: auto -3% -14% auto; width: 57%; }
+.mostra .sobre { inset: auto -3% -14% auto; width: 60%; }
 .mostra .celular { right: 3%; bottom: -13%; width: 23%; border: .42rem solid #14161b; border-radius: 1.7rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .3), 0 2.4rem 3rem -1rem rgb(0 0 0 / .8); }
 .celulares .celular { top: 0; bottom: auto; left: 50%; right: auto; width: 31%; margin-left: -15.5%; border-width: .5rem; border-radius: 2.2rem; }
 .celulares .esq { rotate: -9deg; translate: -78% 9%; scale: .9; }
@@ -132,6 +133,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (max-width: 860px), (orientation: portrait) {
     .palco article { grid-template-columns: 1fr; gap: 3.4rem; }
     .viva .palco { --l: min(100%, 47svh); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; padding-block: 5.2rem 6.6rem; }
+    .viva { margin-top: -4.6rem; }
     .viva .palco > h3 { grid-area: 1 / 1; }
     .viva .mostra { grid-area: 2 / 1; width: var(--l); margin-top: 1.5rem; }
     .viva .dizer { z-index: 6; grid-area: 3 / 1; align-self: end; }
