@@ -192,7 +192,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .folha { position: relative; z-index: 4; margin-top: -150svh; padding: 0 max(1.5rem, 50vw - 40rem); pointer-events: none; }
 .viva .folha > :not(.chegada) { pointer-events: auto; }
 .viva .chegada { height: 215svh; margin-bottom: -75svh; }
-.viva .janelas-titulo { position: sticky; top: 0; display: grid; place-content: center; height: 100svh; margin: 0; font-size: min(11.6vw, 24svh); letter-spacing: -.055em; text-align: center; opacity: calc(var(--t, 0) * 2.2 - .15 - var(--sai, 0) * 2.4); filter: blur(calc((1 - var(--t, 0)) * 16px + var(--sai, 0) * 8px)); transform: perspective(900px) translateZ(calc((1 - var(--t, 0)) * -2600px + var(--sai, 0) * -420px)); }
+.viva .janelas-titulo { position: sticky; top: 0; display: grid; place-content: center; height: 100svh; margin: 0; font-size: min(9.8vw, 24svh, 11rem); letter-spacing: -.055em; white-space: nowrap; opacity: calc(var(--t, 0) * 2.2 - .15 - var(--sai, 0) * 2.4); filter: blur(calc((1 - var(--t, 0)) * 16px + var(--sai, 0) * 8px)); transform: perspective(900px) translateZ(calc((1 - var(--t, 0)) * -2600px + var(--sai, 0) * -420px)); }
 .viva .janelas-titulo .poleiro { position: absolute; top: 50%; right: 0; width: min(1.5em, 11rem); margin: 0; translate: 0 -108%; }
 @media (max-width: 860px), (orientation: portrait) {
     .palco article { grid-template-columns: 1fr; gap: 3.4rem; }
