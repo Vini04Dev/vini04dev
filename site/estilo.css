@@ -1,6 +1,5 @@
-:root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; --metal: linear-gradient(170deg, #f4f7fb, #c9d2df 60%, #e6ecf4); --anel: #fff 0 3%, #59606d 12%, #16181d 24%, #cfd8e5 37%, #808999 44%, #121417 60%, #f7faff 73%, #474d59 86%, #fff; }
-[data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #717987; --metal: linear-gradient(170deg, #31353e, #14161b 60%, #262a32); --anel: #14161b 0 3%, #aeb6c2 12%, #fff 24%, #3d434e 37%, #8c95a3 44%, #f4f6f9 60%, #14161b 73%, #b9c0cb 86%, #14161b; }
-[data-tema=claro] .botao.cheio { --brilho: rgb(150 162 182 / .6); }
+:root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; --leitoso: rgb(62 67 78 / .82); --quina: .3; --clarao: .22; --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
+[data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #717987; --leitoso: rgb(252 253 255 / .86); --quina: 1; --clarao: .95; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
 body { color: var(--tinta); font: 400 1.125rem/1.5 Figtree, system-ui, sans-serif; overflow-x: hidden; }
@@ -51,16 +50,13 @@ h1 span { display: block; }
 .tecnologias { display: flex; flex-wrap: wrap; font-size: clamp(1.05rem, 1.1vw, 1.4rem); gap: .3rem 1.7rem; margin-top: 1.5rem; padding: 0; font-weight: 600; list-style: none; }
 .links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.4rem; }
 
-/* Botão: um fio de metal corre em volta e a luz por dentro segue o mouse, como nas dobras da seda */
-@property --giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.botao { --brilho: rgb(var(--fio) / .3); position: relative; isolation: isolate; display: inline-block; padding: .9rem 1.8rem; font: 600 1.125rem/1.5 Figtree, sans-serif; background: var(--vidro); border: 0; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(var(--fio) / .14); cursor: pointer; transition: translate .5s cubic-bezier(.2, 1.6, .4, 1), scale .35s cubic-bezier(.2, 1.8, .4, 1); }
-.botao::after { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(5.5rem circle at var(--x, 50%) var(--y, 120%), var(--brilho), transparent); border-radius: inherit; opacity: 0; transition: opacity .35s; }
-.botao.cheio { --brilho: rgb(255 255 255 / .95); color: var(--contraste); background: var(--metal); box-shadow: none; }
-.botao.cheio::before { content: ''; position: absolute; inset: -5px; padding: 2px; background: conic-gradient(from var(--giro), var(--anel)); border-radius: inherit; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 .5rem rgb(var(--fio) / .35)); animation: anel 7s linear infinite; }
+/* Botão: vidro fosco e opaco, o mesmo do mascote. A luz passa por dentro e ele amassa ao apertar */
+.botao { position: relative; isolation: isolate; display: inline-block; padding: .95rem 1.9rem; overflow: hidden; color: var(--tinta); font: 600 1.125rem/1.5 Figtree, sans-serif; background: var(--leitoso); border: 0; border-radius: 99px; box-shadow: inset 0 1.5px 1px rgb(255 255 255 / var(--quina)), inset 0 0 0 1px rgb(var(--fio) / .12), inset 0 -.5rem .9rem rgb(var(--fio) / .06), 0 .8rem 1.8rem -.9rem rgb(0 0 0 / .55); cursor: pointer; transition: translate .5s cubic-bezier(.2, 1.6, .4, 1), scale .45s cubic-bezier(.2, 2.2, .4, 1); }
+.botao::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--grao); mix-blend-mode: soft-light; opacity: .75; }
+.botao::after { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(4.5rem circle at var(--x, 20%) var(--y, 0%), rgb(255 255 255 / var(--clarao)), transparent); opacity: .45; transition: opacity .35s; }
+.botao.cheio { --clarao: .75; color: #05122f; background: linear-gradient(112deg, #58d3b2 0%, #a4f5dc 17%, #63d6bd 33%, #6fb8f7 52%, #9ccaff 68%, #5b93f6 84%, #7fb1ff 100%); box-shadow: inset 0 1.5px 1px rgb(255 255 255 / .8), inset 0 0 .5rem rgb(190 240 255 / .55), inset 0 -.55rem .9rem rgb(20 70 200 / .34), 0 .9rem 2rem -.9rem rgb(60 140 240 / .7); }
 .botao:hover::after, .botao:focus-visible::after { opacity: 1; }
-.botao.cheio:hover::before, .botao.cheio:focus-visible::before { inset: -6px; padding: 3px; animation-duration: 2.4s; }
-.botao:active { scale: .94; }
-@keyframes anel { to { --giro: 360deg; } }
+.botao:active { scale: 1.05 .88; }
 @media (hover: hover) {
     .idioma:hover, .tema:hover { background: rgb(var(--fio) / .2); }
 }
@@ -73,7 +69,7 @@ h1 span { display: block; }
     .tecnologias { gap: .3rem 1.3rem; margin-top: 1.1rem; }
     .links { margin-top: 1.7rem; }
 }
-@media (prefers-reduced-motion: reduce) { .escrita.parada::after, .botao.cheio::before { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .escrita.parada::after { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
 
 /* Seções */
 .secao { width: min(80rem, 100% - 3rem); margin-inline: auto; padding-block: clamp(5rem, 11vw, 9rem) 0; scroll-margin-top: 1rem; }
