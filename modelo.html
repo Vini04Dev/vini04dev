@@ -11,8 +11,14 @@
 <link rel="apple-touch-icon" href="/img/icone-celular.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// A abertura cobre a página até tudo carregar. Trocar de idioma não repete, e sem resposta ela sai sozinha
+try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); delete sessionStorage.semAbertura; } catch {}
+setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'), 16000);
+</script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
 <link rel="stylesheet" href="/estilo.css">
+<script type="module" src="/js/abertura.js"></script>
 <script type="module" src="/js/topo.js"></script>
 <script type="module" src="/js/escrita.js"></script>
 <script type="module" src="/js/contato.js"></script>
@@ -25,6 +31,7 @@
 <script type="module" src="/js/github.js"></script>
 </head>
 <body>
+<div class="abertura" aria-hidden="true"><canvas></canvas><p>0</p></div>
 <a class="pular" href="#conteudo">{{pular}}</a>
 <header>
     <nav class="barra" aria-label="{{navegacao}}">

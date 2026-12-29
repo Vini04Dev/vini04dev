@@ -5,7 +5,7 @@ in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
 const FRAGMENTO = `#version 300 es
 precision highp float;
 uniform vec2 tela, olhar, giro;
-uniform float tempo, piscar, alegria, piscadela, espiar, amasso, grao;
+uniform float tempo, forca, piscar, alegria, piscadela, espiar, amasso, grao;
 out vec4 saida;
 
 float acaso(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -126,10 +126,14 @@ void main() {
     vec2 s = o + vec2(0, .03);
     float arco = max(abs(length(s) - .098) - .030, -s.y - .012);
     forma = mix(forma, arco, feliz);
+    // Fazendo força: os olhos se fecham em > <
+    vec2 m = vec2(o.x * lado + .075, abs(o.y)), h = vec2(.15, .088);
+    float aperto = length(m - h * clamp(dot(m, h) / dot(h, h), 0., 1.)) - .027;
+    forma = mix(forma, aperto, forca);
     float olho = (1. - smoothstep(-pixel, pixel * 1.3, forma)) * step(0., p.z);
     vec3 tinta = vec3(.025, .035, .12) + .10 * smoothstep(.10, -.16, o.y) * vec3(.2, .4, 1.);
     float brilho = 1. - smoothstep(.024, .036, length(o - vec2(-.030, .058)));
-    tinta = mix(tinta, vec3(1), brilho * (1. - feliz) * (1. - smoothstep(.45, .9, fechado)));
+    tinta = mix(tinta, vec3(1), brilho * (1. - max(feliz, forca)) * (1. - smoothstep(.45, .9, fechado)));
     cor = mix(cor, tinta, olho);
 
     saida = vec4(clamp(cor, 0., 1.) * cobre, cobre);
@@ -158,10 +162,10 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
     gl.enableVertexAttribArray(0);
     gl.bindAttribLocation(programa, 0, 'p');
     gl.vertexAttribPointer(gl.getAttribLocation(programa, 'p'), 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['tela', 'olhar', 'giro', 'tempo', 'piscar', 'alegria', 'piscadela', 'espiar', 'amasso', 'grao']
+    const u = Object.fromEntries(['tela', 'olhar', 'giro', 'tempo', 'forca', 'piscar', 'alegria', 'piscadela', 'espiar', 'amasso', 'grao']
         .map(nome => [nome, gl.getUniformLocation(programa, nome)]));
 
-    const atual = { x: 0, y: 0, piscar: 0, alegria: 0, piscadela: 0, espiar: 0, amasso: 0, impulso: 0 };
+    const atual = { x: 0, y: 0, piscar: 0, alegria: 0, forca: 0, piscadela: 0, espiar: 0, amasso: 0, impulso: 0 };
     let humor = 'normal', proximaPiscada = 1.6, felizAte = 0, piscadelaAte = 0, espiarAte = 0, visivel = true, inicio = performance.now(), antes = inicio;
 
     function desenhar(agora) {
@@ -174,6 +178,9 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         const r = canvas.getBoundingClientRect();
         let [x, y] = olhar;
         if (humor === 'pensando') { x = Math.sin(t * 1.6) * .8; y = .9; }
+        else if (humor === 'forca') { x = 0; y = -.2; }
+        // Espiando da beirada: olha para dentro da página, de um lado ao outro
+        else if (humor === 'espiando') { x = -.75 + Math.sin(t * 3.2) * .25; y = .1; }
         else if (humor === 'dormindo') {
             y = -.5;
             // Espiando, olha para um lado, depois para o outro
@@ -196,6 +203,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         atual.piscar = humor === 'dormindo' ? Math.min(1, atual.piscar + passo * 3) : fecha;
         ir('alegria', humor === 'alegre' || t < felizAte ? 1 : 0, 16);
 
+        ir('forca', humor === 'forca' ? 1 : 0, 26);
         ir('piscadela', piscando ? 1 : 0, 20);
         ir('espiar', humor === 'dormindo' && t < espiarAte ? 1 : 0, 7);
 
@@ -210,6 +218,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         gl.uniform2f(u.giro, atual.x * .34 + Math.sin(t * .7) * .05, -atual.y * .22 + Math.sin(t * .9) * .03);
         gl.uniform1f(u.tempo, t);
         gl.uniform1f(u.piscar, atual.piscar);
+        gl.uniform1f(u.forca, atual.forca);
         gl.uniform1f(u.alegria, atual.alegria);
         gl.uniform1f(u.piscadela, atual.piscadela);
         gl.uniform1f(u.espiar, atual.espiar);
@@ -233,7 +242,8 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
             if (humor === 'dormindo') { espiarAte = agora + 2.4; return; }
             atual.impulso += .9; piscadelaAte = agora + .75;
         },
-        pousar() { atual.impulso += 1.7; },
+        pousar(peso = 1) { atual.impulso += 1.7 * peso; },
+        sair() { visivel = false; canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
         cutucar() { atual.impulso += 2.6; felizAte = (performance.now() - inicio) / 1000 + 1.1; },
     };
     canvas.addEventListener('click', mascote.cutucar);

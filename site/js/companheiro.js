@@ -41,7 +41,9 @@ function olhar() {
     const destino = perto[0] < .9 ? perto[1] : canto;
     if (destino !== aqui) pular(destino);
 }
-if (mascote) {
+// Na abertura ele espera a vez dele; quem chama é abertura.js
+export function acompanhar() {
+    if (!mascote) return;
     addEventListener('scroll', olhar, { passive: true });
     addEventListener('resize', olhar);
     // Quando a placa da frente cai, ele salta para não cair junto
@@ -51,3 +53,4 @@ if (mascote) {
     });
     olhar();
 }
+if (!document.documentElement.classList.contains('abrindo')) acompanhar();
