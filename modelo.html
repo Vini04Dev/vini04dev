@@ -66,9 +66,9 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
     </section>
 
     <section class="secao" id="projetos">
-        <h2>{{projetosTitulo}}</h2>
         <div class="cena">
             <div class="palco">
+                <h2>{{projetosTitulo}}</h2>
                 <h3>{{sistemasTitulo}}</h3>{{#sistemas}}
                 <article>
                     <div class="dizer">
@@ -88,6 +88,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
                 <span class="poleiro"></span>
             </div>
         </div>
+        <div class="folha">
         <h3 class="janelas-titulo">{{sitesTitulo}}</h3>
         <div class="janelas">{{#sites}}
             <article>
@@ -107,6 +108,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
             </div>
             <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
             <div class="calendario" aria-hidden="true"><div>{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}</div><div>{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div></div>
+        </div>
         </div>
     </section>
 

@@ -13,13 +13,17 @@ function marcar(link) {
         marcador.style.translate = link.offsetLeft + 'px 0';
     }
 }
-const olho = new IntersectionObserver(entradas => {
-    for (const e of entradas) {
-        const link = links.get(e.target) ?? null;
-        if (e.isIntersecting) marcar(link);
-        else if (link && link === atual) marcar(null);
+// A seção pode começar atrás do topo; o começo que vale é aquele para onde o link leva
+function procurar() {
+    const meio = innerHeight * .45;
+    let link = null;
+    for (const [secao, a] of links) {
+        const r = secao.getBoundingClientRect();
+        if (r.top - parseFloat(getComputedStyle(secao).scrollMarginTop) <= meio && r.bottom > meio) link = a;
     }
-}, { rootMargin: '-45% 0px -54% 0px' });
-for (const secao of links.keys()) olho.observe(secao);
+    if (link !== atual) marcar(link);
+}
+addEventListener('scroll', procurar, { passive: true });
+procurar();
 document.fonts.ready.then(() => marcar(atual));
 addEventListener('resize', () => marcar(atual));

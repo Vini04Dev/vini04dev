@@ -1,59 +1,108 @@
-// A rolagem passa os sistemas, um de cada vez. Cada um chega fechado, se abre em camadas e se fecha antes de cair
-const cena = document.querySelector('.cena'), palco = cena.querySelector('.palco'), itens = [...palco.querySelectorAll('article')];
-const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem) and (prefers-reduced-motion: no-preference), (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
-const n = itens.length, passos = document.createElement('div');
-const suave = (x, de, ate) => { const k = Math.max(0, Math.min(1, (x - de) / (ate - de))); return k * k * (3 - 2 * k); };
-let frente = 0;
+// A rolagem conduz tudo: a seda do topo cai, a câmera mergulha no corredor dos sistemas, para em cada um
+// enquanto ele se abre em camadas e, no fim, os sites sobem por cima
+import { criarMundo } from './mundo.js';
+import { suave } from './malhas.js';
 
-function andar() {
-    if (!cabe.matches) return;
-    const r = cena.getBoundingClientRect(), curso = r.height - innerHeight;
-    if (r.top > innerHeight || r.bottom < 0) return;
-    const p = Math.max(0, Math.min(n - .001, -r.top / curso * n)), i = Math.floor(p);
-    const f = p - i, ultimo = i === n - 1, posicao = i + (ultimo ? 0 : suave(f, .74, 1));
-    const aberto = suave(f, .14, .36) * (ultimo ? 1 : 1 - suave(f, .6, .76));
+const topo = document.querySelector('.topo'), cena = document.querySelector('.cena'), palco = cena.querySelector('.palco');
+const itens = [...palco.querySelectorAll('article')], n = itens.length, passos = document.createElement('div');
+const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem) and (prefers-reduced-motion: no-preference), (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
+const canvas = document.createElement('canvas'), mundo = criarMundo(canvas, itens);
+// Em telas: o mergulho e o tempo de cada projeto
+const MERGULHO = 1.15, CADA = 1.35;
+const cursor = { x: 0, y: 0, ax: 0, ay: 0 }, temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
+let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro();
+
+function posicionar(tela) {
+    const q = Math.max(0, Math.min(1, tela / MERGULHO)), p = Math.max(0, Math.min(n - .001, (tela - MERGULHO) / CADA));
+    const i = Math.floor(p), f = p - i, ultimo = i === n - 1;
+    const aberto = suave(f, .14, .36) * (ultimo ? 1 : 1 - suave(f, .58, .74));
+    const viagem = ultimo ? 0 : Math.max(0, Math.min(1, (f - .66) / .34));
+    const onde = q < 1 ? -((1 - q) ** 1.4) : i + viagem, texto = q < 1 ? onde * 7 : i + suave(viagem, .1, .9);
+
+    topo.style.setProperty('--q', q.toFixed(4));
+    topo.classList.toggle('passou', q >= .8);
+    // O mascote só pousa onde já dá para ver, então é avisado quando isso muda
+    if (topo.classList.contains('fora') !== q > .22 || palco.classList.contains('fora') !== q < .86) {
+        topo.classList.toggle('fora', q > .22);
+        palco.classList.toggle('fora', q < .86);
+        cena.dispatchEvent(new Event('palco'));
+    }
+    palco.style.setProperty('--q', q.toFixed(4));
     palco.style.setProperty('--a', aberto.toFixed(4));
     itens.forEach((item, j) => {
-        item.style.setProperty('--d', (j - posicao).toFixed(4));
+        item.style.setProperty('--d', (j - texto).toFixed(4));
         item.style.setProperty('--a', j === i ? aberto.toFixed(4) : 0);
-        item.classList.toggle('aberto', j === i && aberto > 0);
-        item.children[0].style.pointerEvents = Math.abs(j - posicao) < .3 ? '' : 'none';
+        item.classList.toggle('longe', Math.abs(j - texto) > .4);
     });
-    if (Math.round(posicao) !== frente) {
-        frente = Math.round(posicao);
+    const novo = Math.max(0, Math.round(texto));
+    if (novo !== frente) {
+        frente = novo;
         cena.dispatchEvent(new Event('troca'));
     }
-    [...passos.children].forEach((b, j) => b.classList.toggle('agora', j === frente));
+    [...passos.children].forEach((b, j) => {
+        b.classList.toggle('agora', j === frente);
+        if (j === frente) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    return { onde, aberto, frente: i, recuo: suave(tela, MERGULHO + n * CADA, MERGULHO + n * CADA + 1) };
+}
+const alvo = () => -cena.getBoundingClientRect().top / innerHeight;
+function quadro(agora) {
+    const falta = alvo() - visto, passou = Math.min(.05, (agora - antes) / 1000);
+    antes = agora;
+    // Pulos longos, como um clique no menu, não atravessam o corredor inteiro
+    visto = Math.abs(falta) > 2.5 ? alvo() : visto + falta * (1 - Math.exp(-passou * 11));
+    if (visto > MERGULHO + n * CADA + 1.1 || !viva) { rodando = false; return; }
+    cursor.ax += (cursor.x - cursor.ax) * (1 - Math.exp(-passou * 5));
+    cursor.ay += (cursor.y - cursor.ay) * (1 - Math.exp(-passou * 5));
+    claro += (temaClaro() - claro) * (1 - Math.exp(-passou * 8));
+    const estado = posicionar(visto);
+    if (visto > .02) mundo.desenhar({ ...estado, mx: cursor.ax, my: cursor.ay, tempo: agora / 1000 % 3600, claro });
+    requestAnimationFrame(quadro);
+}
+function acordar() {
+    if (rodando || !viva || alvo() > MERGULHO + n * CADA + 1.1) return;
+    rodando = true;
+    antes = performance.now();
+    requestAnimationFrame(quadro);
 }
 function irPara(j) {
-    const r = cena.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (j + .06) / n });
+    scrollTo({ top: scrollY + (alvo() * -1 + MERGULHO + (j + .06) * CADA) * innerHeight });
 }
 function montar() {
-    cena.classList.toggle('viva', cabe.matches);
+    viva = cabe.matches && mundo !== null;
+    document.documentElement.classList.toggle('viva', viva);
     for (const item of itens) {
         const [texto, pontos] = item.querySelector('.virada').children;
         item.style.setProperty('--falta', Math.max(0, pontos.offsetHeight - texto.offsetHeight) + 'px');
     }
-    andar();
+    if (!viva) return;
+    mundo.medir(palco.getBoundingClientRect(), itens[0].querySelector('.mostra').getBoundingClientRect());
+    visto = alvo();
+    posicionar(visto);
+    acordar();
 }
 
-cena.style.setProperty('--n', n);
+cena.style.setProperty('--telas', MERGULHO + n * CADA);
+canvas.className = 'mundo';
+canvas.setAttribute('aria-hidden', 'true');
+palco.prepend(canvas);
 passos.className = 'passos';
 itens.forEach((item, j) => {
-    item.children[1].style.zIndex = n - j;
     const passo = document.createElement('button');
     passo.type = 'button';
     passo.textContent = item.querySelector('h4').textContent;
     passo.addEventListener('click', () => irPara(j));
     passos.append(passo);
-    // Com o teclado, chegar em um link traz a placa dele para a frente
-    item.addEventListener('focusin', () => { if (cabe.matches && j !== frente) irPara(j); });
+    // Com o teclado, chegar em um link traz o projeto dele para a frente
+    item.addEventListener('focusin', () => { if (viva && (j !== frente || palco.classList.contains('fora'))) irPara(j); });
 });
 palco.append(passos);
-palco.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') palco.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); });
-addEventListener('scroll', andar, { passive: true });
+addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') Object.assign(cursor, { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 });
+}, { passive: true });
+addEventListener('scroll', acordar, { passive: true });
 addEventListener('resize', montar);
+addEventListener('idioma', () => { mundo?.rotular(); montar(); });
 document.fonts.ready.then(montar);
 cabe.addEventListener('change', montar);
 montar();

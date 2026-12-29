@@ -12,7 +12,7 @@ let aqui = canvas.parentElement, pulando = null;
 // Distância do poleiro até o meio da tela: 0 no meio, 1 na borda
 const longe = p => {
     const r = p.getBoundingClientRect();
-    return r.width ? Math.abs((r.y + r.height / 2) / innerHeight - .5) * 2 : 9;
+    return r.width && !p.closest('.fora') ? Math.abs((r.y + r.height / 2) / innerHeight - .5) * 2 : 9;
 };
 function pular(para) {
     const de = canvas.getBoundingClientRect();
@@ -46,7 +46,8 @@ export function acompanhar() {
     if (!mascote) return;
     addEventListener('scroll', olhar, { passive: true });
     addEventListener('resize', olhar);
-    // Quando a placa da frente cai, ele salta para não cair junto
+    document.querySelector('.cena').addEventListener('palco', olhar);
+    // Quando a câmera passa ao próximo projeto, ele salta junto
     document.querySelector('.cena').addEventListener('troca', () => {
         if (calmo || pulando || !aqui.closest('.cena')) return;
         canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = () => mascote.pousar();
