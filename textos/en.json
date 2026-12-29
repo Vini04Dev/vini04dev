@@ -79,5 +79,26 @@
         }
       ]
     }
+  ],
+  "pesquisaTitulo": "Research",
+  "artigoRotulo": "Published at SBQS 2026, the Brazilian Symposium on Software Quality",
+  "artigoResumo": "We compared test tools that already existed with tests written by language models, in Python and Java. I am the second of six authors.",
+  "artigoLink": "Read the paper",
+  "pesquisas": [
+    {
+      "nome": "Coffee cherries on the tree",
+      "texto": "Detects and classifies coffee cherries from photos, before the harvest, with YOLOv8, SAM and ResNet50 behind a web app.",
+      "nota": "3rd place in Research, Congresso Unificado UFLA Paraíso 2026"
+    },
+    {
+      "nome": "Diseases in coffee leaves",
+      "texto": "Compares three neural networks at telling healthy leaves from rust, phoma and leaf miner.",
+      "nota": "Undergraduate research, PIBIC/FAPEMIG"
+    },
+    {
+      "nome": "Accessibility of Gov.br",
+      "texto": "An evaluation of the Brazilian government's portal, written with Saul de Souza Duarte.",
+      "nota": "Final paper, UFLA, 2025"
+    }
   ]
 }

@@ -54,6 +54,23 @@
             </article>{{/projetos}}
         </div>
     </section>
+
+    <section class="secao" id="pesquisa">
+        <h2>{{pesquisaTitulo}}</h2>
+        <article class="artigo">
+            <p>{{artigoRotulo}}</p>
+            <h3 lang="en">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</h3>
+            <p>{{artigoResumo}}</p>
+            <div class="acoes"><a href="https://doi.org/10.5753/sbqs.2026.32737">{{artigoLink}}</a></div>
+        </article>
+        <div class="pesquisas">{{#pesquisas}}
+            <article>
+                <h3>{{nome}}</h3>
+                <p>{{texto}}</p>
+                <p class="tecnicas">{{nota}}</p>
+            </article>{{/pesquisas}}
+        </div>
+    </section>
 </main>
 </body>
 </html>
