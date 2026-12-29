@@ -18,6 +18,7 @@
 <script type="module" src="/js/contato.js"></script>
 <script type="module" src="/js/navegacao.js"></script>
 <script type="module" src="/js/tema.js"></script>
+<script type="module" src="/js/botoes.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -43,8 +44,8 @@
             <p>{{apresentacao}}</p>
             <ul class="tecnologias"><li>Python</li><li>Node.js</li><li>TypeScript</li><li>MySQL</li></ul>
             <div class="links">
-                <a class="cheio" href="https://github.com/Vini04Dev">GitHub</a>
-                <a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a>
+                <a class="botao cheio" href="#contato">{{falar}}</a>
+                <a class="botao" href="#projetos">{{verProjetos}}</a>
             </div>
         </div>
         <canvas class="mascote" role="img" aria-label="{{mascote}}"></canvas>
@@ -100,7 +101,7 @@
         <p>{{contatoTexto}}</p>
         <div class="email">
             <a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a>
-            <button type="button" data-copiado="{{copiado}}">{{copiar}}</button>
+            <button class="botao cheio" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
         </div>
         <ul class="conversas">{{#conversas}}
             <li><a href="{{url}}"><span>{{rede}}</span>{{valor}}</a></li>{{/conversas}}

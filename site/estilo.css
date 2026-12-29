@@ -1,5 +1,6 @@
-:root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; }
-[data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #868e9c; }
+:root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; --metal: linear-gradient(170deg, #f4f7fb, #c9d2df 60%, #e6ecf4); --anel: #fff 0 3%, #59606d 12%, #16181d 24%, #cfd8e5 37%, #808999 44%, #121417 60%, #f7faff 73%, #474d59 86%, #fff; }
+[data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #717987; --metal: linear-gradient(170deg, #31353e, #14161b 60%, #262a32); --anel: #14161b 0 3%, #aeb6c2 12%, #fff 24%, #3d434e 37%, #8c95a3 44%, #f4f6f9 60%, #14161b 73%, #b9c0cb 86%, #14161b; }
+[data-tema=claro] .botao.cheio { --brilho: rgb(150 162 182 / .6); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
 body { color: var(--tinta); font: 400 1.125rem/1.5 Figtree, system-ui, sans-serif; overflow-x: hidden; }
@@ -49,13 +50,19 @@ h1 span { display: block; }
 .fala p { max-width: 31em; margin-top: 1.6rem; color: var(--suave); font-size: clamp(1.1rem, 1.35vw, 1.65rem); text-wrap: pretty; }
 .tecnologias { display: flex; flex-wrap: wrap; font-size: clamp(1.05rem, 1.1vw, 1.4rem); gap: .3rem 1.7rem; margin-top: 1.5rem; padding: 0; font-weight: 600; list-style: none; }
 .links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.4rem; }
-.links a { padding: .85rem 1.7rem; font-weight: 600; background: var(--vidro); border-radius: 99px; box-shadow: inset 0 1px 0 rgb(var(--fio) / .3), inset 0 0 0 1px rgb(var(--fio) / .1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background .25s, scale .25s; }
-.links .cheio { color: var(--contraste); background: var(--prata); box-shadow: 0 0 2.2rem -.6rem var(--prata); }
-.links a:active { scale: .96; }
+
+/* Botão: um fio de metal corre em volta e a luz por dentro segue o mouse, como nas dobras da seda */
+@property --giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.botao { --brilho: rgb(var(--fio) / .3); position: relative; isolation: isolate; display: inline-block; padding: .9rem 1.8rem; font: 600 1.125rem/1.5 Figtree, sans-serif; background: var(--vidro); border: 0; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(var(--fio) / .14); cursor: pointer; transition: translate .5s cubic-bezier(.2, 1.6, .4, 1), scale .35s cubic-bezier(.2, 1.8, .4, 1); }
+.botao::after { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(5.5rem circle at var(--x, 50%) var(--y, 120%), var(--brilho), transparent); border-radius: inherit; opacity: 0; transition: opacity .35s; }
+.botao.cheio { --brilho: rgb(255 255 255 / .95); color: var(--contraste); background: var(--metal); box-shadow: none; }
+.botao.cheio::before { content: ''; position: absolute; inset: -5px; padding: 2px; background: conic-gradient(from var(--giro), var(--anel)); border-radius: inherit; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 .5rem rgb(var(--fio) / .35)); animation: anel 7s linear infinite; }
+.botao:hover::after, .botao:focus-visible::after { opacity: 1; }
+.botao.cheio:hover::before, .botao.cheio:focus-visible::before { inset: -6px; padding: 3px; animation-duration: 2.4s; }
+.botao:active { scale: .94; }
+@keyframes anel { to { --giro: 360deg; } }
 @media (hover: hover) {
     .idioma:hover, .tema:hover { background: rgb(var(--fio) / .2); }
-    .links a:hover { background: rgb(var(--fio) / .2); }
-    .links .cheio:hover { background: var(--tinta); }
 }
 /* Em pé: mascote em cima, texto embaixo */
 @media (max-width: 760px), (orientation: portrait) {
@@ -66,7 +73,7 @@ h1 span { display: block; }
     .tecnologias { gap: .3rem 1.3rem; margin-top: 1.1rem; }
     .links { margin-top: 1.7rem; }
 }
-@media (prefers-reduced-motion: reduce) { .escrita.parada::after { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .escrita.parada::after, .botao.cheio::before { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
 
 /* Seções */
 .secao { width: min(80rem, 100% - 3rem); margin-inline: auto; padding-block: clamp(5rem, 11vw, 9rem) 0; scroll-margin-top: 1rem; }
@@ -120,8 +127,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .visita { width: clamp(8rem, 15vw, 12rem); aspect-ratio: 1; margin-bottom: 1rem; cursor: pointer; }
 .contato h2 { margin-bottom: 1.4rem; font-size: clamp(2.7rem, 9.5vw, 8rem); }
 .contato > p { max-width: 26rem; color: var(--suave); font-size: 1.25rem; }
-.email { position: relative; display: flex; align-items: center; gap: .8rem; max-width: 100%; margin-top: 2.4rem; padding: .45rem .45rem .45rem 1.7rem; font-size: clamp(1rem, 4.4vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; background: var(--placa); border-radius: 99px; }
-.email button { min-width: 6.2em; padding: .85em 1.2em; color: var(--contraste); font: 600 1.05rem Figtree, sans-serif; background: var(--prata); border: 0; border-radius: 99px; cursor: pointer; }
+.email { position: relative; display: flex; align-items: center; gap: .8rem; max-width: 100%; margin-top: 2.4rem; padding: .75rem .75rem .75rem 1.9rem; font-size: clamp(1rem, 4.4vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; background: var(--placa); border-radius: 99px; }
+.email button { min-width: 6.2em; padding: .7em 1.2em; font-size: 1.05rem; }
 .conversas { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem clamp(2rem, 6vw, 5rem); margin-top: 3.4rem; padding: 0; text-align: left; list-style: none; }
 .conversas span { display: block; color: var(--suave); font-size: 1rem; }
 .conversas a { font-weight: 500; }
