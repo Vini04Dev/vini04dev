@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{idioma}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta name="theme-color" content="#08090b">
+<link rel="alternate" hreflang="{{outroIdioma}}" href="{{outroCaminho}}">
+<link rel="icon" type="image/png" href="/img/icone.png">
+<link rel="apple-touch-icon" href="/img/icone-celular.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<script type="module" src="/js/topo.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">{{pular}}</a>
+<header class="barra">
+    <a class="marca" href="{{caminho}}"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
+    <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}">{{outroNome}}</a>
+</header>
+<main id="conteudo">
+    <section class="topo">
+        <canvas class="seda" aria-hidden="true"></canvas>
+        <div class="fala">
+            <h1>{{chamada}}</h1>
+            <p>{{apresentacao}}</p>
+            <ul class="tecnologias"><li>Python</li><li>Node.js</li><li>TypeScript</li><li>MySQL</li></ul>
+            <div class="links">
+                <a class="cheio" href="https://github.com/Vini04Dev">GitHub</a>
+                <a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a>
+            </div>
+        </div>
+        <canvas class="mascote" role="img" aria-label="{{mascote}}"></canvas>
+    </section>
+</main>
+</body>
+</html>
