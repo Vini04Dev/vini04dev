@@ -19,12 +19,21 @@ function preencher(trecho, dados, lingua) {
         .replace(/{{(\w+)}}/g, (_, chave) => ler(chave));
 }
 
+// Em qual coluna do calendário cada mês começa
+function meses(dias, idioma) {
+    const nome = new Intl.DateTimeFormat(idioma, { month: 'short', timeZone: 'UTC' });
+    return dias.map((d, i) => ({ d, coluna: Math.floor(i / 7) + 1 }))
+        .filter(({ d, coluna }) => d.dia.endsWith('-01') && coluna < 52)
+        .map(({ d, coluna }) => ({ mes: nome.format(new Date(d.dia)).replace('.', ''), coluna }));
+}
+
 function gerar() {
     cpSync(join(raiz, 'site'), publico, { recursive: true });
     const modelo = readFileSync(join(raiz, 'modelo.html'), 'utf8');
+    const github = JSON.parse(readFileSync(join(raiz, 'textos/github.json'), 'utf8'));
     for (const lingua of ['en', 'pt']) {
         const textos = JSON.parse(readFileSync(join(raiz, 'textos', lingua + '.json'), 'utf8'));
-        const pagina = preencher(modelo, textos, lingua);
+        const pagina = preencher(modelo, { ...textos, ...github, meses: meses(github.dias, textos.idioma) }, lingua);
         const pasta = join(publico, textos.caminho);
         mkdirSync(pasta, { recursive: true });
         writeFileSync(join(pasta, 'index.html'), pagina);

@@ -82,6 +82,11 @@
                 <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
             </article>{{/sites}}
         </div>
+        <div class="github">
+            <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+            <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
+            <div class="calendario" aria-hidden="true">{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div>
+        </div>
     </section>
 
     <section class="secao" id="pesquisa">

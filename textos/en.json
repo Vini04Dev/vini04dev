@@ -246,5 +246,7 @@
         }
       ]
     }
-  ]
+  ],
+  "contribuicoes": "contributions in the last year",
+  "verGithub": "See my GitHub"
 }
