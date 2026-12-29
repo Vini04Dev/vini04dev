@@ -80,7 +80,10 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
                         <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
                         <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
                     </div>
-                    <div class="mostra {{forma}}">{{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}</div>
+                    <div class="mostra {{forma}}">
+                        <ol class="camadas" aria-hidden="true">{{#camadas}}<li><b>{{camada}}</b> {{feita}}</li>{{/camadas}}</ol>
+                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}
+                    </div>
                 </article>{{/sistemas}}
                 <span class="poleiro"></span>
             </div>
