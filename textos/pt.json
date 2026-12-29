@@ -48,7 +48,7 @@
     {
       "quando": "2025 – 2026",
       "nome": "Doenças em folhas de café",
-      "texto": "Iniciação científica, PIBIC/FAPEMIG. CNN própria com 98,95% de acurácia",
+      "texto": "Iniciação científica, PIBIC/FAPEMIG",
       "inicio": 6,
       "anos": 2,
       "agora": "ponta"
@@ -189,8 +189,8 @@
     {
       "nome": "CasualSoft",
       "texto": "Sistema de controle de produção e estoque para uma fábrica de sapatos de São Sebastião do Paraíso.",
-      "papel": "Em equipe. Fiz o back-end de produtos, fichas, pedidos, estoque e relatórios.",
-      "tecnicas": "Node.js, Express, MySQL, JavaScript",
+      "papel": "Em equipe. Responsável pela construção completa do back-end, pela modelagem e criação do banco de dados, por treinamento e experiência do usuário.",
+      "tecnicas": "Node.js, Express, MySQL, JavaScript, Nginx",
       "forma": "",
       "telas": [
         {
@@ -206,9 +206,9 @@
       ],
       "links": [],
       "pontos": [
+        "Servidor local físico com Nginx",
         "API REST em rotas, controladores e repositórios",
-        "MySQL com pool de conexões e acesso só pelos repositórios",
-        "Etiquetas, relatórios e plano diário gerados pela API"
+        "Responsável pela migração da arquitetura para a nuvem"
       ],
       "camadas": [
         {
@@ -216,8 +216,8 @@
           "feita": "HTML, CSS e JavaScript"
         },
         {
-          "camada": "Rotas",
-          "feita": "API REST em Express"
+          "camada": "Servidor",
+          "feita": "Nginx e API em Express"
         },
         {
           "camada": "Regras",
@@ -232,7 +232,7 @@
     {
       "nome": "SESSPSoft",
       "texto": "Sistema de gestão do Auxílio Atleta, desenvolvido para a Secretaria de Esportes de São Sebastião do Paraíso.",
-      "papel": "Em equipe de seis. Fiz a arquitetura, a estrutura inicial e o back-end.",
+      "papel": "Em equipe de seis. Fiz a arquitetura e a estrutura inicial, ajudei nos requisitos e na modelagem do banco. Coordenei e desenvolvi o back-end junto com o time responsável.",
       "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
@@ -337,7 +337,7 @@
           "url": ""
         }
       ],
-      "texto": "Site institucional desenvolvido para a marca pessoal de um desenvolvedor.",
+      "texto": "Site institucional desenvolvido para a marca pessoal de um empresário.",
       "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências",
       "alt": "Página inicial com o retrato entre telas em 3D"
     },
@@ -420,7 +420,7 @@
     },
     {
       "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
-      "texto": "Membro do NEESA/UFLA, de junho a outubro de 2025, 60 horas",
+      "texto": "Membro da comissão organizadora do NEESA/UFLA, de junho a outubro de 2025, 60 horas",
       "links": [],
       "selo": []
     }
