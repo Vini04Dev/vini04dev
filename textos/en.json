@@ -398,6 +398,546 @@
       "alt": "A round of the game, with the bird between the pipes"
     }
   ],
+  "porDentroTitulo": "Inside the systems",
+  "carrossel": "Systems carousel",
+  "anterior": "Previous system",
+  "seguinte": "Next system",
+  "verPorDentro": "Look inside",
+  "fecharDetalhe": "Close",
+  "minhaParte": "My role",
+  "arquiteturaTitulo": "Architecture",
+  "decisoesTitulo": "Engineering decisions",
+  "identidadeTitulo": "Visual identity",
+  "roleJanela": "Scroll inside the screen to see it all",
+  "telasRotulo": "System screens",
+  "proximo": "Next:",
+  "legendaMapa": [
+    {
+      "tipo": "interface",
+      "rotuloTipo": "interface"
+    },
+    {
+      "tipo": "servico",
+      "rotuloTipo": "service"
+    },
+    {
+      "tipo": "dados",
+      "rotuloTipo": "data"
+    },
+    {
+      "tipo": "externo",
+      "rotuloTipo": "external"
+    }
+  ],
+  "porDentro": [
+    {
+      "id": "no-corre",
+      "nome": "No Corre!",
+      "janela": "telefone",
+      "pilha": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Supabase"
+      ],
+      "ligacoes": "app>next:HTTPS; app>api:supabase-js; next>auth; next>banco; api>banco; api>fotos",
+      "situacao": "Beta, with more than 20 users",
+      "frase": "Personal finance for motorcycle couriers.",
+      "descricao": "Couriers log rides, expenses and bills in a few taps and see their balance for the day, week and month. They also track goals, wallets and motorcycle maintenance. It installs straight from the browser.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Home",
+          "altTela": "Home, with weekly balance, income and expenses"
+        },
+        {
+          "numero": 2,
+          "tela": "Income",
+          "altTela": "Logging income"
+        },
+        {
+          "numero": 3,
+          "tela": "Reports",
+          "altTela": "Reports on earnings, expenses and hours"
+        },
+        {
+          "numero": 4,
+          "tela": "Wallets",
+          "altTela": "Wallets, with balance and transactions"
+        },
+        {
+          "numero": 5,
+          "tela": "Motorcycle",
+          "altTela": "Motorcycle health, with parts up to date and overdue"
+        }
+      ],
+      "resumo": "Next.js and Supabase, with access decided in the database",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "app",
+              "rotuloNo": "PWA on the phone",
+              "nota": "React and TanStack Query",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "next",
+              "rotuloNo": "Next.js",
+              "nota": "Pages and session, on Vercel",
+              "tipo": "servico"
+            },
+            {
+              "no": "api",
+              "rotuloNo": "Supabase API",
+              "nota": "Data reads and writes",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "auth",
+              "rotuloNo": "Supabase Auth",
+              "nota": "Accounts and login",
+              "tipo": "dados"
+            },
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "RLS, constraints and triggers",
+              "tipo": "dados"
+            },
+            {
+              "no": "fotos",
+              "rotuloNo": "Storage",
+              "nota": "Photos with temporary links",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "The owner of each record comes from the session. The database rejects any other value the browser sends.",
+        "Income totals are computed by Postgres, in numeric, and never drift from quantity times price.",
+        "Linking a record to another account’s client is impossible: the foreign key includes the owner.",
+        "No offline cache, so nobody decides based on an outdated balance.",
+        "The payment limit of a bill lives in a trigger with a lock and holds even for two simultaneous entries.",
+        "A SQL test tries to get around the access rules and rolls everything back."
+      ],
+      "estados": [
+        "Nothing here",
+        "Loading",
+        "Goal reached",
+        "No connection",
+        "Welcome",
+        "Income logged",
+        "Lunch break",
+        "Day off"
+      ],
+      "pecas": [
+        {
+          "peca": "uso-no-corre-1",
+          "legenda": "Delivery bag",
+          "classePeca": "larga"
+        },
+        {
+          "peca": "uso-no-corre-2",
+          "legenda": "T-shirt",
+          "classePeca": ""
+        },
+        {
+          "peca": "uso-no-corre-3",
+          "legenda": "Cap",
+          "classePeca": ""
+        },
+        {
+          "peca": "uso-no-corre-4",
+          "legenda": "Key ring",
+          "classePeca": ""
+        },
+        {
+          "peca": "uso-no-corre-5",
+          "legenda": "Wristbands",
+          "classePeca": ""
+        }
+      ]
+    },
+    {
+      "id": "casualsoft",
+      "nome": "CasualSoft",
+      "janela": "",
+      "pilha": [
+        "Node.js",
+        "MySQL",
+        "JavaScript",
+        "Nginx",
+        "Chart.js"
+      ],
+      "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
+      "situacao": "Since 2025",
+      "frase": "Production and stock for a shoe factory.",
+      "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. The system also handles materials, stock, barcode labels, the daily plan and reports.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Dashboard",
+          "altTela": "Stock dashboard, with charts"
+        },
+        {
+          "numero": 2,
+          "tela": "Daily plan",
+          "altTela": "Daily plan of orders and sheets"
+        },
+        {
+          "numero": 3,
+          "tela": "Sheets",
+          "altTela": "List of production sheets"
+        },
+        {
+          "numero": 4,
+          "tela": "Move sheet",
+          "altTela": "Moving sheets between departments"
+        },
+        {
+          "numero": 5,
+          "tela": "Sheet",
+          "altTela": "Production sheet ready to print"
+        }
+      ],
+      "resumo": "A custom layered API, on a local server",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "telas",
+              "rotuloNo": "Factory screens",
+              "nota": "HTML, CSS and JavaScript",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "nginx",
+              "rotuloNo": "Nginx",
+              "nota": "Pages and API entry point",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "api",
+              "rotuloNo": "Node.js API",
+              "nota": "Routes, controllers and repositories",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "banco",
+              "rotuloNo": "MySQL",
+              "nota": "Orders, sheets and stock",
+              "tipo": "dados"
+            },
+            {
+              "no": "imagens",
+              "rotuloNo": "Local disk",
+              "nota": "Product photos",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "Separate routes, controllers and repositories: all the SQL lives in one place.",
+        "Every move between departments is saved with date and time, so each sheet keeps its own history.",
+        "The label’s barcode is generated in the browser, ready to print.",
+        "Every stock entry and exit leaves a record."
+      ],
+      "estados": [
+        "Nothing here",
+        "New sheet",
+        "In production",
+        "On hold",
+        "Finished",
+        "Low stock",
+        "Label",
+        "Shipped"
+      ],
+      "pecas": []
+    },
+    {
+      "id": "sesspsoft",
+      "nome": "SESSPSoft",
+      "janela": "",
+      "pilha": [
+        "JavaScript",
+        "Cloudflare Functions",
+        "Supabase",
+        "pdf-lib",
+        "GitHub Actions"
+      ],
+      "ligacoes": "portal>api:REST; secretaria>api; prazos>api; api>auth; api>banco; api>arquivos; api>fora",
+      "situacao": "For the city’s Sports Department",
+      "frase": "Financial aid for the city’s athletes.",
+      "descricao": "Athletes request the grant, send documents and report expenses from their phones. The Sports Department reviews, asks for corrections, releases the funds and tracks the yearly budget. Each case keeps its own timeline.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Athlete",
+          "altTela": "Athlete home"
+        },
+        {
+          "numero": 2,
+          "tela": "Request",
+          "altTela": "Competition details in the grant request"
+        },
+        {
+          "numero": 3,
+          "tela": "Department",
+          "altTela": "Department dashboard, with the yearly budget"
+        },
+        {
+          "numero": 4,
+          "tela": "Review",
+          "altTela": "Reviewing a request"
+        },
+        {
+          "numero": 5,
+          "tela": "Expenses",
+          "altTela": "Reviewing an expense report"
+        }
+      ],
+      "resumo": "Serverless modular monolith",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "portal",
+              "rotuloNo": "Athlete portal",
+              "nota": "Phone and desktop",
+              "tipo": "interface"
+            },
+            {
+              "no": "secretaria",
+              "rotuloNo": "Department area",
+              "nota": "Review and funds",
+              "tipo": "interface"
+            },
+            {
+              "no": "prazos",
+              "rotuloNo": "Daily job",
+              "nota": "Cloudflare cron",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "api",
+              "rotuloNo": "API",
+              "nota": "Cloudflare Functions, split into services",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "auth",
+              "rotuloNo": "Supabase Auth",
+              "nota": "Session and two-step login",
+              "tipo": "dados"
+            },
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "RLS, triggers and audit log",
+              "tipo": "dados"
+            },
+            {
+              "no": "arquivos",
+              "rotuloNo": "Storage",
+              "nota": "Request documents",
+              "tipo": "dados"
+            },
+            {
+              "no": "fora",
+              "rotuloNo": "Postal code and Turnstile",
+              "nota": "Address lookup and bot protection",
+              "tipo": "externo"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "A request only moves through allowed statuses, and the database enforces it.",
+        "The department can only change a case after two-step verification.",
+        "Each file’s type is checked by its first bytes, not by its extension.",
+        "Every database change is a reviewed migration, tested on a local Postgres in each pull request.",
+        "A daily job checks the deadlines.",
+        "Official forms come out filled in, and the whole case becomes a single PDF."
+      ],
+      "estados": [
+        "Nothing here",
+        "Request sent",
+        "Under review",
+        "Corrections",
+        "Approved",
+        "Funds released",
+        "Expense report",
+        "Closed"
+      ],
+      "pecas": []
+    },
+    {
+      "id": "carioca-acai",
+      "nome": "Carioca Açaí",
+      "janela": "",
+      "pilha": [
+        "Node.js",
+        "Express",
+        "Postgres",
+        "JavaScript",
+        "OpenAPI"
+      ],
+      "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
+      "situacao": "Public code on GitHub",
+      "frase": "Online store and order dashboard for an açaí shop.",
+      "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order with a sound alert, organizes the queue and sees sales, peak hours and best sellers.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Site",
+          "altTela": "Landing page, with Rio’s mountains"
+        },
+        {
+          "numero": 2,
+          "tela": "Menu",
+          "altTela": "Menu with the products"
+        },
+        {
+          "numero": 3,
+          "tela": "Build",
+          "altTela": "Building an açaí, with size and toppings"
+        },
+        {
+          "numero": 4,
+          "tela": "Orders",
+          "altTela": "Orders in columns, on the owner dashboard"
+        },
+        {
+          "numero": 5,
+          "tela": "Sales",
+          "altTela": "Sales by day and by hour"
+        }
+      ],
+      "resumo": "One API and a single rules module",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "site",
+              "rotuloNo": "Site",
+              "nota": "Canvas and CSS",
+              "tipo": "interface"
+            },
+            {
+              "no": "cardapio",
+              "rotuloNo": "Menu",
+              "nota": "Ordering and tracking",
+              "tipo": "interface"
+            },
+            {
+              "no": "painel",
+              "rotuloNo": "Owner dashboard",
+              "nota": "Orders and sales",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "regras",
+              "rotuloNo": "Rules",
+              "nota": "Price, hours and validation",
+              "tipo": "servico"
+            },
+            {
+              "no": "api",
+              "rotuloNo": "Express API",
+              "nota": "Session and OpenAPI",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "Amounts in cents",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "Prices are always calculated on the server. The amount sent by the browser is ignored.",
+        "Price, opening hours and validation live in a single module, used by the screens and the API.",
+        "Customers track orders with a random key. The number alone gives no access.",
+        "The dashboard uses an HttpOnly cookie and limits password attempts.",
+        "Tests run on an in-memory Postgres, with nothing to install."
+      ],
+      "estados": [],
+      "pecas": [
+        {
+          "peca": "marca-carioca-1",
+          "legenda": "Original",
+          "classePeca": ""
+        },
+        {
+          "peca": "marca-carioca-2",
+          "legenda": "New finish",
+          "classePeca": ""
+        },
+        {
+          "peca": "marca-carioca-3",
+          "legenda": "Small size",
+          "classePeca": ""
+        },
+        {
+          "peca": "marca-carioca-4",
+          "legenda": "Light background",
+          "classePeca": ""
+        },
+        {
+          "peca": "marca-carioca-5",
+          "legenda": "Purple background",
+          "classePeca": ""
+        },
+        {
+          "peca": "marca-carioca-6",
+          "legenda": "Dark background",
+          "classePeca": ""
+        }
+      ]
+    }
+  ],
   "contribuicoes": "contributions in the last year",
   "verGithub": "See my GitHub",
   "certificadosTitulo": "Certifications",
