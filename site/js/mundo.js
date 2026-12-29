@@ -111,6 +111,7 @@ export function criarMundo(canvas, itens) {
 
     const vidro = placa(gl, LARGO, 2, .05, .16, .022), fio = placa(gl, .035, .035, .45, .017, .01, 3, 1), poca = placa(gl, 1, 1, .001, .01, .0005, 1, 1);
     const mundo = { pronto: false, claro: 0 }, grupos = itens.map(() => ({ telas: [], letras: [] }));
+    let pixels = 6e6;
     const caixa = { x: 0, y: 0, l: 1, L: 1, A: 1 };
 
     function textura(fonte) {
@@ -151,12 +152,14 @@ export function criarMundo(canvas, itens) {
 
     // Encaixa a cena no espaço que a página reserva: mesmo centro e mesma largura
     mundo.medir = (area, alvo) => {
-        const escala = Math.min(devicePixelRatio, 2, Math.sqrt(6e6 / (area.width * area.height)));
+        const escala = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (area.width * area.height)));
         canvas.width = Math.round(area.width * escala);
         canvas.height = Math.round(area.height * escala);
         gl.viewport(0, 0, canvas.width, canvas.height);
         Object.assign(caixa, { L: area.width, A: area.height, l: alvo.width, x: (alvo.x - area.x + alvo.width / 2) / area.width * 2 - 1, y: 1 - (alvo.y - area.y + alvo.height / 2) / area.height * 2 });
     };
+    // Placa de vídeo fraca: menos pixels, o mesmo movimento
+    mundo.aliviar = () => { pixels = Math.min(pixels, canvas.width * canvas.height) * .5; };
     mundo.rotular = rotular;
 
     const usar = (malha, tipo, forma, extra = {}) => {
@@ -221,7 +224,8 @@ export function criarMundo(canvas, itens) {
             const { a, base } = poses.get(j);
             if (a < .01) continue;
             for (let k = 3; k >= 0; k--) {
-                const alto = a * (1.02 - (k + 1) * .5), forca = suave(a, .05 + k * .1, .4 + k * .12);
+                // Quase fechadas, as placas ficam atrás das telas
+                const alto = a * (1.02 - (k + 1) * .5) - .5 * (1 - a), forca = suave(a, .05 + k * .1, .4 + k * .12);
                 if (k < 3) for (const [fx, fy] of [[-1.1, .55], [.55, .1], [1.15, .62]]) usar(fio, FIO, [base, mover(fx, fy, alto - a * .25), esticar(1, 1, a * 1.02)].reduce(vezes), { forca });
                 usar(vidro, VIDRO, vezes(base, mover(0, 0, alto)), { imagem: grupos[j].letras[k], forca });
             }

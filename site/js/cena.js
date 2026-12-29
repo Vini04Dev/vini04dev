@@ -1,23 +1,24 @@
 // A rolagem conduz tudo: a seda do topo cai, a câmera mergulha no corredor dos sistemas, para em cada um
 // enquanto ele se abre em camadas e, no fim, os sites sobem por cima
+import { calmo } from './calmo.js';
 import { criarMundo } from './mundo.js';
 import { suave } from './malhas.js';
 
 const topo = document.querySelector('.topo'), cena = document.querySelector('.cena'), palco = cena.querySelector('.palco');
 const itens = [...palco.querySelectorAll('article')], n = itens.length, passos = document.createElement('div');
-const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem) and (prefers-reduced-motion: no-preference), (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
-const canvas = document.createElement('canvas'), mundo = criarMundo(canvas, itens);
+const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem), (min-height: 43rem)');
+const canvas = document.createElement('canvas'), mundo = calmo ? null : criarMundo(canvas, itens);
 // Em telas: o mergulho e o tempo de cada projeto
-const MERGULHO = 1.15, CADA = 1.35, FIM = MERGULHO + n * CADA + 1.1;
+const MERGULHO = 1.15, CADA = 1.25, FIM = MERGULHO + n * CADA + 1.1;
 const cursor = { x: 0, y: 0, ax: 0, ay: 0 }, temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
-let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro();
+let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro(), lento = 0, alivios = 0;
 
 function posicionar(tela) {
     const q = Math.max(0, Math.min(1, tela / MERGULHO)), p = Math.max(0, Math.min(n - .001, (tela - MERGULHO) / CADA));
     const i = Math.floor(p), f = p - i, ultimo = i === n - 1;
     const aberto = suave(f, .14, .36) * (ultimo ? 1 : 1 - suave(f, .58, .74));
     const viagem = ultimo ? 0 : Math.max(0, Math.min(1, (f - .66) / .34));
-    const onde = q < 1 ? -((1 - q) ** 1.4) : i + viagem, texto = q < 1 ? onde * 7 : i + suave(viagem, .1, .9);
+    const onde = q < 1 ? -((1 - q) ** 1.4) : i + viagem, texto = q < 1 ? onde * 7 : i + suave(viagem, 0, .9);
 
     topo.style.setProperty('--q', q.toFixed(4));
     topo.classList.toggle('passou', q >= .8);
@@ -29,6 +30,7 @@ function posicionar(tela) {
     }
     palco.style.setProperty('--q', q.toFixed(4));
     palco.style.setProperty('--a', aberto.toFixed(4));
+    palco.style.setProperty('--w', Math.sin(viagem * Math.PI).toFixed(4));
     itens.forEach((item, j) => {
         item.style.setProperty('--d', (j - texto).toFixed(4));
         item.style.setProperty('--a', j === i ? aberto.toFixed(4) : 0);
@@ -56,6 +58,9 @@ function quadro(agora) {
     cursor.ay += (cursor.y - cursor.ay) * (1 - Math.exp(-passou * 5));
     claro += (temaClaro() - claro) * (1 - Math.exp(-passou * 8));
     const estado = posicionar(visto);
+    // Vários quadros seguidos abaixo de 40 por segundo: desenha com menos pixels, no máximo duas vezes
+    lento = passou > .025 ? lento + 1 : Math.max(0, lento - 1);
+    if (lento > 24 && alivios < 2) { alivios++; lento = 0; mundo.aliviar(); medir(); }
     if (visto > .02) mundo.desenhar({ ...estado, mx: cursor.ax, my: cursor.ay, tempo: agora / 1000 % 3600, claro });
     if (visto > FIM && alvo() > FIM) rodando = false;
     else requestAnimationFrame(quadro);
@@ -69,6 +74,7 @@ function acordar() {
 function irPara(j) {
     scrollTo({ top: scrollY + (alvo() * -1 + MERGULHO + (j + .06) * CADA) * innerHeight });
 }
+const medir = () => mundo.medir(palco.getBoundingClientRect(), itens[0].querySelector('.mostra').getBoundingClientRect());
 function montar() {
     viva = cabe.matches && mundo !== null;
     document.documentElement.classList.toggle('viva', viva);
@@ -77,7 +83,7 @@ function montar() {
         item.style.setProperty('--falta', Math.max(0, pontos.offsetHeight - texto.offsetHeight) + 'px');
     }
     if (!viva) return;
-    mundo.medir(palco.getBoundingClientRect(), itens[0].querySelector('.mostra').getBoundingClientRect());
+    medir();
     visto = alvo();
     posicionar(visto);
     acordar();
@@ -97,7 +103,8 @@ itens.forEach((item, j) => {
     // Com o teclado, chegar em um link traz o projeto dele para a frente
     item.addEventListener('focusin', () => { if (viva && (j !== frente || palco.classList.contains('fora'))) irPara(j); });
 });
-palco.append(passos);
+palco.querySelector('h3').after(passos);
+passos.addEventListener('focusin', () => { if (viva && palco.classList.contains('fora')) irPara(frente); });
 addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') Object.assign(cursor, { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 });
 }, { passive: true });
