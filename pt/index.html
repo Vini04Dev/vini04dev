@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vini04dev | Full stack e IA</title>
+<meta name="description" content="Vinícius Santos, desenvolvedor full stack. Sistemas com Node.js, TypeScript e Postgres, e pesquisa em visão computacional na UFLA.">
+<meta name="theme-color" content="#08090b">
+<link rel="alternate" hreflang="en" href="/vini04dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vini04dev | Full stack e IA">
+<meta property="og:description" content="Vinícius Santos, desenvolvedor full stack. Sistemas com Node.js, TypeScript e Postgres, e pesquisa em visão computacional na UFLA.">
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "Person", "name": "Sérgio Vinícius Santos", "alternateName": "vini04dev", "jobTitle": "Engenheiro de Software", "affiliation": "Universidade Federal de Lavras", "sameAs": ["https://github.com/Vini04Dev", "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/", "https://orcid.org/0009-0005-3358-8255"] }</script>
+<link rel="icon" type="image/png" href="/vini04dev/img/icone.png">
+<link rel="apple-touch-icon" href="/vini04dev/img/icone-celular.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// A abertura cobre a página até tudo carregar. Toca uma vez por aba, e sem resposta ela sai sozinha
+try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); sessionStorage.semAbertura = 1; } catch {}
+setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'), 16000);
+// Ao recarregar, a página só aparece quando já está no trecho certo (lugar.js)
+history.scrollRestoration = 'manual';
+try { if (sessionStorage.lugar && performance.getEntriesByType('navigation')[0].type !== 'navigate') document.documentElement.classList.add('voltando'); } catch {}
+setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
+</script>
+<script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
+<link rel="stylesheet" href="/vini04dev/estilo.css">
+<script type="module" src="/vini04dev/js/abertura.js"></script>
+<script type="module" src="/vini04dev/js/topo.js"></script>
+<script type="module" src="/vini04dev/js/escrita.js"></script>
+<script type="module" src="/vini04dev/js/contato.js"></script>
+<script type="module" src="/vini04dev/js/navegacao.js"></script>
+<script type="module" src="/vini04dev/js/idioma.js"></script>
+<script type="module" src="/vini04dev/js/tema.js"></script>
+<script type="module" src="/vini04dev/js/botoes.js"></script>
+<script type="module" src="/vini04dev/js/cena.js"></script>
+<script type="module" src="/vini04dev/js/profundidade.js"></script>
+<script type="module" src="/vini04dev/js/carrossel.js"></script>
+<script type="module" src="/vini04dev/js/detalhe.js"></script>
+<script type="module" src="/vini04dev/js/tecnologias.js"></script>
+<script type="module" src="/vini04dev/js/github.js"></script>
+<script type="module" src="/vini04dev/js/relevo.js"></script>
+<script type="module" src="/vini04dev/js/lugar.js"></script>
+</head>
+<body>
+<div class="abertura" aria-hidden="true"><canvas></canvas><p>0</p></div>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header>
+    <nav class="barra" aria-label="Seções">
+        <span class="marcador"></span>
+        <a href="#projetos" class="vai-projetos">Projetos</a>
+        <a href="#pesquisa" class="vai-pesquisa">Pesquisa</a>
+        <a href="#trajetoria" class="vai-trajetoria">Trajetória</a>
+        <a href="#contato" class="vai-contato">Contato</a>
+        <a class="inicio" href="#conteudo" aria-label="Voltar ao início"><img src="/vini04dev/img/icone.png" alt="" width="44" height="34"></a>
+    </nav>
+    <div class="ajustes">
+        <a class="idioma" href="/vini04dev/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+        <button class="tema" type="button" aria-label="Tema claro"><span></span></button>
+    </div>
+</header>
+<main id="conteudo">
+    <section class="topo">
+        <canvas class="seda" aria-hidden="true"></canvas>
+        <div class="fala">
+            <h1>
+                Olá, sou o Vinícius.
+                <span class="construo">Eu construo</span>
+                <span class="escrita" aria-hidden="true"></span>
+                <span class="palavras"><span>soluções full stack</span>, <span>APIs e back-end</span>, <span>automações com IA</span>, <span>sistemas do zero ao deploy</span>, <span>visão computacional</span>, </span>
+            </h1>
+            <p>Engenheiro de Software com foco em Arquitetura. Desenvolvo sistemas para empresas e pesquiso Visão Computacional, Deep Learning e Machine Learning.</p>
+            <ul class="tecnologias"><li>Python</li><li>Node.js</li><li>TypeScript</li><li>MySQL</li></ul>
+            <div class="links">
+                <a class="botao cheio" href="#contato">Vamos conversar</a>
+                <a class="botao" href="#projetos">Ver projetos</a>
+            </div>
+        </div>
+        <div class="poleiro vaga"><canvas class="mascote" role="img" aria-label="Mascote em forma de V, de vidro fosco, com dois olhinhos"></canvas></div>
+    </section>
+
+    <section class="secao" id="projetos">
+        <div class="cena">
+            <div class="palco">
+                <h2>Projetos</h2>
+                <h3>Sistemas</h3>
+                <article>
+                    <div class="dizer">
+                        <h4>No Corre!</h4>
+                        <div class="virada">
+                            <p>PWA construído como controle financeiro para motoboys, mototaxistas e entregadores. Mais de 20 usuários na versão beta.</p>
+                            <ul><li>Row Level Security, constraints e triggers no Postgres</li><li>Banco versionado em 22 migrations e 54 testes automatizados</li><li>Uma branch por tarefa, integrada em dev antes de ir para produção</li></ul>
+                        </div>
+                        <p class="tecnicas">Autor único.<br>Next.js 16, React 19, TypeScript, TanStack Query, Supabase</p>
+                        <div class="acoes"><a class="botao" href="https://no-corre-pwa.vercel.app">Ver no ar</a></div>
+                    </div>
+                    <div class="mostra celulares">
+                        <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Next.js e React</li><li><b>Dados</b> TanStack Query</li><li><b>Acesso</b> Supabase Auth e RLS</li><li><b>Banco</b> Postgres</li></ol>
+                        <img class="celular esq" src="/vini04dev/img/projetos/nocorre-relatorios.webp" alt="Relatórios de ganhos e gastos por categoria" loading="lazy"><img class="celular dir" src="/vini04dev/img/projetos/nocorre-moto.webp" alt="Manutenção da moto, com itens em dia e vencidos" loading="lazy"><img class="celular" src="/vini04dev/img/projetos/nocorre-saldo.webp" alt="Resumo da semana, com saldo e entregas" loading="lazy">
+                    </div>
+                </article>
+                <article>
+                    <div class="dizer">
+                        <h4>CasualSoft</h4>
+                        <div class="virada">
+                            <p>Sistema de controle de produção e estoque para uma fábrica de sapatos de São Sebastião do Paraíso.</p>
+                            <ul><li>Servidor local físico com Nginx</li><li>API REST em rotas, controladores e repositórios</li><li>Responsável pela migração da arquitetura para a nuvem</li></ul>
+                        </div>
+                        <p class="tecnicas">Em equipe. Responsável pela construção completa do back-end, pela modelagem e criação do banco de dados, por treinamento e experiência do usuário.<br>Node.js, Express, MySQL, JavaScript, Nginx</p>
+                        <div class="acoes"></div>
+                    </div>
+                    <div class="mostra ">
+                        <ol class="camadas" aria-hidden="true"><li><b>Interface</b> HTML, CSS e JavaScript</li><li><b>Servidor</b> Nginx e API em Express</li><li><b>Regras</b> Controladores em Node.js</li><li><b>Banco</b> Repositórios e MySQL</li></ol>
+                        <img class="tela" src="/vini04dev/img/projetos/casualsoft-plano.webp" alt="Plano diário, com gráficos de pedidos e produção" loading="lazy">
+                    </div>
+                </article>
+                <article>
+                    <div class="dizer">
+                        <h4>SESSPSoft</h4>
+                        <div class="virada">
+                            <p>Sistema de gestão do Auxílio Atleta, desenvolvido para a Secretaria de Esportes de São Sebastião do Paraíso.</p>
+                            <ul><li>Monólito modular serverless, com 16 decisões de arquitetura registradas</li><li>RLS, MFA e trilha de auditoria no próprio banco</li><li>Projetado para a LGPD e a WCAG 2.1 AA, com testes no GitHub Actions</li></ul>
+                        </div>
+                        <p class="tecnicas">Em equipe de seis. Fiz a arquitetura e a estrutura inicial, ajudei nos requisitos e na modelagem do banco. Coordenei e desenvolvi o back-end junto com o time responsável.<br>JavaScript, Cloudflare Functions, Supabase</p>
+                        <div class="acoes"><a class="botao" href="https://sesspsoft.pages.dev">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/SESSPSoft-Documents">Ver documentação</a></div>
+                    </div>
+                    <div class="mostra ">
+                        <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Celular e painel</li><li><b>API</b> Cloudflare Functions</li><li><b>Sessão</b> Papéis e duas etapas</li><li><b>Banco</b> Postgres com RLS</li></ol>
+                        <img class="tela" src="/vini04dev/img/projetos/sesspsoft-entrada.webp" alt="Página de entrada do portal, com o ginásio ao fundo" loading="lazy">
+                    </div>
+                </article>
+                <article>
+                    <div class="dizer">
+                        <h4>Carioca Açaí</h4>
+                        <div class="virada">
+                            <p>Landing page, cardápio digital e painel do dono, desenvolvidos para uma açaiteria de São Sebastião do Paraíso.</p>
+                            <ul><li>Preço calculado só no servidor, em centavos</li><li>Um módulo de regras para a API e a demonstração</li><li>Sessão em cookie HttpOnly e Postgres</li></ul>
+                        </div>
+                        <p class="tecnicas">Autor único. Versão de demonstração.<br>Node.js, Express, Postgres, JavaScript</p>
+                        <div class="acoes"><a class="botao" href="https://vini04dev.github.io/carioca-acai-demo/">Ver no ar</a></div>
+                    </div>
+                    <div class="mostra ">
+                        <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Loja e painel do dono</li><li><b>Regras</b> Preço, horário e validação</li><li><b>API</b> Express, sessão HttpOnly</li><li><b>Banco</b> Postgres</li></ol>
+                        <img class="tela" src="/vini04dev/img/projetos/carioca-painel.webp" alt="Painel do dono, com pedidos novos e em preparo" loading="lazy"><img class="celular" src="/vini04dev/img/projetos/carioca-celular.webp" alt="Cardápio da loja no celular" loading="lazy">
+                    </div>
+                </article>
+                <span class="poleiro"></span>
+            </div>
+        </div>
+        <div class="folha">
+        <div class="chegada"><h3 class="janelas-titulo">Sites e protótipos<span class="poleiro"></span></h3></div>
+        <div class="janelas">
+            <article>
+                <picture data-video="marcus-neto"><img src="/vini04dev/img/projetos/marcus-neto.webp" alt="Página inicial com o retrato entre telas em 3D" loading="lazy"></picture>
+                <div>
+                    <h4>Marcus Neto</h4>
+                    <p>Site institucional desenvolvido para a marca pessoal de um empresário.</p>
+                    <p class="tecnicas">Node.js, HTML, CSS e JavaScript, sem dependências</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/marcus-neto/">Ver no ar</a></div>
+                </div>
+            </article>
+            <article>
+                <picture data-video="delgado-team"><img src="/vini04dev/img/projetos/delgado-team.webp" alt="Página inicial da escola, com o sensei em destaque" loading="lazy"></picture>
+                <div>
+                    <h4>Delgado Team</h4>
+                    <p>Landing page desenvolvida para uma escola de jiu-jítsu de São Sebastião do Paraíso.</p>
+                    <p class="tecnicas">three.js, JavaScript, HTML e CSS</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/delgado-team/">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/delgado-team">Código</a></div>
+                </div>
+            </article>
+            <article>
+                <picture data-video="ze-store"><img src="/vini04dev/img/projetos/ze-store.webp" alt="Página inicial com a marca da loja" loading="lazy"></picture>
+                <div>
+                    <h4>Zé Store</h4>
+                    <p>E-commerce de demonstração, com catálogo, página de produto e carrinho.</p>
+                    <p class="tecnicas">JavaScript puro, HTML e CSS</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/ze-store/">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/ze-store">Código</a></div>
+                </div>
+            </article>
+            <article>
+                <picture data-video=""><img src="/vini04dev/img/projetos/meu-sitio.webp" alt="Anotação da colheita e resumo do dia no celular" loading="lazy"></picture>
+                <div>
+                    <h4>Meu Sítio</h4>
+                    <p>Aplicativo para anotar a colheita de um sítio e ver o total de cada dia. Fica instalado no celular e funciona sem internet.</p>
+                    <p class="tecnicas">React, TypeScript, Dexie e PWA</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/meu-sitio/">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/meu-sitio">Código</a></div>
+                </div>
+            </article>
+            <article>
+                <picture data-video="saint-seiya"><img src="/vini04dev/img/projetos/saint-seiya.webp" alt="Tela de perguntas do Saint Seiya RAG" loading="lazy"></picture>
+                <div>
+                    <h4>Saint Seiya RAG</h4>
+                    <p>Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.</p>
+                    <p class="tecnicas">Python, Flask, BM25, embeddings e Qwen2.5</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/saint-seiya-rag/">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/saint-seiya-rag">Código</a></div>
+                </div>
+            </article>
+            <article>
+                <picture data-video="flappy-hands"><img src="/vini04dev/img/projetos/flappy-hands.webp" alt="Partida do jogo, com o pássaro entre os canos" loading="lazy"></picture>
+                <div>
+                    <h4>Flappy Hands</h4>
+                    <p>Flappy Bird controlado por gestos da mão, reconhecidos pela câmera.</p>
+                    <p class="tecnicas">Python, MediaPipe e pygame</p>
+                    <div class="acoes"><a class="botao" href="https://vini04dev.github.io/flappy-hands/">Jogar</a><a class="botao" href="https://github.com/Vini04Dev/flappy-hands">Código</a></div>
+                </div>
+            </article>
+        </div>
+        <div class="por-dentro" role="group" aria-roledescription="Carrossel dos sistemas" aria-label="Por dentro dos sistemas">
+            <h3>Por dentro dos sistemas<span class="poleiro"></span></h3>
+            <div class="anel">
+                <canvas aria-hidden="true"></canvas>
+                <button type="button" class="placa" data-id="no-corre" aria-label="Ver por dentro: No Corre!"><img src="/vini04dev/img/sistemas/icone-no-corre.webp" alt="" width="480" height="480" draggable="false"></button>
+                <button type="button" class="placa" data-id="casualsoft" aria-label="Ver por dentro: CasualSoft"><img src="/vini04dev/img/sistemas/icone-casualsoft.webp" alt="" width="480" height="480" draggable="false"></button>
+                <button type="button" class="placa" data-id="sesspsoft" aria-label="Ver por dentro: SESSPSoft"><img src="/vini04dev/img/sistemas/icone-sesspsoft.webp" alt="" width="480" height="480" draggable="false"></button>
+                <button type="button" class="placa" data-id="carioca-acai" aria-label="Ver por dentro: Carioca Açaí"><img src="/vini04dev/img/sistemas/icone-carioca-acai.webp" alt="" width="480" height="480" draggable="false"></button>
+            </div>
+            <div class="legendas" aria-live="polite">
+                <div class="legenda">
+                    <p>Versão beta, com mais de 20 usuários</p>
+                    <h4>No Corre!</h4>
+                    <p>Controle financeiro para quem trabalha de moto.</p>
+                    <a class="botao cheio" href="#no-corre">Ver por dentro</a>
+                </div>
+                <div class="legenda">
+                    <p>Desde 2025</p>
+                    <h4>CasualSoft</h4>
+                    <p>Produção e estoque de uma fábrica de sapatos.</p>
+                    <a class="botao cheio" href="#casualsoft">Ver por dentro</a>
+                </div>
+                <div class="legenda">
+                    <p>Para a Secretaria de Esportes</p>
+                    <h4>SESSPSoft</h4>
+                    <p>Auxílio financeiro para atletas do município.</p>
+                    <a class="botao cheio" href="#sesspsoft">Ver por dentro</a>
+                </div>
+                <div class="legenda">
+                    <p>Demonstração no ar</p>
+                    <h4>Carioca Açaí</h4>
+                    <p>Loja online e painel de pedidos de uma açaiteria.</p>
+                    <a class="botao cheio" href="#carioca-acai">Ver por dentro</a>
+                </div>
+            </div>
+            <p class="arraste">Arraste ou toque em um ícone</p>
+        </div>
+        <div class="github">
+            <div>
+                <h3><strong>809</strong> contribuições no último ano</h3>
+                <p class="atualizado" data-vivo="Ao vivo do GitHub, atualizado às">Dados do GitHub de 29/12/2026</p>
+            </div>
+            <a class="botao" href="https://github.com/Vini04Dev">Ver meu GitHub</a>
+            <dl class="numeros">
+                <div><dt>repositórios públicos</dt><dd data-numero="repositorios">7</dd></div>
+                <div><dt>dias com contribuições</dt><dd data-numero="ativos">81</dd></div>
+                <div><dt>dias seguidos, a maior sequência</dt><dd data-numero="sequencia">9</dd></div>
+                <div><dt>linguagens mais usadas</dt><dd data-numero="linguagens">JavaScript, Python, TypeScript</dd></div>
+            </dl>
+            <div class="calendario" aria-hidden="true" data-contribuicoes="contribuições em"><div><b style="grid-column: 1">jan</b><b style="grid-column: 6">fev</b><b style="grid-column: 10">mar</b><b style="grid-column: 14">abr</b><b style="grid-column: 18">mai</b><b style="grid-column: 23">jun</b><b style="grid-column: 27">jul</b><b style="grid-column: 31">ago</b><b style="grid-column: 36">set</b><b style="grid-column: 40">out</b><b style="grid-column: 45">nov</b><b style="grid-column: 49">dez</b></div><div><i class="n0" title="2025-12-28: 0"></i><i class="n0" title="2025-12-29: 0"></i><i class="n0" title="2025-12-30: 0"></i><i class="n0" title="2025-12-31: 0"></i><i class="n0" title="2026-01-01: 0"></i><i class="n0" title="2026-01-02: 0"></i><i class="n0" title="2026-01-03: 0"></i><i class="n0" title="2026-01-04: 0"></i><i class="n0" title="2026-01-05: 0"></i><i class="n0" title="2026-01-06: 0"></i><i class="n0" title="2026-01-07: 0"></i><i class="n0" title="2026-01-08: 0"></i><i class="n1" title="2026-01-09: 2"></i><i class="n0" title="2026-01-10: 0"></i><i class="n0" title="2026-01-11: 0"></i><i class="n1" title="2026-01-12: 1"></i><i class="n0" title="2026-01-13: 0"></i><i class="n0" title="2026-01-14: 0"></i><i class="n0" title="2026-01-15: 0"></i><i class="n0" title="2026-01-16: 0"></i><i class="n1" title="2026-01-17: 1"></i><i class="n0" title="2026-01-18: 0"></i><i class="n0" title="2026-01-19: 0"></i><i class="n0" title="2026-01-20: 0"></i><i class="n0" title="2026-01-21: 0"></i><i class="n0" title="2026-01-22: 0"></i><i class="n0" title="2026-01-23: 0"></i><i class="n0" title="2026-01-24: 0"></i><i class="n0" title="2026-01-25: 0"></i><i class="n0" title="2026-01-26: 0"></i><i class="n0" title="2026-01-27: 0"></i><i class="n0" title="2026-01-28: 0"></i><i class="n0" title="2026-01-29: 0"></i><i class="n1" title="2026-01-30: 3"></i><i class="n0" title="2026-01-31: 0"></i><i class="n0" title="2026-02-01: 0"></i><i class="n1" title="2026-02-02: 1"></i><i class="n1" title="2026-02-03: 5"></i><i class="n1" title="2026-02-04: 1"></i><i class="n0" title="2026-02-05: 0"></i><i class="n0" title="2026-02-06: 0"></i><i class="n1" title="2026-02-07: 1"></i><i class="n0" title="2026-02-08: 0"></i><i class="n1" title="2026-02-09: 1"></i><i class="n0" title="2026-02-10: 0"></i><i class="n0" title="2026-02-11: 0"></i><i class="n0" title="2026-02-12: 0"></i><i class="n0" title="2026-02-13: 0"></i><i class="n0" title="2026-02-14: 0"></i><i class="n0" title="2026-02-15: 0"></i><i class="n0" title="2026-02-16: 0"></i><i class="n1" title="2026-02-17: 2"></i><i class="n0" title="2026-02-18: 0"></i><i class="n0" title="2026-02-19: 0"></i><i class="n0" title="2026-02-20: 0"></i><i class="n0" title="2026-02-21: 0"></i><i class="n0" title="2026-02-22: 0"></i><i class="n0" title="2026-02-23: 0"></i><i class="n1" title="2026-02-24: 1"></i><i class="n0" title="2026-02-25: 0"></i><i class="n0" title="2026-02-26: 0"></i><i class="n0" title="2026-02-27: 0"></i><i class="n0" title="2026-02-28: 0"></i><i class="n1" title="2026-03-01: 2"></i><i class="n0" title="2026-03-02: 0"></i><i class="n0" title="2026-03-03: 0"></i><i class="n0" title="2026-03-04: 0"></i><i class="n0" title="2026-03-05: 0"></i><i class="n0" title="2026-03-06: 0"></i><i class="n0" title="2026-03-07: 0"></i><i class="n0" title="2026-03-08: 0"></i><i class="n0" title="2026-03-09: 0"></i><i class="n0" title="2026-03-10: 0"></i><i class="n0" title="2026-03-11: 0"></i><i class="n0" title="2026-03-12: 0"></i><i class="n0" title="2026-03-13: 0"></i><i class="n0" title="2026-03-14: 0"></i><i class="n0" title="2026-03-15: 0"></i><i class="n0" title="2026-03-16: 0"></i><i class="n0" title="2026-03-17: 0"></i><i class="n0" title="2026-03-18: 0"></i><i class="n0" title="2026-03-19: 0"></i><i class="n0" title="2026-03-20: 0"></i><i class="n1" title="2026-03-21: 3"></i><i class="n1" title="2026-03-22: 2"></i><i class="n0" title="2026-03-23: 0"></i><i class="n0" title="2026-03-24: 0"></i><i class="n0" title="2026-03-25: 0"></i><i class="n1" title="2026-03-26: 3"></i><i class="n0" title="2026-03-27: 0"></i><i class="n1" title="2026-03-28: 6"></i><i class="n0" title="2026-03-29: 0"></i><i class="n0" title="2026-03-30: 0"></i><i class="n1" title="2026-03-31: 1"></i><i class="n0" title="2026-04-01: 0"></i><i class="n0" title="2026-04-02: 0"></i><i class="n0" title="2026-04-03: 0"></i><i class="n0" title="2026-04-04: 0"></i><i class="n0" title="2026-04-05: 0"></i><i class="n0" title="2026-04-06: 0"></i><i class="n0" title="2026-04-07: 0"></i><i class="n0" title="2026-04-08: 0"></i><i class="n0" title="2026-04-09: 0"></i><i class="n0" title="2026-04-10: 0"></i><i class="n0" title="2026-04-11: 0"></i><i class="n1" title="2026-04-12: 1"></i><i class="n0" title="2026-04-13: 0"></i><i class="n0" title="2026-04-14: 0"></i><i class="n0" title="2026-04-15: 0"></i><i class="n0" title="2026-04-16: 0"></i><i class="n0" title="2026-04-17: 0"></i><i class="n0" title="2026-04-18: 0"></i><i class="n0" title="2026-04-19: 0"></i><i class="n1" title="2026-04-20: 1"></i><i class="n0" title="2026-04-21: 0"></i><i class="n1" title="2026-04-22: 1"></i><i class="n0" title="2026-04-23: 0"></i><i class="n0" title="2026-04-24: 0"></i><i class="n0" title="2026-04-25: 0"></i><i class="n0" title="2026-04-26: 0"></i><i class="n0" title="2026-04-27: 0"></i><i class="n0" title="2026-04-28: 0"></i><i class="n0" title="2026-04-29: 0"></i><i class="n0" title="2026-04-30: 0"></i><i class="n1" title="2026-05-01: 1"></i><i class="n0" title="2026-05-02: 0"></i><i class="n0" title="2026-05-03: 0"></i><i class="n1" title="2026-05-04: 1"></i><i class="n0" title="2026-05-05: 0"></i><i class="n0" title="2026-05-06: 0"></i><i class="n0" title="2026-05-07: 0"></i><i class="n0" title="2026-05-08: 0"></i><i class="n1" title="2026-05-09: 1"></i><i class="n0" title="2026-05-10: 0"></i><i class="n0" title="2026-05-11: 0"></i><i class="n1" title="2026-05-12: 5"></i><i class="n0" title="2026-05-13: 0"></i><i class="n0" title="2026-05-14: 0"></i><i class="n1" title="2026-05-15: 2"></i><i class="n0" title="2026-05-16: 0"></i><i class="n0" title="2026-05-17: 0"></i><i class="n0" title="2026-05-18: 0"></i><i class="n0" title="2026-05-19: 0"></i><i class="n0" title="2026-05-20: 0"></i><i class="n0" title="2026-05-21: 0"></i><i class="n0" title="2026-05-22: 0"></i><i class="n0" title="2026-05-23: 0"></i><i class="n0" title="2026-05-24: 0"></i><i class="n0" title="2026-05-25: 0"></i><i class="n0" title="2026-05-26: 0"></i><i class="n0" title="2026-05-27: 0"></i><i class="n0" title="2026-05-28: 0"></i><i class="n0" title="2026-05-29: 0"></i><i class="n0" title="2026-05-30: 0"></i><i class="n1" title="2026-05-31: 1"></i><i class="n0" title="2026-06-01: 0"></i><i class="n0" title="2026-06-02: 0"></i><i class="n0" title="2026-06-03: 0"></i><i class="n0" title="2026-06-04: 0"></i><i class="n1" title="2026-06-05: 1"></i><i class="n0" title="2026-06-06: 0"></i><i class="n0" title="2026-06-07: 0"></i><i class="n0" title="2026-06-08: 0"></i><i class="n0" title="2026-06-09: 0"></i><i class="n0" title="2026-06-10: 0"></i><i class="n1" title="2026-06-11: 1"></i><i class="n0" title="2026-06-12: 0"></i><i class="n0" title="2026-06-13: 0"></i><i class="n0" title="2026-06-14: 0"></i><i class="n0" title="2026-06-15: 0"></i><i class="n0" title="2026-06-16: 0"></i><i class="n0" title="2026-06-17: 0"></i><i class="n0" title="2026-06-18: 0"></i><i class="n0" title="2026-06-19: 0"></i><i class="n0" title="2026-06-20: 0"></i><i class="n0" title="2026-06-21: 0"></i><i class="n0" title="2026-06-22: 0"></i><i class="n0" title="2026-06-23: 0"></i><i class="n0" title="2026-06-24: 0"></i><i class="n1" title="2026-06-25: 1"></i><i class="n0" title="2026-06-26: 0"></i><i class="n0" title="2026-06-27: 0"></i><i class="n0" title="2026-06-28: 0"></i><i class="n0" title="2026-06-29: 0"></i><i class="n0" title="2026-06-30: 0"></i><i class="n1" title="2026-07-01: 1"></i><i class="n1" title="2026-07-02: 2"></i><i class="n0" title="2026-07-03: 0"></i><i class="n1" title="2026-07-04: 1"></i><i class="n0" title="2026-07-05: 0"></i><i class="n1" title="2026-07-06: 1"></i><i class="n0" title="2026-07-07: 0"></i><i class="n0" title="2026-07-08: 0"></i><i class="n0" title="2026-07-09: 0"></i><i class="n0" title="2026-07-10: 0"></i><i class="n0" title="2026-07-11: 0"></i><i class="n0" title="2026-07-12: 0"></i><i class="n0" title="2026-07-13: 0"></i><i class="n0" title="2026-07-14: 0"></i><i class="n0" title="2026-07-15: 0"></i><i class="n0" title="2026-07-16: 0"></i><i class="n0" title="2026-07-17: 0"></i><i class="n0" title="2026-07-18: 0"></i><i class="n0" title="2026-07-19: 0"></i><i class="n0" title="2026-07-20: 0"></i><i class="n0" title="2026-07-21: 0"></i><i class="n0" title="2026-07-22: 0"></i><i class="n0" title="2026-07-23: 0"></i><i class="n0" title="2026-07-24: 0"></i><i class="n0" title="2026-07-25: 0"></i><i class="n0" title="2026-07-26: 0"></i><i class="n0" title="2026-07-27: 0"></i><i class="n0" title="2026-07-28: 0"></i><i class="n1" title="2026-07-29: 2"></i><i class="n1" title="2026-07-30: 2"></i><i class="n0" title="2026-07-31: 0"></i><i class="n0" title="2026-08-01: 0"></i><i class="n0" title="2026-08-02: 0"></i><i class="n0" title="2026-08-03: 0"></i><i class="n0" title="2026-08-04: 0"></i><i class="n0" title="2026-08-05: 0"></i><i class="n0" title="2026-08-06: 0"></i><i class="n0" title="2026-08-07: 0"></i><i class="n1" title="2026-08-08: 1"></i><i class="n0" title="2026-08-09: 0"></i><i class="n0" title="2026-08-10: 0"></i><i class="n0" title="2026-08-11: 0"></i><i class="n0" title="2026-08-12: 0"></i><i class="n0" title="2026-08-13: 0"></i><i class="n0" title="2026-08-14: 0"></i><i class="n0" title="2026-08-15: 0"></i><i class="n0" title="2026-08-16: 0"></i><i class="n0" title="2026-08-17: 0"></i><i class="n0" title="2026-08-18: 0"></i><i class="n0" title="2026-08-19: 0"></i><i class="n0" title="2026-08-20: 0"></i><i class="n0" title="2026-08-21: 0"></i><i class="n0" title="2026-08-22: 0"></i><i class="n0" title="2026-08-23: 0"></i><i class="n1" title="2026-08-24: 4"></i><i class="n0" title="2026-08-25: 0"></i><i class="n0" title="2026-08-26: 0"></i><i class="n0" title="2026-08-27: 0"></i><i class="n0" title="2026-08-28: 0"></i><i class="n0" title="2026-08-29: 0"></i><i class="n0" title="2026-08-30: 0"></i><i class="n0" title="2026-08-31: 0"></i><i class="n0" title="2026-09-01: 0"></i><i class="n0" title="2026-09-02: 0"></i><i class="n0" title="2026-09-03: 0"></i><i class="n0" title="2026-09-04: 0"></i><i class="n0" title="2026-09-05: 0"></i><i class="n0" title="2026-09-06: 0"></i><i class="n0" title="2026-09-07: 0"></i><i class="n0" title="2026-09-08: 0"></i><i class="n0" title="2026-09-09: 0"></i><i class="n0" title="2026-09-10: 0"></i><i class="n1" title="2026-09-11: 7"></i><i class="n0" title="2026-09-12: 0"></i><i class="n0" title="2026-09-13: 0"></i><i class="n0" title="2026-09-14: 0"></i><i class="n0" title="2026-09-15: 0"></i><i class="n0" title="2026-09-16: 0"></i><i class="n0" title="2026-09-17: 0"></i><i class="n0" title="2026-09-18: 0"></i><i class="n0" title="2026-09-19: 0"></i><i class="n0" title="2026-09-20: 0"></i><i class="n0" title="2026-09-21: 0"></i><i class="n0" title="2026-09-22: 0"></i><i class="n0" title="2026-09-23: 0"></i><i class="n0" title="2026-09-24: 0"></i><i class="n0" title="2026-09-25: 0"></i><i class="n0" title="2026-09-26: 0"></i><i class="n0" title="2026-09-27: 0"></i><i class="n0" title="2026-09-28: 0"></i><i class="n0" title="2026-09-29: 0"></i><i class="n0" title="2026-09-30: 0"></i><i class="n0" title="2026-10-01: 0"></i><i class="n0" title="2026-10-02: 0"></i><i class="n0" title="2026-10-03: 0"></i><i class="n0" title="2026-10-04: 0"></i><i class="n0" title="2026-10-05: 0"></i><i class="n0" title="2026-10-06: 0"></i><i class="n0" title="2026-10-07: 0"></i><i class="n0" title="2026-10-08: 0"></i><i class="n0" title="2026-10-09: 0"></i><i class="n0" title="2026-10-10: 0"></i><i class="n0" title="2026-10-11: 0"></i><i class="n0" title="2026-10-12: 0"></i><i class="n1" title="2026-10-13: 5"></i><i class="n1" title="2026-10-14: 3"></i><i class="n1" title="2026-10-15: 1"></i><i class="n0" title="2026-10-16: 0"></i><i class="n0" title="2026-10-17: 0"></i><i class="n0" title="2026-10-18: 0"></i><i class="n1" title="2026-10-19: 1"></i><i class="n0" title="2026-10-20: 0"></i><i class="n1" title="2026-10-21: 3"></i><i class="n0" title="2026-10-22: 0"></i><i class="n1" title="2026-10-23: 1"></i><i class="n0" title="2026-10-24: 0"></i><i class="n1" title="2026-10-25: 1"></i><i class="n0" title="2026-10-26: 0"></i><i class="n0" title="2026-10-27: 0"></i><i class="n0" title="2026-10-28: 0"></i><i class="n0" title="2026-10-29: 0"></i><i class="n1" title="2026-10-30: 3"></i><i class="n0" title="2026-10-31: 0"></i><i class="n0" title="2026-11-01: 0"></i><i class="n1" title="2026-11-02: 6"></i><i class="n4" title="2026-11-03: 94"></i><i class="n1" title="2026-11-04: 11"></i><i class="n3" title="2026-11-05: 29"></i><i class="n0" title="2026-11-06: 0"></i><i class="n0" title="2026-11-07: 0"></i><i class="n0" title="2026-11-08: 0"></i><i class="n1" title="2026-11-09: 6"></i><i class="n2" title="2026-11-10: 16"></i><i class="n4" title="2026-11-11: 50"></i><i class="n4" title="2026-11-12: 88"></i><i class="n1" title="2026-11-13: 4"></i><i class="n0" title="2026-11-14: 0"></i><i class="n1" title="2026-11-15: 12"></i><i class="n2" title="2026-11-16: 20"></i><i class="n0" title="2026-11-17: 0"></i><i class="n1" title="2026-11-18: 9"></i><i class="n1" title="2026-11-19: 12"></i><i class="n3" title="2026-11-20: 30"></i><i class="n0" title="2026-11-21: 0"></i><i class="n0" title="2026-11-22: 0"></i><i class="n0" title="2026-11-23: 0"></i><i class="n1" title="2026-11-24: 7"></i><i class="n1" title="2026-11-25: 2"></i><i class="n1" title="2026-11-26: 5"></i><i class="n0" title="2026-11-27: 0"></i><i class="n1" title="2026-11-28: 6"></i><i class="n1" title="2026-11-29: 3"></i><i class="n1" title="2026-11-30: 3"></i><i class="n1" title="2026-12-01: 9"></i><i class="n0" title="2026-12-02: 0"></i><i class="n0" title="2026-12-03: 0"></i><i class="n0" title="2026-12-04: 0"></i><i class="n0" title="2026-12-05: 0"></i><i class="n0" title="2026-12-06: 0"></i><i class="n4" title="2026-12-07: 38"></i><i class="n0" title="2026-12-08: 0"></i><i class="n0" title="2026-12-09: 0"></i><i class="n0" title="2026-12-10: 0"></i><i class="n0" title="2026-12-11: 0"></i><i class="n1" title="2026-12-12: 1"></i><i class="n0" title="2026-12-13: 0"></i><i class="n0" title="2026-12-14: 0"></i><i class="n0" title="2026-12-15: 0"></i><i class="n2" title="2026-12-16: 20"></i><i class="n2" title="2026-12-17: 17"></i><i class="n1" title="2026-12-18: 3"></i><i class="n0" title="2026-12-19: 0"></i><i class="n0" title="2026-12-20: 0"></i><i class="n1" title="2026-12-21: 10"></i><i class="n1" title="2026-12-22: 12"></i><i class="n1" title="2026-12-23: 2"></i><i class="n2" title="2026-12-24: 24"></i><i class="n3" title="2026-12-25: 30"></i><i class="n2" title="2026-12-26: 24"></i><i class="n4" title="2026-12-27: 49"></i><i class="n4" title="2026-12-28: 39"></i><i class="n3" title="2026-12-29: 26"></i></div></div>
+        </div>
+        </div>
+    </section>
+
+    <section class="secao tecnologias-secao">
+        <h2>Tecnologias</h2>
+        <div class="area">
+            <div>
+                <h3>Interfaces</h3>
+                <p aria-live="polite"></p>
+            </div>
+            <ul><li><button type="button" data-uso="Tipagem, contratos entre telas e dados">TypeScript</button></li><li><button type="button" data-uso="Componentes, estado e telas reativas">React</button></li><li><button type="button" data-uso="Rotas, renderização no servidor e PWA">Next.js</button></li><li><button type="button" data-uso="Interfaces e APIs sem framework">JavaScript</button></li><li><button type="button" data-uso="Design system e telas responsivas">Tailwind CSS</button></li><li><button type="button" data-uso="Cenas 3D ligadas à rolagem">three.js</button></li><li><button type="button" data-uso="Shaders, luz e materiais em tempo real">WebGL</button></li><li><button type="button" data-uso="Prototipação, redesign, identidade visual, briefing e moodboard">Figma</button></li><li><button type="button" data-uso="Modelagem, luz e animação em 3D">Cinema 4D</button></li></ul>
+        </div>
+        <div class="area">
+            <div>
+                <h3>Back-end e dados</h3>
+                <p aria-live="polite"></p>
+            </div>
+            <ul><li><button type="button" data-uso="APIs, automação e geração de páginas">Node.js</button></li><li><button type="button" data-uso="Rotas, middlewares e APIs REST">Express</button></li><li><button type="button" data-uso="Modelagem, políticas de acesso, constraints e triggers">Postgres</button></li><li><button type="button" data-uso="Modelagem relacional, consultas e relatórios">MySQL</button></li><li><button type="button" data-uso="Autenticação, armazenamento e banco gerenciado">Supabase</button></li><li><button type="button" data-uso="APIs em Python para servir modelos">Flask</button></li></ul>
+        </div>
+        <div class="area">
+            <div>
+                <h3>IA e visão computacional</h3>
+                <p aria-live="polite"></p>
+            </div>
+            <ul><li><button type="button" data-uso="Pesquisa, treinamento e avaliação de modelos">Python</button></li><li><button type="button" data-uso="Treinamento de redes e transferência de aprendizado">PyTorch</button></li><li><button type="button" data-uso="Detecção de objetos">YOLOv8</button></li><li><button type="button" data-uso="Segmentação de instâncias">SAM</button></li><li><button type="button" data-uso="Classificação de imagens">ResNet50</button></li><li><button type="button" data-uso="Pré-processamento e tratamento de imagens">OpenCV</button></li><li><button type="button" data-uso="Rastreamento de mãos em tempo real">MediaPipe</button></li><li><button type="button" data-uso="Respostas com base em fontes, sem inventar">RAG</button></li></ul>
+        </div>
+        <div class="area">
+            <div>
+                <h3>Nuvem e ferramentas</h3>
+                <p aria-live="polite"></p>
+            </div>
+            <ul><li><button type="button" data-uso="Arquitetura em nuvem, custo e disponibilidade">AWS</button></li><li><button type="button" data-uso="Hospedagem, funções serverless e cache">Cloudflare</button></li><li><button type="button" data-uso="Publicação contínua e prévia de cada branch">Vercel</button></li><li><button type="button" data-uso="Versionamento, branches por tarefa e histórico">Git</button></li><li><button type="button" data-uso="Pull requests, revisão e integração contínua">GitHub</button></li></ul>
+        </div>
+        <div class="area">
+            <div>
+                <h3>Processos e normas</h3>
+                <p aria-live="polite"></p>
+            </div>
+            <ul><li><button type="button" data-uso="Sprints, papéis e entregas curtas em equipe">Scrum</button></li><li><button type="button" data-uso="Fluxo visual e limite do que está em andamento">Kanban</button></li><li><button type="button" data-uso="Backlog, sprints e acompanhamento de tarefas">Jira</button></li><li><button type="button" data-uso="Quadros de tarefas e prioridades">Trello</button></li><li><button type="button" data-uso="Branches de produção, desenvolvimento e tarefa">GitFlow</button></li><li><button type="button" data-uso="Proteção de dados pessoais no Brasil">LGPD</button></li><li><button type="button" data-uso="Proteção de dados pessoais na União Europeia">GDPR</button></li><li><button type="button" data-uso="Privacidade do consumidor na Califórnia">CCPA</button></li><li><button type="button" data-uso="Contraste, teclado e leitores de tela">WCAG</button></li><li><button type="button" data-uso="Acessibilidade em sites do governo brasileiro">eMAG</button></li><li><button type="button" data-uso="Norma brasileira de acessibilidade na web">ABNT NBR 17225</button></li></ul>
+        </div>
+    </section>
+
+    <section class="secao" id="pesquisa">
+        <h2>Pesquisa<span class="poleiro"></span></h2>
+        <div class="artigos">
+            <article class="artigo">
+                <p>SBQS 2026, Simpósio Brasileiro de Qualidade de Software</p>
+                <h3 lang="en">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</h3>
+                <p>Pynguin e Randoop contra Codex e GitHub Copilot. Em Python, o Codex teve a maior cobertura com menos testes; em Java, o Randoop liderou.</p>
+                <div class="acoes"><a class="botao" href="https://doi.org/10.5753/sbqs.2026.32737">Ler o artigo</a></div>
+            </article>
+            <article class="artigo">
+                <p>Em preparação para o JIS, Journal on Interactive Systems</p>
+                <h3 lang="en">Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities</h3>
+                <p>Acessibilidade do portal do governo medida por ferramentas automáticas e revisão manual.</p>
+                <div class="acoes"></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="secao" id="trajetoria">
+        <h2>Trajetória<span class="poleiro"></span></h2>
+        <div class="anos" aria-hidden="true"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <ol class="trajetoria">
+            <li class="agora ponta" style="--inicio: 7; --anos: 1">
+                <div>
+                    <h3>Engenharia de Software</h3>
+                    <p>UFLA, graduação em andamento</p>
+                </div>
+                <div class="trilho"><span>2026 – hoje</span></div>
+            </li>
+            <li class="agora ponta" style="--inicio: 7; --anos: 1">
+                <div>
+                    <h3>Frutos de café no pé</h3>
+                    <p>Iniciação científica, PIBIC/FAPEMIG. Detecção e classificação com YOLOv8, SAM e ResNet50</p>
+                </div>
+                <div class="trilho"><span>2026 – hoje</span></div>
+            </li>
+            <li class="agora ponta" style="--inicio: 6; --anos: 2">
+                <div>
+                    <h3>Desenvolvimento back-end</h3>
+                    <p>Prestação de serviço para empresas como a CasualConfort</p>
+                </div>
+                <div class="trilho"><span>2025 – hoje</span></div>
+            </li>
+            <li class="ponta" style="--inicio: 6; --anos: 2">
+                <div>
+                    <h3>Doenças em folhas de café</h3>
+                    <p>Iniciação científica, PIBIC/FAPEMIG</p>
+                </div>
+                <div class="trilho"><span>2025 – 2026</span></div>
+            </li>
+            <li class="" style="--inicio: 3; --anos: 4">
+                <div>
+                    <h3>Inovação, Ciência e Tecnologia</h3>
+                    <p>UFLA, bacharelado interdisciplinar (BICT)</p>
+                </div>
+                <div class="trilho"><span>2022 – 2025</span></div>
+            </li>
+            <li class="" style="--inicio: 0; --anos: 5">
+                <div>
+                    <h3>Espumaju</h3>
+                    <p>Auxiliar de produção e técnico de informática</p>
+                </div>
+                <div class="trilho"><span>2019 – 2023</span></div>
+            </li>
+            <li class="" style="--inicio: 0; --anos: 3">
+                <div>
+                    <h3>Ensino médio</h3>
+                    <p></p>
+                </div>
+                <div class="trilho"><span>2019 – 2021</span></div>
+            </li>
+        </ol>
+        <div class="saberes">
+            <div>
+                <h3>Certificações</h3>
+                <ul>
+                    <li><img src="/vini04dev/img/selos/aws-cloud-architecting.webp" alt="Selo AWS Academy Graduate, Cloud Architecting" width="160" height="160" loading="lazy"><div><h4>AWS Academy Graduate, Cloud Architecting</h4><p>Amazon Web Services, julho de 2026</p><a class="botao" href="https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf">Ver credencial</a></div></li>
+                    <li><div><h4>Núcleo de Estudos em Engenharia de Software Aplicada</h4><p>Membro do departamento de pesquisa do NEESA/UFLA</p></div></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Idiomas<span class="poleiro"></span></h3>
+                <dl>
+                    <div><dt>Inglês</dt><dd>Avançado</dd></div>
+                    <div><dt>Português</dt><dd>Nativo</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao contato" id="contato">
+        <span class="poleiro"></span>
+        <h2>Vamos conversar?</h2>
+        <p class="email">vini0102033@gmail.com</p>
+        <div class="links">
+            <a class="botao cheio" href="mailto:vini0102033@gmail.com">Enviar e-mail</a>
+            <button class="botao copiar" type="button" data-copiado="Copiado" data-selecionado="Endereço selecionado. Use Ctrl+C para copiar">Copiar endereço</button>
+        </div>
+    </section>
+</main>
+<span class="poleiro canto"></span>
+<footer>
+    <canvas class="seda" aria-hidden="true"></canvas>
+    <p>Vinícius Santos<span>Engenheiro de Software</span></p>
+    <ul>
+        <li><a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a></li>
+        <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/7441096802853748">Lattes</a></li>
+        <li><a href="https://orcid.org/0009-0005-3358-8255">ORCID</a></li>
+        <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
+        <li><button class="pausar" type="button">Pausar movimento</button></li>
+    </ul>
+    <button class="botao subir" type="button">Voltar ao topo</button>
+    <p class="aviso" role="status"></p>
+    <!-- O mascote pula para o lugar do V e completa a marca -->
+    <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>
+</footer>
+<dialog class="detalhe" id="no-corre" aria-labelledby="no-corre-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="Fechar"></button>
+        <div class="capa">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-no-corre.webp" alt="" loading="lazy">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-no-corre.webp" alt="" width="480" height="480" loading="lazy">
+        </div>
+        <div class="resumo">
+            <div>
+                <p class="situacao">Versão beta, com mais de 20 usuários</p>
+                <h2 id="no-corre-nome" tabindex="-1">No Corre!</h2>
+                <p>O entregador lança corridas, gastos e contas em poucos toques e vê o saldo do dia, da semana e do mês. Também acompanha metas, carteiras e a manutenção da moto. Instala direto pelo navegador.</p>
+                <h3>Minha parte</h3>
+                <p>Autor único.</p>
+                <ul class="pilha"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>TanStack Query</li><li>Supabase</li></ul>
+                <div class="acoes"><a class="botao" href="https://no-corre-pwa.vercel.app">Ver no ar</a></div>
+            </div>
+            <div class="janela telefone">
+                <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
+                    <div class="filme" data-filme="/vini04dev/video/landing-no-corre"><video muted playsinline preload="none" poster="/vini04dev/img/sistemas/landing-no-corre.webp" aria-label="Página de apresentação do No Corre!, que anima com a rolagem"></video></div>
+                </div>
+                <p class="dica">Role dentro da tela para ver tudo</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>Arquitetura</h3><p>Next.js e Supabase, com o acesso decidido no banco</p></div>
+            <div class="mapa" data-ligacoes="app>next:HTTPS; app>api:supabase-js; next>auth; next>banco; api>banco; api>fotos">
+                <svg aria-hidden="true"></svg>
+                <div><div class="no interface" data-no="app"><b>PWA no celular</b>React e TanStack Query</div></div>
+                <div><div class="no servico" data-no="next"><b>Next.js</b>Páginas e sessão, na Vercel</div><div class="no servico" data-no="api"><b>API do Supabase</b>Leitura e escrita de dados</div></div>
+                <div><div class="no dados" data-no="auth"><b>Supabase Auth</b>Contas e login</div><div class="no dados" data-no="banco"><b>Postgres</b>RLS, constraints e triggers</div><div class="no dados" data-no="fotos"><b>Storage</b>Fotos com link temporário</div></div>
+            </div>
+            <ul class="tipos"><li class="interface">interface</li><li class="servico">serviço</li><li class="dados">dados</li><li class="externo">externo</li></ul>
+        </section>
+        <section>
+            <h3>Decisões de engenharia</h3>
+            <ul class="decisoes"><li>O dono de cada registro vem da sessão. O banco recusa qualquer outro valor que o navegador envie.</li><li>O total de cada receita é calculado pelo Postgres, em numeric, e nunca diverge de quantidade vezes valor.</li><li>Ligar um registro ao cliente de outra conta é impossível: a chave estrangeira inclui o dono.</li><li>Sem cache offline, para a pessoa nunca decidir com um saldo desatualizado.</li><li>O limite de pagamento de uma conta fica num trigger com trava e vale até para dois lançamentos simultâneos.</li><li>Um teste em SQL tenta burlar as regras de acesso e desfaz tudo no final.</li></ul>
+        </section>
+        <a class="botao proximo" href="#casualsoft">Próximo: CasualSoft</a>
+    </div>
+</dialog>
+<dialog class="detalhe" id="casualsoft" aria-labelledby="casualsoft-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="Fechar"></button>
+        <div class="capa">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-casualsoft.webp" alt="" loading="lazy">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-casualsoft.webp" alt="" width="480" height="480" loading="lazy">
+        </div>
+        <div class="resumo">
+            <div>
+                <p class="situacao">Desde 2025</p>
+                <h2 id="casualsoft-nome" tabindex="-1">CasualSoft</h2>
+                <p>Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. Etiquetas e fichas saem com código de barras e são bipadas durante a rotina de trabalho. O sistema também cuida de materiais, estoque, plano diário e relatórios.</p>
+                <h3>Minha parte</h3>
+                <p>Em equipe. Responsável pela construção completa do back-end, pela modelagem e criação do banco de dados, por treinamento e experiência do usuário. Estou montando a migração da arquitetura local para a nuvem.</p>
+                <ul class="pilha"><li>Node.js</li><li>MySQL</li><li>JavaScript</li><li>Nginx</li><li>Chart.js</li></ul>
+                <div class="acoes"></div>
+            </div>
+            <div class="janela ">
+                <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
+                    <figure class=""><figcaption>Plano diário</figcaption><img src="/vini04dev/img/sistemas/tela-casualsoft-2.webp" alt="Plano diário de pedidos e fichas" width="1200" height="750" loading="lazy"></figure>
+                </div>
+                <p class="dica">Role dentro da tela para ver tudo</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>Arquitetura</h3><p>API própria em camadas, num servidor local</p></div>
+            <div class="mapa" data-ligacoes="telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens">
+                <svg aria-hidden="true"></svg>
+                <div><div class="no interface" data-no="telas"><b>Telas da fábrica</b>HTML, CSS e JavaScript</div></div>
+                <div><div class="no servico" data-no="nginx"><b>Nginx</b>Páginas e entrada da API</div></div>
+                <div><div class="no servico" data-no="api"><b>API em Node.js</b>Rotas, controladores e repositórios</div></div>
+                <div><div class="no dados" data-no="banco"><b>MySQL</b>Pedidos, fichas e estoque</div><div class="no dados" data-no="imagens"><b>Disco local</b>Fotos dos produtos</div></div>
+            </div>
+            <ul class="tipos"><li class="interface">interface</li><li class="servico">serviço</li><li class="dados">dados</li><li class="externo">externo</li></ul>
+        </section>
+        <section>
+            <h3>Decisões de engenharia</h3>
+            <ul class="decisoes"><li>Rotas, controladores e repositórios separados: todo o SQL fica em um só lugar.</li><li>Cada passagem de setor é gravada com data e hora, e a ficha guarda o próprio histórico.</li><li>O código de barras da etiqueta é gerado no navegador, pronto para imprimir.</li><li>Toda entrada e saída de estoque deixa registro.</li></ul>
+        </section>
+        <a class="botao proximo" href="#sesspsoft">Próximo: SESSPSoft</a>
+    </div>
+</dialog>
+<dialog class="detalhe" id="sesspsoft" aria-labelledby="sesspsoft-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="Fechar"></button>
+        <div class="capa">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-sesspsoft.webp" alt="" loading="lazy">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-sesspsoft.webp" alt="" width="480" height="480" loading="lazy">
+        </div>
+        <div class="resumo">
+            <div>
+                <p class="situacao">Para a Secretaria de Esportes</p>
+                <h2 id="sesspsoft-nome" tabindex="-1">SESSPSoft</h2>
+                <p>O atleta pede o auxílio, envia os documentos e presta contas pelo celular. A Secretaria analisa, pede correções, libera a verba e acompanha o orçamento do ano. Cada processo guarda a própria linha do tempo.</p>
+                <h3>Minha parte</h3>
+                <p>Em equipe de seis. Fiz a arquitetura e a estrutura inicial, ajudei nos requisitos e na modelagem do banco. Coordenei e desenvolvi o back-end junto com o time responsável.</p>
+                <ul class="pilha"><li>JavaScript</li><li>Cloudflare Functions</li><li>Supabase</li><li>pdf-lib</li><li>GitHub Actions</li></ul>
+                <div class="acoes"><a class="botao" href="https://sesspsoft.pages.dev">Ver no ar</a><a class="botao" href="https://github.com/Vini04Dev/SESSPSoft-Documents">Ver documentação</a></div>
+            </div>
+            <div class="janela ">
+                <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
+                    <figure class=""><figcaption>Entrada do portal</figcaption><img src="/vini04dev/img/sistemas/tela-sesspsoft-1.webp" alt="Página de entrada do portal" width="1200" height="812" loading="lazy"></figure>
+                </div>
+                <p class="dica">Role dentro da tela para ver tudo</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>Arquitetura</h3><p>Monólito modular serverless</p></div>
+            <div class="mapa" data-ligacoes="portal>api:REST; secretaria>api; prazos>api; api>auth; api>banco; api>arquivos; api>fora">
+                <svg aria-hidden="true"></svg>
+                <div><div class="no interface" data-no="portal"><b>Portal do atleta</b>Celular e computador</div><div class="no interface" data-no="secretaria"><b>Área da Secretaria</b>Análise e verba</div><div class="no servico" data-no="prazos"><b>Rotina diária</b>Cron da Cloudflare</div></div>
+                <div><div class="no servico" data-no="api"><b>API</b>Cloudflare Functions, em serviços</div></div>
+                <div><div class="no dados" data-no="auth"><b>Supabase Auth</b>Sessão e duas etapas</div><div class="no dados" data-no="banco"><b>Postgres</b>RLS, triggers e auditoria</div><div class="no dados" data-no="arquivos"><b>Storage</b>Documentos do pedido</div><div class="no externo" data-no="fora"><b>CEP e Turnstile</b>Endereço e bloqueio de robôs</div></div>
+            </div>
+            <ul class="tipos"><li class="interface">interface</li><li class="servico">serviço</li><li class="dados">dados</li><li class="externo">externo</li></ul>
+        </section>
+        <section>
+            <h3>Decisões de engenharia</h3>
+            <ul class="decisoes"><li>A situação do pedido só avança por caminhos permitidos, e quem garante isso é o banco.</li><li>A Secretaria só altera um processo depois da verificação em duas etapas.</li><li>O tipo de cada arquivo é conferido pelos primeiros bytes, não pela extensão.</li><li>Toda mudança no banco é uma migration revisada, testada num Postgres local a cada pull request.</li><li>Uma rotina diária confere os prazos.</li><li>Os formulários oficiais saem preenchidos, e o processo vira um PDF único.</li></ul>
+        </section>
+        <a class="botao proximo" href="#carioca-acai">Próximo: Carioca Açaí</a>
+    </div>
+</dialog>
+<dialog class="detalhe" id="carioca-acai" aria-labelledby="carioca-acai-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="Fechar"></button>
+        <div class="capa">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-carioca-acai.webp" alt="" loading="lazy">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-carioca-acai.webp" alt="" width="480" height="480" loading="lazy">
+        </div>
+        <div class="resumo">
+            <div>
+                <p class="situacao">Demonstração no ar</p>
+                <h2 id="carioca-acai-nome" tabindex="-1">Carioca Açaí</h2>
+                <p>O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.</p>
+                <h3>Minha parte</h3>
+                <p>Autor único. Versão de demonstração.</p>
+                <ul class="pilha"><li>Node.js</li><li>Express</li><li>Postgres</li><li>JavaScript</li><li>OpenAPI</li></ul>
+                <div class="acoes"><a class="botao" href="https://vini04dev.github.io/carioca-acai-demo/">Ver no ar</a></div>
+            </div>
+            <div class="janela ">
+                <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
+                    <div class="filme" data-filme="/vini04dev/video/landing-carioca-acai"><video muted playsinline preload="none" poster="/vini04dev/img/sistemas/landing-carioca-acai.webp" aria-label="Página de apresentação do Carioca Açaí, que anima com a rolagem"></video></div>
+                </div>
+                <p class="dica">Role dentro da tela para ver tudo</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>Arquitetura</h3><p>Uma API e um só módulo de regras</p></div>
+            <div class="mapa" data-ligacoes="site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL">
+                <svg aria-hidden="true"></svg>
+                <div><div class="no interface" data-no="site"><b>Site</b>Canvas e CSS</div><div class="no interface" data-no="cardapio"><b>Cardápio</b>Pedido e andamento</div><div class="no interface" data-no="painel"><b>Painel do dono</b>Pedidos e vendas</div></div>
+                <div><div class="no servico" data-no="regras"><b>Regras</b>Preço, horário e validação</div><div class="no servico" data-no="api"><b>API em Express</b>Sessão e OpenAPI</div></div>
+                <div><div class="no dados" data-no="banco"><b>Postgres</b>Valores em centavos</div></div>
+            </div>
+            <ul class="tipos"><li class="interface">interface</li><li class="servico">serviço</li><li class="dados">dados</li><li class="externo">externo</li></ul>
+        </section>
+        <section>
+            <h3>Decisões de engenharia</h3>
+            <ul class="decisoes"><li>O preço é sempre calculado no servidor. O valor enviado pelo navegador é ignorado.</li><li>Preço, horário e validação ficam em um único módulo, usado pelas telas e pela API.</li><li>O cliente acompanha o pedido por uma chave aleatória. Só o número não dá acesso.</li><li>O painel usa cookie HttpOnly e limita as tentativas de senha.</li><li>Os testes rodam num Postgres em memória, sem instalar nada.</li></ul>
+        </section>
+        <a class="botao proximo" href="#no-corre">Próximo: No Corre!</a>
+    </div>
+</dialog>
+</body>
+</html>
