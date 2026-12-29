@@ -229,9 +229,35 @@
   "sitesTitulo": "Sites e protótipos",
   "sites": [
     {
+      "nome": "Marcus Neto",
+      "imagem": "marcus-neto",
+      "parada": "marcus-neto",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": ""
+        }
+      ],
+      "texto": "Site pessoal de um empreendedor digital, em três idiomas. As telas giram em 3D em volta do retrato e a rolagem mostra um site para cada profissão.",
+      "tecnicas": "HTML, CSS, JavaScript e Node.js, sem bibliotecas"
+    },
+    {
+      "nome": "Delgado Team",
+      "imagem": "delgado-team",
+      "parada": "delgado-team",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": ""
+        }
+      ],
+      "texto": "Site de uma escola de jiu-jitsu de Minas Gerais. Conforme a página rola, dois lutadores vão da pegada ao armlock.",
+      "tecnicas": "HTML, CSS, JavaScript e three.js"
+    },
+    {
       "nome": "Zé Store",
-      "texto": "Loja virtual com catálogo, filtros e carrinho, e cenas que andam com a rolagem.",
-      "tecnicas": "JavaScript, CSS",
+      "texto": "Roupas, eletrônicos e joias em uma loja só, com filtros, carrinho e cenas que se movem com a rolagem.",
+      "tecnicas": "HTML, CSS e JavaScript",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -247,8 +273,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra as fontes.",
-      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "texto": "Pergunte sobre Cavaleiros do Zodíaco. Ele procura nos documentos, escreve a resposta com um modelo que roda no próprio computador e mostra as fontes.",
+      "tecnicas": "Python, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -260,8 +286,8 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
-      "tecnicas": "Python, MediaPipe, pygame",
+      "texto": "Flappy Bird sem teclado. A webcam lê os gestos da mão e cada um vira um movimento no jogo.",
+      "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
       "links": [
@@ -323,5 +349,6 @@
       "nivelLingua": "Língua materna"
     }
   ],
-  "enviarEmail": "Enviar e-mail"
+  "enviarEmail": "Enviar e-mail",
+  "embreve": "No ar em breve"
 }

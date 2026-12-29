@@ -33,6 +33,11 @@ function gerar() {
     const github = JSON.parse(readFileSync(join(raiz, 'textos/github.json'), 'utf8'));
     for (const lingua of ['en', 'pt']) {
         const textos = JSON.parse(readFileSync(join(raiz, 'textos', lingua + '.json'), 'utf8'));
+        // Link com url vazia ainda não tem botão: o site mostra "em breve" até ela ser preenchida
+        textos.sites = textos.sites.map(s => {
+            const links = s.links.filter(l => l.url);
+            return { ...s, links, espera: links.length ? [] : [textos.embreve] };
+        });
         const pagina = preencher(modelo, { ...textos, ...github, meses: meses(github.dias, textos.idioma) }, lingua);
         const pasta = join(publico, textos.caminho);
         mkdirSync(pasta, { recursive: true });

@@ -229,9 +229,35 @@
   "sitesTitulo": "Sites and prototypes",
   "sites": [
     {
+      "nome": "Marcus Neto",
+      "imagem": "marcus-neto",
+      "parada": "marcus-neto",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": ""
+        }
+      ],
+      "texto": "Personal website of a digital entrepreneur, in three languages. Screens orbit the portrait in 3D and scrolling reveals a website for each profession.",
+      "tecnicas": "HTML, CSS, JavaScript and Node.js, no libraries"
+    },
+    {
+      "nome": "Delgado Team",
+      "imagem": "delgado-team",
+      "parada": "delgado-team",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": ""
+        }
+      ],
+      "texto": "Website of a jiu-jitsu school in Minas Gerais, Brazil. As the page scrolls, two fighters go from the first grip to the armlock.",
+      "tecnicas": "HTML, CSS, JavaScript and three.js"
+    },
+    {
       "nome": "Zé Store",
-      "texto": "Online store with catalog, filters and cart, and scenes that move with the scroll.",
-      "tecnicas": "JavaScript, CSS",
+      "texto": "Clothes, electronics and jewelry in one store, with filters, a cart and scenes that move with the scroll.",
+      "tecnicas": "HTML, CSS and JavaScript",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -247,8 +273,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Answers questions about Saint Seiya with a small model that runs on your own computer, and shows its sources.",
-      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "texto": "Ask about Saint Seiya. It searches the documents, writes the answer with a model that runs on your own computer and shows its sources.",
+      "tecnicas": "Python, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -260,8 +286,8 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird played with your hand in front of the webcam: each gesture is a move.",
-      "tecnicas": "Python, MediaPipe, pygame",
+      "texto": "Flappy Bird without a keyboard. The webcam reads your hand gestures and each one becomes a move in the game.",
+      "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
       "links": [
@@ -323,5 +349,6 @@
       "nivelLingua": "Native"
     }
   ],
-  "enviarEmail": "Send an email"
+  "enviarEmail": "Send an email",
+  "embreve": "Coming soon"
 }

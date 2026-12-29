@@ -80,7 +80,8 @@
                 <h4>{{nome}}</h4>
                 <p>{{texto}}</p>
                 <p class="tecnicas">{{tecnicas}}</p>
-                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>{{#espera}}
+                <p class="espera">{{item}}</p>{{/espera}}
             </article>{{/sites}}
             <span class="poleiro"></span>
         </div>
