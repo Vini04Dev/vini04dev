@@ -1,8 +1,10 @@
 // Troca os textos no lugar, sem recarregar: a página continua onde a pessoa estava.
 // As duas páginas saem do mesmo modelo, então os textos de uma e de outra vêm na mesma ordem
+import { calmo } from './calmo.js';
+
 const raiz = document.documentElement, botao = document.querySelector('.idioma'), paginas = {};
-const ATRIBUTOS = ['aria-label', 'alt', 'data-copiado', 'data-vivo'];
-const TRECHOS = '.topo, .cena, .palco > article, .janelas article, .github, .artigo, .trajetoria li, .saberes > div, .contato';
+const ATRIBUTOS = ['aria-label', 'alt', 'data-copiado', 'data-selecionado', 'data-vivo', 'data-uso', 'data-contribuicoes'];
+const TRECHOS = '.topo, .cena, .palco > article, .janelas article, .github, .area, .artigo, .trajetoria li, .saberes > div, .contato';
 const buscar = url => paginas[url] ??= fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => new DOMParser().parseFromString(t, 'text/html'));
 
 function textos(pagina) {
@@ -28,13 +30,14 @@ function trocar(nova, pares) {
     raiz.lang = nova.documentElement.lang;
     document.title = nova.title;
     document.querySelector('meta[name=description]').content = nova.querySelector('meta[name=description]').content;
+    document.querySelector('.aviso').textContent = document.title;
     dispatchEvent(new Event('idioma'));
 }
 // O texto muda de tamanho entre as línguas: o trecho do meio da tela fica na mesma altura
 function semSairDoLugar(mudar) {
     const meio = innerHeight / 2, noFim = scrollY + innerHeight > raiz.scrollHeight - 4;
     const longe = r => Math.max(r.top - meio, meio - r.bottom, 0);
-    const perto = [...document.querySelectorAll(TRECHOS)].map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.height).sort((a, b) => longe(a[1]) - longe(b[1]))[0];
+    const perto = [...document.querySelectorAll(TRECHOS)].map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.height && !e.matches('.passou')).sort((a, b) => longe(a[1]) - longe(b[1]))[0];
     mudar();
     const top = noFim ? raiz.scrollHeight : scrollY + perto[0].getBoundingClientRect().top - perto[1].top;
     scrollTo({ top, behavior: 'instant' });
@@ -51,7 +54,7 @@ botao.addEventListener('click', async e => {
         const de = textos(atual), para = textos(nova);
         if (de.length !== para.length) throw new Error('As páginas não batem');
         const mudar = () => semSairDoLugar(() => trocar(nova, new Map(de.map((t, i) => [t, para[i]]))));
-        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) await document.startViewTransition(mudar).updateCallbackDone;
+        if (document.startViewTransition && !calmo) await document.startViewTransition(mudar).updateCallbackDone;
         else mudar();
         history.replaceState(null, '', destino);
     } catch {

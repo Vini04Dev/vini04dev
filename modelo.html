@@ -7,13 +7,17 @@
 <meta name="description" content="{{descricao}}">
 <meta name="theme-color" content="#08090b">
 <link rel="alternate" hreflang="{{outroIdioma}}" href="{{outroCaminho}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "Person", "name": "Sérgio Vinícius Santos", "alternateName": "vini04dev", "jobTitle": "{{rodapeTexto}}", "affiliation": "Universidade Federal de Lavras", "sameAs": ["https://github.com/Vini04Dev", "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/", "https://orcid.org/0009-0005-3358-8255"] }</script>
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone-celular.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-// A abertura cobre a página até tudo carregar. Trocar de idioma não repete, e sem resposta ela sai sozinha
-try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); delete sessionStorage.semAbertura; } catch {}
+// A abertura cobre a página até tudo carregar. Toca uma vez por aba, e sem resposta ela sai sozinha
+try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); sessionStorage.semAbertura = 1; } catch {}
 setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'), 16000);
 </script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
@@ -42,7 +46,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         <a class="inicio" href="#conteudo" aria-label="{{inicio}}"><img src="/img/icone.png" alt="" width="44" height="34"></a>
     </nav>
     <div class="ajustes">
-        <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
+        <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outraSigla}}, {{outroNome}}">{{outraSigla}}</a>
         <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
     </div>
 </header>
@@ -83,7 +87,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
                     </div>
                     <div class="mostra {{forma}}">
                         <ol class="camadas" aria-hidden="true">{{#camadas}}<li><b>{{camada}}</b> {{feita}}</li>{{/camadas}}</ol>
-                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}
+                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="{{alt}}" loading="lazy">{{/telas}}
                     </div>
                 </article>{{/sistemas}}
                 <span class="poleiro"></span>
@@ -93,7 +97,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         <h3 class="janelas-titulo">{{sitesTitulo}}<span class="poleiro"></span></h3>
         <div class="janelas">{{#sites}}
             <article>
-                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></picture>
+                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy"></picture>
                 <div>
                     <h4>{{nome}}</h4>
                     <p>{{texto}}</p>
@@ -171,7 +175,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         <p class="email">vini0102033@gmail.com</p>
         <div class="links">
             <a class="botao cheio" href="mailto:vini0102033@gmail.com">{{enviarEmail}}</a>
-            <button class="botao copiar" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
+            <button class="botao copiar" type="button" data-copiado="{{copiado}}" data-selecionado="{{selecionado}}">{{copiar}}</button>
         </div>
     </section>
 </main>
@@ -183,7 +187,9 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/7441096802853748">Lattes</a></li>
         <li><a href="https://orcid.org/0009-0005-3358-8255">ORCID</a></li>
         <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
+        <li><button class="pausar" type="button">{{pausar}}</button></li>
     </ul>
+    <p class="aviso" role="status"></p>
     <!-- O mascote pula para o lugar do V e completa a marca -->
     <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>
 </footer>

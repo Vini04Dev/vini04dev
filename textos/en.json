@@ -147,15 +147,18 @@
       "telas": [
         {
           "arquivo": "nocorre-relatorios",
-          "tipo": "celular esq"
+          "tipo": "celular esq",
+          "alt": "Reports of earnings and expenses by category"
         },
         {
           "arquivo": "nocorre-moto",
-          "tipo": "celular dir"
+          "tipo": "celular dir",
+          "alt": "Motorcycle maintenance, with items on time and overdue"
         },
         {
           "arquivo": "nocorre-saldo",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Weekly summary with balance and deliveries"
         }
       ],
       "links": [],
@@ -192,11 +195,13 @@
       "telas": [
         {
           "arquivo": "casualsoft-plano",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Daily plan with charts of orders and production"
         },
         {
           "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre"
+          "tipo": "tela sobre",
+          "alt": "List of job tickets with code and sector"
         }
       ],
       "links": [],
@@ -233,11 +238,13 @@
       "telas": [
         {
           "arquivo": "sesspsoft-painel",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Department dashboard with amounts and requests by status"
         },
         {
           "arquivo": "sesspsoft-celular",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Athlete home screen on a phone"
         }
       ],
       "links": [
@@ -279,11 +286,13 @@
       "telas": [
         {
           "arquivo": "carioca-painel",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Owner dashboard with new orders and orders in preparation"
         },
         {
           "arquivo": "carioca-celular",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Store menu on a phone"
         }
       ],
       "links": [
@@ -330,7 +339,8 @@
         }
       ],
       "texto": "Personal website in three languages, with 3D screens around the portrait. A Node generator builds the pages.",
-      "tecnicas": "Node.js, HTML, CSS and JavaScript, no dependencies"
+      "tecnicas": "Node.js, HTML, CSS and JavaScript, no dependencies",
+      "alt": "Home page with the portrait among 3D screens"
     },
     {
       "nome": "Delgado Team",
@@ -343,7 +353,8 @@
         }
       ],
       "texto": "Jiu-jitsu school. Scrolling drives two 3D fighters from the grip to the armlock.",
-      "tecnicas": "three.js, JavaScript, HTML and CSS"
+      "tecnicas": "three.js, JavaScript, HTML and CSS",
+      "alt": "School home page, with students on the mat"
     },
     {
       "nome": "Zé Store",
@@ -360,7 +371,8 @@
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/ze-store"
         }
-      ]
+      ],
+      "alt": "Home page with the store brand"
     },
     {
       "nome": "Saint Seiya RAG",
@@ -373,7 +385,8 @@
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/saint-seiya-rag"
         }
-      ]
+      ],
+      "alt": "Question screen of Saint Seiya RAG"
     },
     {
       "nome": "Flappy Hands",
@@ -386,7 +399,8 @@
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/flappy-hands"
         }
-      ]
+      ],
+      "alt": "A match played with the hand on camera"
     }
   ],
   "contribuicoes": "contributions in the last year",
@@ -558,5 +572,7 @@
       ]
     }
   ],
-  "contribuicoesNoDia": "contributions on"
+  "contribuicoesNoDia": "contributions on",
+  "pausar": "Pause motion",
+  "selecionado": "Address selected. Press Ctrl+C to copy"
 }

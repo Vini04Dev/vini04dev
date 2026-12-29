@@ -1,3 +1,4 @@
+import { calmo } from './calmo.js';
 import { criarMascote } from './mascote.js';
 
 // O mascote acompanha a leitura: cada seção tem um poleiro e ele pula para o que está na tela.
@@ -5,7 +6,6 @@ import { criarMascote } from './mascote.js';
 const canvas = document.querySelector('.mascote'), canto = document.querySelector('.canto');
 const assinatura = document.querySelector('.assinatura .poleiro');
 const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')].filter(p => p !== assinatura);
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const mascote = criarMascote(canvas);
 let aqui = canvas.parentElement, pulando = null;
 
@@ -18,6 +18,9 @@ function pular(para) {
     const de = canvas.getBoundingClientRect();
     aqui = para;
     para.append(canvas);
+    // Fora do topo ele é enfeite: não entra no nome do título em que pousa
+    canvas.toggleAttribute('aria-hidden', false);
+    if (!para.matches('.vaga')) canvas.setAttribute('aria-hidden', 'true');
     const ate = canvas.getBoundingClientRect(), escala = de.width / ate.width;
     const x = de.x + de.width / 2 - ate.x - ate.width / 2, y = de.y + de.height / 2 - ate.y - ate.height / 2;
     if (calmo || Math.abs(y) > innerHeight * 1.5) return;

@@ -147,15 +147,18 @@
       "telas": [
         {
           "arquivo": "nocorre-relatorios",
-          "tipo": "celular esq"
+          "tipo": "celular esq",
+          "alt": "Relatórios de ganhos e gastos por categoria"
         },
         {
           "arquivo": "nocorre-moto",
-          "tipo": "celular dir"
+          "tipo": "celular dir",
+          "alt": "Manutenção da moto, com itens em dia e vencidos"
         },
         {
           "arquivo": "nocorre-saldo",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Resumo da semana, com saldo e entregas"
         }
       ],
       "links": [],
@@ -192,11 +195,13 @@
       "telas": [
         {
           "arquivo": "casualsoft-plano",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Plano diário, com gráficos de pedidos e produção"
         },
         {
           "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre"
+          "tipo": "tela sobre",
+          "alt": "Lista de fichas com código e setor"
         }
       ],
       "links": [],
@@ -233,11 +238,13 @@
       "telas": [
         {
           "arquivo": "sesspsoft-painel",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Painel da Secretaria, com valores e pedidos por situação"
         },
         {
           "arquivo": "sesspsoft-celular",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Início do atleta no celular"
         }
       ],
       "links": [
@@ -279,11 +286,13 @@
       "telas": [
         {
           "arquivo": "carioca-painel",
-          "tipo": "tela"
+          "tipo": "tela",
+          "alt": "Painel do dono, com pedidos novos e em preparo"
         },
         {
           "arquivo": "carioca-celular",
-          "tipo": "celular"
+          "tipo": "celular",
+          "alt": "Cardápio da loja no celular"
         }
       ],
       "links": [
@@ -330,7 +339,8 @@
         }
       ],
       "texto": "Site pessoal em três idiomas, com telas em 3D ao redor do retrato. Um gerador em Node monta as páginas.",
-      "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências"
+      "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências",
+      "alt": "Página inicial com o retrato entre telas em 3D"
     },
     {
       "nome": "Delgado Team",
@@ -343,7 +353,8 @@
         }
       ],
       "texto": "Escola de jiu-jitsu. A rolagem conduz dois lutadores em 3D, da pegada ao armlock.",
-      "tecnicas": "three.js, JavaScript, HTML e CSS"
+      "tecnicas": "three.js, JavaScript, HTML e CSS",
+      "alt": "Página inicial da escola, com alunos no tatame"
     },
     {
       "nome": "Zé Store",
@@ -360,7 +371,8 @@
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/ze-store"
         }
-      ]
+      ],
+      "alt": "Página inicial com a marca da loja"
     },
     {
       "nome": "Saint Seiya RAG",
@@ -373,7 +385,8 @@
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/saint-seiya-rag"
         }
-      ]
+      ],
+      "alt": "Tela de perguntas do Saint Seiya RAG"
     },
     {
       "nome": "Flappy Hands",
@@ -386,7 +399,8 @@
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/flappy-hands"
         }
-      ]
+      ],
+      "alt": "Partida do jogo com a mão na câmera"
     }
   ],
   "contribuicoes": "contribuições no último ano",
@@ -558,5 +572,7 @@
       ]
     }
   ],
-  "contribuicoesNoDia": "contribuições em"
+  "contribuicoesNoDia": "contribuições em",
+  "pausar": "Pausar movimento",
+  "selecionado": "Endereço selecionado. Use Ctrl+C para copiar"
 }
