@@ -431,5 +431,114 @@
   "enviarEmail": "Send an email",
   "embreve": "Coming soon",
   "aovivo": "Live from GitHub, updated at",
-  "copiaDe": "GitHub data from"
+  "copiaDe": "GitHub data from",
+  "ferramentasTitulo": "Tech stack",
+  "ferramentasTexto": "Click one to see where I used it. You can throw them, too.",
+  "ferramentas": [
+    {
+      "ferramenta": "Python",
+      "peso": "grande",
+      "ondeUsei": "Saint Seiya RAG, Flappy Hands and the coffee fruit research"
+    },
+    {
+      "ferramenta": "Node.js",
+      "peso": "grande",
+      "ondeUsei": "CasualSoft, Carioca Açaí and the generator of this website"
+    },
+    {
+      "ferramenta": "TypeScript",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, in about 29 thousand lines"
+    },
+    {
+      "ferramenta": "Postgres",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, SESSPSoft and Carioca Açaí"
+    },
+    {
+      "ferramenta": "React",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, with Next.js"
+    },
+    {
+      "ferramenta": "MySQL",
+      "peso": "grande",
+      "ondeUsei": "CasualSoft, for production and stock"
+    },
+    {
+      "ferramenta": "JavaScript",
+      "peso": "grande",
+      "ondeUsei": "SESSPSoft, Zé Store and every website on this page"
+    },
+    {
+      "ferramenta": "Next.js",
+      "peso": "",
+      "ondeUsei": "No Corre!, from landing page to app"
+    },
+    {
+      "ferramenta": "Express",
+      "peso": "",
+      "ondeUsei": "The CasualSoft and Carioca Açaí APIs"
+    },
+    {
+      "ferramenta": "Supabase",
+      "peso": "",
+      "ondeUsei": "No Corre! and SESSPSoft: database, accounts and access rules"
+    },
+    {
+      "ferramenta": "Cloudflare",
+      "peso": "",
+      "ondeUsei": "The serverless API of SESSPSoft"
+    },
+    {
+      "ferramenta": "AWS",
+      "peso": "",
+      "ondeUsei": "Cloud Architecting certification"
+    },
+    {
+      "ferramenta": "PyTorch",
+      "peso": "",
+      "ondeUsei": "Coffee fruit research and Saint Seiya RAG"
+    },
+    {
+      "ferramenta": "YOLO",
+      "peso": "",
+      "ondeUsei": "Detecting coffee fruits on the plant"
+    },
+    {
+      "ferramenta": "OpenCV",
+      "peso": "",
+      "ondeUsei": "Image processing in the coffee research"
+    },
+    {
+      "ferramenta": "MediaPipe",
+      "peso": "",
+      "ondeUsei": "Hand gestures in Flappy Hands"
+    },
+    {
+      "ferramenta": "Flask",
+      "peso": "",
+      "ondeUsei": "Saint Seiya RAG and the coffee fruit platform"
+    },
+    {
+      "ferramenta": "three.js",
+      "peso": "",
+      "ondeUsei": "The 3D fight of Delgado Team"
+    },
+    {
+      "ferramenta": "WebGL",
+      "peso": "",
+      "ondeUsei": "The silk and the mascot of this website"
+    },
+    {
+      "ferramenta": "Tailwind",
+      "peso": "",
+      "ondeUsei": "The No Corre! interface"
+    },
+    {
+      "ferramenta": "Git",
+      "peso": "",
+      "ondeUsei": "Every project, with one branch per task"
+    }
+  ]
 }

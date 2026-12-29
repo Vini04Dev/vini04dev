@@ -431,5 +431,114 @@
   "enviarEmail": "Enviar e-mail",
   "embreve": "No ar em breve",
   "aovivo": "Ao vivo do GitHub, atualizado às",
-  "copiaDe": "Dados do GitHub de"
+  "copiaDe": "Dados do GitHub de",
+  "ferramentasTitulo": "Tecnologias",
+  "ferramentasTexto": "Clique em uma para ver onde usei. Dá para arremessar também.",
+  "ferramentas": [
+    {
+      "ferramenta": "Python",
+      "peso": "grande",
+      "ondeUsei": "Saint Seiya RAG, Flappy Hands e a pesquisa com frutos de café"
+    },
+    {
+      "ferramenta": "Node.js",
+      "peso": "grande",
+      "ondeUsei": "CasualSoft, Carioca Açaí e o gerador deste site"
+    },
+    {
+      "ferramenta": "TypeScript",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, em cerca de 29 mil linhas"
+    },
+    {
+      "ferramenta": "Postgres",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, SESSPSoft e Carioca Açaí"
+    },
+    {
+      "ferramenta": "React",
+      "peso": "grande",
+      "ondeUsei": "No Corre!, com Next.js"
+    },
+    {
+      "ferramenta": "MySQL",
+      "peso": "grande",
+      "ondeUsei": "CasualSoft, em produção e estoque"
+    },
+    {
+      "ferramenta": "JavaScript",
+      "peso": "grande",
+      "ondeUsei": "SESSPSoft, Zé Store e todos os sites desta página"
+    },
+    {
+      "ferramenta": "Next.js",
+      "peso": "",
+      "ondeUsei": "No Corre!, da página de entrada ao app"
+    },
+    {
+      "ferramenta": "Express",
+      "peso": "",
+      "ondeUsei": "As APIs do CasualSoft e do Carioca Açaí"
+    },
+    {
+      "ferramenta": "Supabase",
+      "peso": "",
+      "ondeUsei": "No Corre! e SESSPSoft: banco, contas e regras de acesso"
+    },
+    {
+      "ferramenta": "Cloudflare",
+      "peso": "",
+      "ondeUsei": "A API sem servidor do SESSPSoft"
+    },
+    {
+      "ferramenta": "AWS",
+      "peso": "",
+      "ondeUsei": "Certificação em Cloud Architecting"
+    },
+    {
+      "ferramenta": "PyTorch",
+      "peso": "",
+      "ondeUsei": "Pesquisa com frutos de café e Saint Seiya RAG"
+    },
+    {
+      "ferramenta": "YOLO",
+      "peso": "",
+      "ondeUsei": "Detecção de frutos de café no pé"
+    },
+    {
+      "ferramenta": "OpenCV",
+      "peso": "",
+      "ondeUsei": "Tratamento das fotos na pesquisa com café"
+    },
+    {
+      "ferramenta": "MediaPipe",
+      "peso": "",
+      "ondeUsei": "Os gestos da mão no Flappy Hands"
+    },
+    {
+      "ferramenta": "Flask",
+      "peso": "",
+      "ondeUsei": "Saint Seiya RAG e a plataforma de frutos de café"
+    },
+    {
+      "ferramenta": "three.js",
+      "peso": "",
+      "ondeUsei": "A luta em 3D do Delgado Team"
+    },
+    {
+      "ferramenta": "WebGL",
+      "peso": "",
+      "ondeUsei": "A seda e o mascote deste site"
+    },
+    {
+      "ferramenta": "Tailwind",
+      "peso": "",
+      "ondeUsei": "A interface do No Corre!"
+    },
+    {
+      "ferramenta": "Git",
+      "peso": "",
+      "ondeUsei": "Todos os projetos, com uma branch por tarefa"
+    }
+  ]
 }

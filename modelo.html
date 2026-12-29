@@ -29,6 +29,9 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/janelas.js"></script>
 <script type="module" src="/js/trajetoria.js"></script>
+<script type="module" src="/js/ferramentas.js"></script>
+<script type="module" src="/js/letras.js"></script>
+<script type="module" src="/js/passagens.js"></script>
 <script type="module" src="/js/github.js"></script>
 </head>
 <body>
@@ -66,7 +69,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
     </section>
 
     <section class="secao" id="projetos">
-        <h2>{{projetosTitulo}}</h2>
+        <h2 data-chega="sobe">{{projetosTitulo}}</h2>
         <div class="cena">
             <div class="palco">
                 <h3>{{sistemasTitulo}}</h3>{{#sistemas}}
@@ -110,8 +113,15 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         </div>
     </section>
 
+    <section class="secao ferramentas">
+        <h2 data-chega="cai">{{ferramentasTitulo}}<span class="poleiro"></span></h2>
+        <p>{{ferramentasTexto}}</p>
+        <p class="uso" aria-live="polite"><b></b> <span></span></p>
+        <div class="caixa">{{#ferramentas}}<button type="button" class="{{peso}}" data-onde="{{ondeUsei}}" aria-pressed="false">{{ferramenta}}</button>{{/ferramentas}}</div>
+    </section>
+
     <section class="secao" id="pesquisa">
-        <h2>{{pesquisaTitulo}}<span class="poleiro"></span></h2>
+        <h2 data-chega="abre">{{pesquisaTitulo}}<span class="poleiro"></span></h2>
         <div class="artigos">{{#artigos}}
             <article class="artigo">
                 <p>{{onde}}</p>
@@ -123,7 +133,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
     </section>
 
     <section class="secao" id="trajetoria">
-        <h2>{{trajetoriaTitulo}}<span class="poleiro"></span></h2>
+        <h2 data-chega="estica">{{trajetoriaTitulo}}<span class="poleiro"></span></h2>
         <div class="anos" aria-hidden="true">{{#anos}}<span>{{item}}</span>{{/anos}}</div>
         <ol class="trajetoria">{{#trajetoria}}
             <li class="{{agora}}" style="--inicio: {{inicio}}; --anos: {{anos}}">
@@ -152,7 +162,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
 
     <section class="secao contato" id="contato">
         <span class="poleiro"></span>
-        <h2>{{contatoTitulo}}</h2>
+        <h2 data-chega="junta">{{contatoTitulo}}</h2>
         <p>{{contatoTexto}}</p>
         <p class="email">vini0102033@gmail.com</p>
         <div class="links">

@@ -37,6 +37,11 @@ a { color: inherit; text-decoration: none; }
 /* Troca de idioma: um texto se desfaz no outro */
 ::view-transition-group(root) { animation-duration: .32s; }
 
+/* Troca de tema: o novo cresce em círculo por cima do antigo */
+.virando, .virando * { transition: none !important; }
+.virando::view-transition-group(root) { animation-duration: .7s; }
+.virando::view-transition-old(root), .virando::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* Abertura: cobre tudo até a página carregar */
 .abertura { position: fixed; z-index: 30; inset: 0; display: none; overflow: hidden; background: var(--fundo); transition: background .6s; }
 .abrindo .abertura, .chegando:not(.na-barra) .abertura { display: block; }
@@ -109,6 +114,22 @@ h3 .poleiro { width: 2.6em; margin-top: -2em; }
 h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .secao p { text-wrap: pretty; }
 
+/* As letras de cada título chegam de um jeito próprio. --p vai de 0 a 1 em cada letra, uma depois da outra */
+.frase { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.letras span { display: inline-block; white-space: nowrap; }
+.letras i { --p: clamp(0, var(--k, 0) * 1.7 - var(--i) / var(--total) * .7, 1); --f: calc(1 - var(--p)); display: inline-block; font-style: normal; opacity: calc(var(--p) * 3); }
+[data-chega=sobe] i { transform: perspective(500px) translateY(calc(var(--f) * 1.1em)) rotateX(calc(var(--f) * -95deg)); transform-origin: 50% 100%; }
+[data-chega=cai] i { transform: translateY(calc(var(--f) * -1.6em)) rotate(calc(var(--f) * (var(--i) - 4) * 14deg)); }
+[data-chega=abre] i { transform: perspective(420px) rotateY(calc(var(--f) * -100deg)); transform-origin: 0 50%; }
+[data-chega=estica] i { transform: translateX(calc(var(--f) * var(--i) * -.42em)) scaleX(calc(.15 + var(--p) * .85)); transform-origin: 0 50%; }
+[data-chega=junta] i { transform: translate(calc(var(--f) * (var(--i) - var(--total) / 2) * .16em), calc(var(--f) * (2 - var(--i) * .45) * .5em)) rotate(calc(var(--f) * (var(--i) - var(--total) / 2) * 9deg)) scale(calc(1 + var(--f) * .45)); }
+
+/* Os projetos sobem como uma folha por cima do topo, que recua */
+.topo { transform: translateY(calc(var(--s, 0) * 36svh)); }
+.topo > .fala { transform: scale(calc(1 - var(--s, 0) * .14)); transform-origin: 0 100%; opacity: calc(1.25 - var(--s, 0) * 1.5); }
+#projetos { position: relative; z-index: 1; isolation: isolate; margin-top: -2.6rem; }
+#projetos::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--fundo); border-radius: clamp(2rem, 4vw, 3.4rem) clamp(2rem, 4vw, 3.4rem) 0 0; box-shadow: inset 0 1px 0 rgb(var(--fio) / .3), 0 -2rem 4rem -1rem rgb(0 0 0 / calc(var(--sombra) * .7)); transition: background .6s; }
+
 /* Sistemas: as telas de verdade de cada um, em camadas. A rolagem derruba a da frente e traz a próxima do fundo.
    --d é a distância de cada uma até a frente: 0 na frente, 1 é a próxima, -1 já caiu */
 .palco > h3, .janelas-titulo { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
@@ -159,7 +180,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .celulares .esq, .viva .celulares .dir { transform: translateZ(calc(var(--a) * var(--alto))); }
 .palco > .poleiro { display: none; }
 .viva .palco > .poleiro { display: block; grid-area: 1 / 2 / 6; place-self: center; width: 9rem; translate: calc(var(--a) * var(--l) * .37) calc((var(--l) / -3.2 - 3.7rem) * (1 - var(--a)) + var(--a) * var(--l) * .36); }
-.passos { display: flex; flex-wrap: wrap; grid-area: 3 / 1; gap: 0 1.5rem; margin: .5rem 0 2.4rem; }
+.passos { display: none; }
+.viva .passos { display: flex; flex-wrap: wrap; grid-area: 3 / 1; gap: 0 1.5rem; margin: .5rem 0 2.4rem; }
 .passos button { padding: .4rem 0; color: var(--apagado); font: 500 1.05rem/1.5 Figtree, sans-serif; white-space: nowrap; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color .3s, border-color .3s; }
 .passos .agora { color: var(--tinta); border-color: var(--prata); }
 @media (max-width: 860px), (orientation: portrait) {
@@ -176,7 +198,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .mostra .celular { border-width: .24rem; border-radius: 1rem; }
     .celulares .celular { border-width: .3rem; border-radius: 1.3rem; }
     .viva .palco > .poleiro { grid-area: 2 / 1; width: 5rem; translate: calc(1rem + var(--a) * var(--l) * .33) calc((var(--l) / -3.2 - 1.2rem) * (1 - var(--a)) + var(--a) * var(--l) * .4); }
-    .passos { display: none; }
+    .viva .passos { display: none; }
 }
 
 /* Sites e protótipos: telas deitadas que se levantam conforme chegam. --v vai de 0 a 1 */
@@ -224,9 +246,31 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .calendario div { grid-template-columns: repeat(53, calc((100% - 25 * 3px) / 26)); justify-content: end; gap: 3px; }
 }
 
+/* Na primeira vez, os dias acendem em onda */
+.apagado, .aceso { mask: linear-gradient(105deg, #000 42%, transparent 58%) 100% 0 / 260% 100%; -webkit-mask: linear-gradient(105deg, #000 42%, transparent 58%) 100% 0 / 260% 100%; }
+.aceso { animation: acender 1.7s cubic-bezier(.4, 0, .3, 1) forwards; }
+@keyframes acender { to { mask-position: 0 0; -webkit-mask-position: 0 0; } }
+
+/* Tecnologias: pílulas de vidro que caem na caixa. Sem movimento, ficam em linha */
+.ferramentas h2 { margin-bottom: 1.2rem; }
+.ferramentas > p { color: var(--suave); }
+.ferramentas .uso { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; min-height: 4.2rem; margin-top: 1.4rem; font-size: clamp(1.1rem, 1.7vw, 1.5rem); }
+.uso b { color: var(--tinta); font-size: clamp(1.8rem, 3.4vw, 2.9rem); font-weight: 600; letter-spacing: -.04em; }
+.caixa { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.caixa button { padding: .6em 1.15em; color: var(--tinta); font: 600 clamp(1rem, 1.9vw, 1.7rem)/1.4 Figtree, sans-serif; letter-spacing: -.02em; white-space: nowrap; background: var(--grao), var(--leitoso); background-blend-mode: soft-light; border: 0; border-radius: 99px; box-shadow: inset 0 1.5px 1px rgb(255 255 255 / var(--quina)), inset 0 0 0 1px rgb(var(--fio) / .14), inset 0 -.6rem 1rem rgb(var(--fio) / .08), 0 .8rem 1.4rem -.8rem rgb(0 0 0 / .6); cursor: pointer; transition: background-color .3s, color .3s; }
+.caixa .grande { padding: .4em .8em; font-size: clamp(1.4rem, 4.4vw, 3.9rem); letter-spacing: -.04em; }
+.caixa [aria-pressed=true] { color: var(--contraste); background: var(--grao), var(--prata); }
+.solta { position: relative; display: block; height: clamp(21rem, 56svh, 34rem); clip-path: inset(-6rem -1rem -1px); border-bottom: 1px solid rgb(var(--fio) / .22); }
+.solta button { position: absolute; top: 0; left: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: translateY(-200vh); will-change: transform; cursor: grab; }
+.solta button:active { cursor: grabbing; }
+
 /* Pesquisa: cada artigo sobre uma dobra de seda */
 .artigos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.2rem; }
 .artigo { display: flex; flex-direction: column; min-height: 25rem; padding: clamp(1.6rem, 3vw, 2.8rem); overflow: hidden; background: radial-gradient(120% 150% at 88% 130%, transparent 58%, rgb(var(--fio) / .34) 58.3%, rgb(var(--fio) / .07) 66%, transparent 82%), radial-gradient(90% 130% at 108% 128%, transparent 52%, rgb(var(--fio) / .2) 52.3%, rgb(var(--fio) / .04) 60%, transparent 74%), var(--placa); border-radius: clamp(1.6rem, 3vw, 2.6rem); }
+/* Folha dobrada ao meio que se abre */
+.artigo { transform: perspective(1500px) rotateY(calc((1 - var(--v, 1)) * 74deg)); transform-origin: 100% 50%; }
+.artigo + .artigo { transform: perspective(1500px) rotateY(calc((1 - var(--v, 1)) * -74deg)); transform-origin: 0 50%; }
+@media (max-width: 860px) { .artigo, .artigo + .artigo { transform: perspective(1100px) rotateX(calc((1 - var(--v, 1)) * -62deg)); transform-origin: 50% 0; } }
 .artigo:nth-child(2) { background: radial-gradient(130% 120% at -10% 128%, transparent 56%, rgb(var(--fio) / .3) 56.3%, rgb(var(--fio) / .06) 65%, transparent 80%), var(--placa); }
 .artigo > p { max-width: 32rem; color: var(--suave); }
 .artigo h3 { margin-block: 1rem 1.2rem; font-size: clamp(1.35rem, 2.1vw, 2rem); text-wrap: balance; }
