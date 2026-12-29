@@ -23,6 +23,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
 <script type="module" src="/js/escrita.js"></script>
 <script type="module" src="/js/contato.js"></script>
 <script type="module" src="/js/navegacao.js"></script>
+<script type="module" src="/js/idioma.js"></script>
 <script type="module" src="/js/tema.js"></script>
 <script type="module" src="/js/botoes.js"></script>
 <script type="module" src="/js/cena.js"></script>
@@ -72,11 +73,17 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
                 <article>
                     <div class="dizer">
                         <h4>{{nome}}</h4>
-                        <p>{{texto}}</p>
+                        <div class="virada">
+                            <p>{{texto}}</p>
+                            <ul>{{#pontos}}<li>{{item}}</li>{{/pontos}}</ul>
+                        </div>
                         <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
                         <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
                     </div>
-                    <div class="mostra {{forma}}">{{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}</div>
+                    <div class="mostra {{forma}}">
+                        <ol class="camadas" aria-hidden="true">{{#camadas}}<li><b>{{camada}}</b> {{feita}}</li>{{/camadas}}</ol>
+                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="" loading="lazy">{{/telas}}
+                    </div>
                 </article>{{/sistemas}}
                 <span class="poleiro"></span>
             </div>
@@ -131,7 +138,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
             <div>
                 <h3>{{certificadosTitulo}}</h3>
                 <ul>{{#certificados}}
-                    <li><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</li>{{/certificados}}
+                    <li>{{#selo}}<img src="/img/selos/{{imagemSelo}}.webp" alt="{{altSelo}}" width="160" height="160" loading="lazy">{{/selo}}<div><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div></li>{{/certificados}}
                 </ul>
             </div>
             <div>

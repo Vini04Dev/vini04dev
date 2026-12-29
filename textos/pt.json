@@ -82,7 +82,7 @@
   "contatoTexto": "Tem uma pesquisa ou uma ideia? Me manda uma mensagem.",
   "copiar": "Copiar endereço",
   "copiado": "Copiado",
-  "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
+  "rodapeTexto": "Engenheiro de Software",
   "navegacao": "Seções",
   "outroNome": "English",
   "secoes": [
@@ -141,9 +141,9 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Quem vive de entrega nem sempre sabe quanto sobrou no fim do dia. O app junta ganhos, gastos, contas e cuidados com a moto, e mostra o saldo na hora.",
+      "texto": "PWA de controle financeiro para entregadores. Junta ganhos, gastos, contas e manutenção da moto, e mostra o saldo na hora.",
       "papel": "Projeto próprio, do banco de dados à interface.",
-      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "tecnicas": "Next.js 16, React 19, TypeScript, TanStack Query, Supabase",
       "forma": "celulares",
       "telas": [
         {
@@ -159,12 +159,35 @@
           "tipo": "celular"
         }
       ],
-      "links": []
+      "links": [],
+      "pontos": [
+        "Regras de acesso no próprio Postgres (RLS): cada conta só alcança os próprios dados",
+        "Dinheiro em tipo exato, com as regras garantidas por constraints e triggers",
+        "Banco versionado em 22 migrations e 54 testes automatizados"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Next.js e React"
+        },
+        {
+          "camada": "Dados",
+          "feita": "TanStack Query"
+        },
+        {
+          "camada": "Acesso",
+          "feita": "Supabase Auth e RLS"
+        },
+        {
+          "camada": "Banco",
+          "feita": "Postgres"
+        }
+      ]
     },
     {
       "nome": "CasualSoft",
-      "texto": "Numa fábrica de calçados, cada pedido vira fichas que passam por corte, pesponto, montagem e expedição. O sistema mostra em que setor cada uma está e o que há em estoque.",
-      "papel": "Em equipe, com atuação em produtos, fichas, pedidos, relatórios e estoque.",
+      "texto": "Produção e estoque de uma fábrica de calçados. Cada pedido vira fichas com código de barras, seguidas setor a setor, do corte à expedição.",
+      "papel": "Em equipe, no back-end: produtos, fichas, pedidos, relatórios e estoque.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
       "forma": "",
       "telas": [
@@ -177,13 +200,36 @@
           "tipo": "tela sobre"
         }
       ],
-      "links": []
+      "links": [],
+      "pontos": [
+        "API REST separada em rotas, controladores e repositórios",
+        "Histórico de cada ficha, com setor, data e hora de toda movimentação",
+        "Relatórios, impressão e plano diário montados a partir do MySQL"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "HTML, CSS e JavaScript"
+        },
+        {
+          "camada": "Rotas",
+          "feita": "API REST em Express"
+        },
+        {
+          "camada": "Regras",
+          "feita": "Controladores em Node.js"
+        },
+        {
+          "camada": "Banco",
+          "feita": "Repositórios e MySQL"
+        }
+      ]
     },
     {
       "nome": "SESSPSoft",
-      "texto": "O atleta pede o auxílio da prefeitura pelo celular. A Secretaria de Esportes analisa, libera a verba e confere a prestação de contas no mesmo sistema.",
-      "papel": "Em equipe, com atuação na estrutura inicial, na autenticação e no cadastro do atleta.",
-      "tecnicas": "JavaScript, Cloudflare, Supabase",
+      "texto": "Auxílio Atleta da prefeitura, do pedido à prestação de contas. O atleta usa o celular; a Secretaria analisa e libera a verba no painel.",
+      "papel": "Em equipe. Minha parte: estrutura inicial, autenticação e cadastro do atleta.",
+      "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
         {
@@ -200,11 +246,34 @@
           "rotulo": "Ver documentação",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
         }
+      ],
+      "pontos": [
+        "API sem servidor em Cloudflare Functions, com a permissão conferida também no banco",
+        "Sessão em cookie HttpOnly e verificação em duas etapas para a Secretaria",
+        "Testes automatizados da API, das regras e das permissões"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Celular e painel"
+        },
+        {
+          "camada": "API",
+          "feita": "Cloudflare Functions"
+        },
+        {
+          "camada": "Sessão",
+          "feita": "Papéis e duas etapas"
+        },
+        {
+          "camada": "Banco",
+          "feita": "Postgres com RLS"
+        }
       ]
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido na hora e controla cardápio, horários e vendas em um painel.",
+      "texto": "Pedidos de uma loja de açaí. O cliente monta o copo e acompanha o preparo; o dono cuida de pedidos, cardápio, horários e vendas em um painel.",
       "papel": "Projeto próprio, da página de entrada à API. Versão de demonstração.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
       "forma": "",
@@ -223,6 +292,29 @@
           "rotulo": "Ver código",
           "url": "https://github.com/Vini04Dev/carioca-acai"
         }
+      ],
+      "pontos": [
+        "O preço é sempre calculado no servidor; valor vindo do navegador é ignorado",
+        "Um único módulo de regras serve à API e à demonstração",
+        "Valores em centavos e uma chave aleatória para acompanhar cada pedido"
+      ],
+      "camadas": [
+        {
+          "camada": "Interface",
+          "feita": "Loja e painel do dono"
+        },
+        {
+          "camada": "Regras",
+          "feita": "Preço, horário e validação"
+        },
+        {
+          "camada": "API",
+          "feita": "Express, sessão HttpOnly"
+        },
+        {
+          "camada": "Banco",
+          "feita": "Postgres"
+        }
       ]
     }
   ],
@@ -238,8 +330,8 @@
           "url": ""
         }
       ],
-      "texto": "Site pessoal de um empreendedor digital, em três idiomas. As telas giram em 3D em volta do retrato e a rolagem mostra um site para cada profissão.",
-      "tecnicas": "HTML, CSS, JavaScript e Node.js, sem bibliotecas"
+      "texto": "Site pessoal em inglês, português e espanhol. Um gerador próprio em Node monta as páginas estáticas, e as telas em 3D que giram em volta do retrato usam só CSS e JavaScript.",
+      "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências"
     },
     {
       "nome": "Delgado Team",
@@ -251,13 +343,13 @@
           "url": ""
         }
       ],
-      "texto": "Site de uma escola de jiu-jitsu de Minas Gerais. Conforme a página rola, dois lutadores vão da pegada ao armlock.",
-      "tecnicas": "HTML, CSS, JavaScript e three.js"
+      "texto": "Site de uma escola de jiu-jitsu. Uma cena 3D ligada à rolagem leva dois lutadores da pegada ao armlock.",
+      "tecnicas": "three.js, JavaScript, HTML e CSS"
     },
     {
       "nome": "Zé Store",
-      "texto": "Roupas, eletrônicos e joias em uma loja só, com filtros, carrinho e cenas que se movem com a rolagem.",
-      "tecnicas": "HTML, CSS e JavaScript",
+      "texto": "Loja de demonstração sem framework nem etapa de build. O carrinho se mantém igual entre abas abertas, e o vidro da barra curva o que passa atrás com um mapa de deslocamento.",
+      "tecnicas": "JavaScript puro, HTML e CSS",
       "imagem": "ze-store",
       "parada": "ze-store",
       "links": [
@@ -273,8 +365,8 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Pergunte sobre Cavaleiros do Zodíaco. Ele procura nos documentos, escreve a resposta com um modelo que roda no próprio computador e mostra as fontes.",
-      "tecnicas": "Python, BM25, embeddings e Qwen2.5",
+      "texto": "Perguntas e respostas sobre Cavaleiros do Zodíaco, tudo no próprio computador. Junta busca por palavras e por significado, mostra as fontes e acertou 24 das 27 perguntas do teste.",
+      "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
       "links": [
@@ -286,7 +378,7 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird sem teclado. A webcam lê os gestos da mão e cada um vira um movimento no jogo.",
+      "texto": "Flappy Bird controlado pela mão. O MediaPipe segue 21 pontos em uma thread separada, e as distâncias são medidas pela palma, então funciona perto ou longe da câmera.",
       "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
@@ -300,53 +392,40 @@
   ],
   "contribuicoes": "contribuições no último ano",
   "verGithub": "Ver meu GitHub",
-  "certificadosTitulo": "Certificados",
+  "certificadosTitulo": "Certificações",
   "certificados": [
     {
       "nome": "AWS Academy Graduate, Cloud Architecting",
-      "texto": "Amazon Web Services Training and Certification, julho de 2026",
+      "texto": "Amazon Web Services, julho de 2026",
       "links": [
         {
           "rotulo": "Ver credencial",
           "url": "https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf"
         }
+      ],
+      "selo": [
+        {
+          "imagemSelo": "aws-cloud-architecting",
+          "altSelo": "Selo AWS Academy Graduate, Cloud Architecting"
+        }
       ]
     },
     {
       "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
-      "texto": "NEESA/UFLA, membro, 60 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Mentoria Acadêmica I",
-      "texto": "UFLA, comissão organizadora, 12 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Oficina de Figma, da ideia ao protótipo",
-      "texto": "Congresso Unificado Paraíso, 4 horas, 2025",
-      "links": []
-    },
-    {
-      "nome": "Carreira internacional e indústria automotiva",
-      "texto": "IEEE UFLA, ciclo de palestras, 2025",
-      "links": []
-    },
-    {
-      "nome": "Rumo à internacionalização",
-      "texto": "UFLA, inglês para fins acadêmicos, 2025",
-      "links": []
+      "texto": "Membro do NEESA/UFLA, de junho a outubro de 2025, 60 horas",
+      "links": [],
+      "selo": []
     }
   ],
   "idiomasTitulo": "Idiomas",
   "idiomas": [
     {
       "lingua": "Inglês",
-      "nivelLingua": "Proficiência avançada"
+      "nivelLingua": "Avançado, para trabalhar e pesquisar"
     },
     {
       "lingua": "Português",
-      "nivelLingua": "Língua materna"
+      "nivelLingua": "Nativo"
     }
   ],
   "enviarEmail": "Enviar e-mail",

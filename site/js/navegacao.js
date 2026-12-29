@@ -23,9 +23,3 @@ const olho = new IntersectionObserver(entradas => {
 for (const secao of links.keys()) olho.observe(secao);
 document.fonts.ready.then(() => marcar(atual));
 addEventListener('resize', () => marcar(atual));
-
-// Trocar de idioma mantém a pessoa na mesma seção
-document.querySelector('.idioma').addEventListener('click', e => {
-    if (atual) e.currentTarget.hash = atual.hash;
-    try { sessionStorage.semAbertura = 1; } catch {}
-});
