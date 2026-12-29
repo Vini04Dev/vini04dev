@@ -161,7 +161,12 @@
           "alt": "Resumo da semana, com saldo e entregas"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://no-corre-pwa.vercel.app"
+        }
+      ],
       "pontos": [
         "Row Level Security, constraints e triggers no Postgres",
         "Banco versionado em 22 migrations e 54 testes automatizados",

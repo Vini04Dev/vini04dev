@@ -161,7 +161,12 @@
           "alt": "Weekly summary with balance and deliveries"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://no-corre-pwa.vercel.app"
+        }
+      ],
       "pontos": [
         "Row Level Security, constraints and triggers in Postgres",
         "Database versioned in 22 migrations, with 54 automated tests",
