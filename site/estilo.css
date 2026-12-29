@@ -1,7 +1,7 @@
 :root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; --leitoso: rgb(62 67 78 / .82); --quina: .3; --clarao: .22; --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
 [data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #717987; --leitoso: rgb(252 253 255 / .86); --quina: 1; --clarao: .95; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
+html { font-size: clamp(100%, min(.55vw + .4rem, 1.6svh), 160%); scroll-behavior: smooth; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
 body { color: var(--tinta); font: 400 1.125rem/1.5 Figtree, system-ui, sans-serif; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--prata); outline-offset: 3px; }
