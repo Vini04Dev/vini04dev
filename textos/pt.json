@@ -6,7 +6,7 @@
   "titulo": "vini04dev | Full stack e IA",
   "descricao": "Vinícius Santos, desenvolvedor full stack. Sistemas com Node.js, TypeScript e Postgres, e pesquisa em visão computacional na UFLA.",
   "pular": "Ir para o conteúdo",
-  "apresentacao": "Curso Engenharia de Software na UFLA, desenvolvo sistemas para empresas e pesquiso visão computacional.",
+  "apresentacao": "Engenheiro de Software com foco em Arquitetura. Desenvolvo sistemas para empresas e pesquiso Visão Computacional, Deep Learning e Machine Learning.",
   "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos",
   "ola": "Olá, sou o Vinícius.",
   "construo": "Eu construo",
@@ -140,7 +140,7 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "Controle financeiro para entregadores: ganhos, gastos, contas e manutenção da moto.",
+      "texto": "PWA construído como controle financeiro para motoboys, mototaxistas e entregadores. Mais de 20 usuários na versão beta.",
       "papel": "Autor único.",
       "tecnicas": "Next.js 16, React 19, TypeScript, TanStack Query, Supabase",
       "forma": "celulares",
@@ -163,9 +163,9 @@
       ],
       "links": [],
       "pontos": [
-        "Row Level Security no Postgres isola os dados de cada conta",
-        "Constraints e triggers barram valores inválidos no banco",
-        "22 migrations versionadas e 54 testes automatizados"
+        "Row Level Security, constraints e triggers no Postgres",
+        "Banco versionado em 22 migrations e 54 testes automatizados",
+        "Uma branch por tarefa, integrada em dev antes de ir para produção"
       ],
       "camadas": [
         {
@@ -188,8 +188,8 @@
     },
     {
       "nome": "CasualSoft",
-      "texto": "Produção e estoque de uma fábrica de calçados, com fichas por código de barras do corte à expedição.",
-      "papel": "Em equipe. Fiz produtos, fichas, pedidos, relatórios e estoque no back-end.",
+      "texto": "Sistema de controle de produção e estoque para uma fábrica de sapatos de São Sebastião do Paraíso.",
+      "papel": "Em equipe. Fiz o back-end de produtos, fichas, pedidos, estoque e relatórios.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
       "forma": "",
       "telas": [
@@ -207,8 +207,8 @@
       "links": [],
       "pontos": [
         "API REST em rotas, controladores e repositórios",
-        "Rastreio de cada ficha por setor, data e hora",
-        "Relatórios e plano diário gerados do MySQL"
+        "MySQL com pool de conexões e acesso só pelos repositórios",
+        "Etiquetas, relatórios e plano diário gerados pela API"
       ],
       "camadas": [
         {
@@ -231,8 +231,8 @@
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Auxílio Atleta da prefeitura, da inscrição à prestação de contas.",
-      "papel": "Em equipe. Fiz a estrutura inicial, a autenticação e o cadastro do atleta.",
+      "texto": "Sistema de gestão do Auxílio Atleta, desenvolvido para a Secretaria de Esportes de São Sebastião do Paraíso.",
+      "papel": "Em equipe de seis. Fiz a arquitetura, a estrutura inicial e o back-end.",
       "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
@@ -254,9 +254,9 @@
         }
       ],
       "pontos": [
-        "API em Cloudflare Functions, com permissões conferidas também no banco",
-        "Sessão em cookie HttpOnly e verificação em duas etapas",
-        "Testes da API, das regras e das permissões"
+        "Monólito modular serverless, com 16 decisões de arquitetura registradas",
+        "RLS, MFA e trilha de auditoria no próprio banco",
+        "Projetado para a LGPD e a WCAG 2.1 AA, com testes no GitHub Actions"
       ],
       "camadas": [
         {
@@ -279,7 +279,7 @@
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Pedidos online de uma loja de açaí, com painel para o dono.",
+      "texto": "Landing page, cardápio digital e painel do dono, desenvolvidos para uma açaiteria de São Sebastião do Paraíso.",
       "papel": "Autor único. Versão de demonstração.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
       "forma": "",
@@ -302,9 +302,9 @@
         }
       ],
       "pontos": [
-        "Preço calculado só no servidor",
+        "Preço calculado só no servidor, em centavos",
         "Um módulo de regras para a API e a demonstração",
-        "Valores em centavos, sem erro de arredondamento"
+        "Sessão em cookie HttpOnly e Postgres"
       ],
       "camadas": [
         {
@@ -338,7 +338,7 @@
           "url": ""
         }
       ],
-      "texto": "Site pessoal em três idiomas, com telas em 3D ao redor do retrato. Um gerador em Node monta as páginas.",
+      "texto": "Site institucional desenvolvido para a marca pessoal de um desenvolvedor.",
       "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências",
       "alt": "Página inicial com o retrato entre telas em 3D"
     },
@@ -352,13 +352,13 @@
           "url": ""
         }
       ],
-      "texto": "Escola de jiu-jitsu. A rolagem conduz dois lutadores em 3D, da pegada ao armlock.",
+      "texto": "Landing page desenvolvida para uma escola de jiu-jítsu de São Sebastião do Paraíso.",
       "tecnicas": "three.js, JavaScript, HTML e CSS",
       "alt": "Página inicial da escola, com alunos no tatame"
     },
     {
       "nome": "Zé Store",
-      "texto": "Loja de demonstração, com carrinho sincronizado entre abas e uma barra de vidro com refração.",
+      "texto": "E-commerce de demonstração, com catálogo, página de produto e carrinho.",
       "tecnicas": "JavaScript puro, HTML e CSS",
       "imagem": "ze-store",
       "parada": "ze-store",
@@ -376,7 +376,7 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e fontes citadas. Roda no próprio computador e acertou 24 de 27 no teste.",
+      "texto": "Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.",
       "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
@@ -390,7 +390,7 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird controlado pela mão, com 21 pontos rastreados pela câmera em uma thread separada.",
+      "texto": "Flappy Bird controlado por gestos da mão, reconhecidos pela câmera.",
       "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
@@ -434,7 +434,7 @@
   "idiomas": [
     {
       "lingua": "Inglês",
-      "nivelLingua": "Avançado, para trabalhar e pesquisar"
+      "nivelLingua": "Avançado"
     },
     {
       "lingua": "Português",
@@ -452,35 +452,35 @@
       "itens": [
         {
           "tecnologia": "TypeScript",
-          "uso": "No Corre!"
+          "uso": "Tipagem, contratos entre telas e dados"
         },
         {
           "tecnologia": "React",
-          "uso": "No Corre!"
+          "uso": "Componentes, estado e telas reativas"
         },
         {
           "tecnologia": "Next.js",
-          "uso": "No Corre!"
+          "uso": "Rotas, renderização no servidor e PWA"
         },
         {
           "tecnologia": "JavaScript",
-          "uso": "CasualSoft, SESSPSoft e Zé Store"
+          "uso": "Interfaces e APIs sem framework"
         },
         {
           "tecnologia": "Tailwind CSS",
-          "uso": "No Corre!"
+          "uso": "Design system e telas responsivas"
         },
         {
           "tecnologia": "three.js",
-          "uso": "Delgado Team"
+          "uso": "Cenas 3D ligadas à rolagem"
         },
         {
           "tecnologia": "WebGL",
-          "uso": "O 3D, a seda e o mascote deste site"
+          "uso": "Shaders, luz e materiais em tempo real"
         },
         {
           "tecnologia": "Figma",
-          "uso": "Oficina em 2025 e telas de projetos"
+          "uso": "Prototipação, redesign, identidade visual, briefing e moodboard"
         }
       ]
     },
@@ -489,27 +489,27 @@
       "itens": [
         {
           "tecnologia": "Node.js",
-          "uso": "CasualSoft e Carioca Açaí"
+          "uso": "APIs, automação e geração de páginas"
         },
         {
           "tecnologia": "Express",
-          "uso": "CasualSoft e Carioca Açaí"
+          "uso": "Rotas, middlewares e APIs REST"
         },
         {
           "tecnologia": "Postgres",
-          "uso": "No Corre!, SESSPSoft e Carioca Açaí"
+          "uso": "Modelagem, políticas de acesso, constraints e triggers"
         },
         {
           "tecnologia": "MySQL",
-          "uso": "CasualSoft"
+          "uso": "Modelagem relacional, consultas e relatórios"
         },
         {
           "tecnologia": "Supabase",
-          "uso": "No Corre! e SESSPSoft"
+          "uso": "Autenticação, armazenamento e banco gerenciado"
         },
         {
           "tecnologia": "Flask",
-          "uso": "Saint Seiya RAG e pesquisa com café"
+          "uso": "APIs em Python para servir modelos"
         }
       ]
     },
@@ -518,35 +518,35 @@
       "itens": [
         {
           "tecnologia": "Python",
-          "uso": "Pesquisa, Saint Seiya RAG e Flappy Hands"
+          "uso": "Pesquisa, treinamento e avaliação de modelos"
         },
         {
           "tecnologia": "PyTorch",
-          "uso": "Pesquisa com café e Saint Seiya RAG"
+          "uso": "Treinamento de redes e transferência de aprendizado"
         },
         {
           "tecnologia": "YOLOv8",
-          "uso": "Detecção de frutos de café"
+          "uso": "Detecção de objetos"
         },
         {
           "tecnologia": "SAM",
-          "uso": "Segmentação de frutos de café"
+          "uso": "Segmentação de instâncias"
         },
         {
           "tecnologia": "ResNet50",
-          "uso": "Classificação de folhas e frutos de café"
+          "uso": "Classificação de imagens"
         },
         {
           "tecnologia": "OpenCV",
-          "uso": "Imagens da pesquisa com café"
+          "uso": "Pré-processamento e tratamento de imagens"
         },
         {
           "tecnologia": "MediaPipe",
-          "uso": "Flappy Hands"
+          "uso": "Rastreamento de mãos em tempo real"
         },
         {
           "tecnologia": "RAG",
-          "uso": "Saint Seiya RAG"
+          "uso": "Respostas com base em fontes, sem inventar"
         }
       ]
     },
@@ -555,24 +555,25 @@
       "itens": [
         {
           "tecnologia": "AWS",
-          "uso": "Certificação em Cloud Architecting"
+          "uso": "Arquitetura em nuvem, custo e disponibilidade"
         },
         {
           "tecnologia": "Cloudflare",
-          "uso": "API do SESSPSoft"
+          "uso": "Hospedagem, funções serverless e cache"
         },
         {
           "tecnologia": "Git",
-          "uso": "Todos os projetos"
+          "uso": "Versionamento, branches por tarefa e histórico"
         },
         {
           "tecnologia": "GitHub",
-          "uso": "Código e revisão por pull request"
+          "uso": "Pull requests, revisão e integração contínua"
         }
       ]
     }
   ],
   "contribuicoesNoDia": "contribuições em",
   "pausar": "Pausar movimento",
-  "selecionado": "Endereço selecionado. Use Ctrl+C para copiar"
+  "selecionado": "Endereço selecionado. Use Ctrl+C para copiar",
+  "subir": "Voltar ao topo"
 }

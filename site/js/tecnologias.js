@@ -1,4 +1,4 @@
-// Passar por uma tecnologia, ou tocar nela, mostra em que ela foi usada
+// Passar por uma tecnologia, ou tocar nela, mostra para que ela foi usada
 for (const area of document.querySelectorAll('.area')) {
     const aviso = area.querySelector('p');
     let fixa = null;
