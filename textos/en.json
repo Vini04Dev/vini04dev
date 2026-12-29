@@ -3,11 +3,167 @@
   "caminho": "/",
   "outroIdioma": "pt-BR",
   "outroCaminho": "/pt/",
-  "outroNome": "Português",
   "titulo": "vini04dev | Full stack and AI",
   "descricao": "Full stack developer and software engineering student in Brazil, into software architecture and computer vision.",
   "pular": "Skip to content",
-  "chamada": "Full stack and <em>AI</em>,<br>from research to product.",
-  "apresentacao": "I'm Vinícius, a software engineering student in Brazil. I like software architecture and computer vision.",
-  "mascote": "Mascot shaped like the letter V, made of frosted glass, with two eyes"
+  "apresentacao": "From research to product. I study software engineering in Brazil, and software architecture is what I enjoy most.",
+  "mascote": "Mascot shaped like the letter V, made of frosted glass, with two eyes",
+  "ola": "Hi, I'm Vinícius.",
+  "construo": "I build",
+  "palavras": [
+    "full stack products",
+    "APIs and back ends",
+    "AI automation",
+    "well-architected software",
+    "AI that can see"
+  ],
+  "projetosTitulo": "Projects",
+  "projetos": [
+    {
+      "nome": "No Corre!",
+      "texto": "Money tracker for motorcycle couriers: income, expenses, bills and goals in a few taps.",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "nota": "Private code",
+      "links": []
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Website, digital menu and order dashboard for an açaí shop, from the customer's phone to the owner's screen.",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    },
+    {
+      "nome": "Saint Seiya RAG",
+      "texto": "Answers questions about Saint Seiya with a small model running on the computer itself, and shows the passages it used.",
+      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
+        }
+      ]
+    },
+    {
+      "nome": "Flappy Hands",
+      "texto": "Flappy Bird played with your hand in front of the webcam: each gesture is a move.",
+      "tecnicas": "Python, MediaPipe, pygame",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/flappy-hands"
+        }
+      ]
+    },
+    {
+      "nome": "Zé Store",
+      "texto": "Online store with catalog, filters and cart, in plain JavaScript and with scroll-driven scenes.",
+      "tecnicas": "JavaScript, CSS",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Live demo",
+          "url": "https://vini04dev.github.io/ze-store/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/ze-store"
+        }
+      ]
+    }
+  ],
+  "pesquisaTitulo": "Research",
+  "artigoRotulo": "Published at SBQS 2026, the Brazilian Symposium on Software Quality",
+  "artigoResumo": "We compared test tools that already existed with tests written by language models, in Python and Java. I am the second of six authors.",
+  "artigoLink": "Read the paper",
+  "pesquisas": [
+    {
+      "nome": "Coffee cherries on the tree",
+      "texto": "Detects and classifies coffee cherries from photos, before the harvest, with YOLOv8, SAM and ResNet50 behind a web app.",
+      "nota": "3rd place in Research, Congresso Unificado UFLA Paraíso 2026"
+    },
+    {
+      "nome": "Diseases in coffee leaves",
+      "texto": "Compares three neural networks at telling healthy leaves from rust, phoma and leaf miner.",
+      "nota": "Undergraduate research, PIBIC/FAPEMIG"
+    },
+    {
+      "nome": "Accessibility of Gov.br",
+      "texto": "An evaluation of the Brazilian government's portal, written with Saul de Souza Duarte.",
+      "nota": "Final paper, UFLA, 2025"
+    }
+  ],
+  "trajetoriaTitulo": "Path",
+  "trajetoria": [
+    {
+      "quando": "Now",
+      "nome": "Software Engineering, UFLA",
+      "texto": "Bachelor’s degree in progress at the Federal University of Lavras, Brazil."
+    },
+    {
+      "quando": "Now",
+      "nome": "Back-end developer, CasualConfort",
+      "texto": "Contractor in the team that builds the production and stock system of a shoe factory, with Node.js, Express and MySQL."
+    },
+    {
+      "quando": "2025",
+      "nome": "Innovation, Science and Technology, UFLA",
+      "texto": "Interdisciplinary bachelor’s degree, with a final paper on accessibility."
+    }
+  ],
+  "contatoTitulo": "Let's talk?",
+  "contatoTexto": "Got an internship, a research project or an idea? Send me a message.",
+  "copiar": "Copy",
+  "copiado": "Copied",
+  "conversas": [
+    {
+      "rede": "LinkedIn",
+      "valor": "Vinícius Santos",
+      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
+    },
+    {
+      "rede": "GitHub",
+      "valor": "Vini04Dev",
+      "url": "https://github.com/Vini04Dev"
+    },
+    {
+      "rede": "WhatsApp",
+      "valor": "+55 35 91022-1632",
+      "url": "https://wa.me/5535910221632"
+    }
+  ],
+  "rodapeTexto": "Software Engineering at UFLA, Brazil",
+  "telefone": "Phone",
+  "voltarTopo": "Back to top",
+  "navegacao": "Sections",
+  "outroNome": "Português",
+  "secoes": [
+    {
+      "id": "projetos",
+      "secao": "Projects"
+    },
+    {
+      "id": "pesquisa",
+      "secao": "Research"
+    },
+    {
+      "id": "trajetoria",
+      "secao": "Path"
+    },
+    {
+      "id": "contato",
+      "secao": "Contact"
+    }
+  ],
+  "outraSigla": "PT",
+  "temaClaro": "Light theme",
+  "verProjetos": "See projects",
+  "falar": "Let's talk"
 }

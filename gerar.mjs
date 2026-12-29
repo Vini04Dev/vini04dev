@@ -7,15 +7,24 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url)), publico = join(raiz, 'publico');
 
+// {{chave}} vira o texto; {{#lista}}...{{/lista}} repete o trecho para cada item
+function preencher(trecho, dados, lingua) {
+    const ler = chave => {
+        if (!(chave in dados)) throw new Error(`Falta "${chave}" em textos/${lingua}.json`);
+        return dados[chave];
+    };
+    return trecho
+        .replace(/{{#(\w+)}}([\s\S]*?){{\/\1}}/g, (_, chave, miolo) => ler(chave)
+            .map(item => preencher(miolo, typeof item === 'object' ? { ...dados, ...item } : { ...dados, item }, lingua)).join(''))
+        .replace(/{{(\w+)}}/g, (_, chave) => ler(chave));
+}
+
 function gerar() {
     cpSync(join(raiz, 'site'), publico, { recursive: true });
     const modelo = readFileSync(join(raiz, 'modelo.html'), 'utf8');
     for (const lingua of ['en', 'pt']) {
         const textos = JSON.parse(readFileSync(join(raiz, 'textos', lingua + '.json'), 'utf8'));
-        const pagina = modelo.replace(/{{(\w+)}}/g, (_, chave) => {
-            if (!(chave in textos)) throw new Error(`Falta "${chave}" em textos/${lingua}.json`);
-            return textos[chave];
-        });
+        const pagina = preencher(modelo, textos, lingua);
         const pasta = join(publico, textos.caminho);
         mkdirSync(pasta, { recursive: true });
         writeFileSync(join(pasta, 'index.html'), pagina);
@@ -27,7 +36,10 @@ if (process.argv.includes('--servir')) {
     const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
     createServer((pedido, resposta) => {
         let caminho = normalize(decodeURIComponent(new URL(pedido.url, 'http://local').pathname));
-        if (/[\\/]$/.test(caminho)) { gerar(); caminho = join(caminho, 'index.html'); }
+        if (/[\\/]$/.test(caminho)) {
+            try { gerar(); } catch (erro) { return resposta.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(erro.message); }
+            caminho = join(caminho, 'index.html');
+        }
         const arquivo = join(publico, caminho);
         if (!arquivo.startsWith(publico) || !existsSync(arquivo) || !extname(arquivo)) return resposta.writeHead(404).end();
         resposta.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });

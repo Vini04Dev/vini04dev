@@ -3,11 +3,167 @@
   "caminho": "/pt/",
   "outroIdioma": "en",
   "outroCaminho": "/",
-  "outroNome": "English",
   "titulo": "vini04dev | Full stack e IA",
   "descricao": "Desenvolvimento full stack e Engenharia de Software, com gosto por arquitetura de software e visão computacional.",
   "pular": "Ir para o conteúdo",
-  "chamada": "Full stack e <em>IA</em>,<br>da pesquisa ao produto.",
-  "apresentacao": "Sou o Vinícius, estudo Engenharia de Software na UFLA. Gosto de arquitetura de software e de visão computacional.",
-  "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos"
+  "apresentacao": "Da pesquisa ao produto. Estudo Engenharia de Software na UFLA, e arquitetura de software é o que mais gosto.",
+  "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos",
+  "ola": "Olá, sou o Vinícius.",
+  "construo": "Eu construo",
+  "palavras": [
+    "soluções full stack",
+    "APIs e back-end",
+    "automações com IA",
+    "software bem arquitetado",
+    "IA que enxerga"
+  ],
+  "projetosTitulo": "Projetos",
+  "projetos": [
+    {
+      "nome": "No Corre!",
+      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "nota": "Código privado",
+      "links": []
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    },
+    {
+      "nome": "Saint Seiya RAG",
+      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra os trechos que usou.",
+      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
+        }
+      ]
+    },
+    {
+      "nome": "Flappy Hands",
+      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
+      "tecnicas": "Python, MediaPipe, pygame",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/flappy-hands"
+        }
+      ]
+    },
+    {
+      "nome": "Zé Store",
+      "texto": "Loja virtual com catálogo, filtros e carrinho, em JavaScript puro e com cenas que andam com a rolagem.",
+      "tecnicas": "JavaScript, CSS",
+      "nota": "",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/ze-store/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/ze-store"
+        }
+      ]
+    }
+  ],
+  "pesquisaTitulo": "Pesquisa",
+  "artigoRotulo": "Publicado no SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
+  "artigoResumo": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em Python e Java. Sou o segundo de seis autores.",
+  "artigoLink": "Ler o artigo",
+  "pesquisas": [
+    {
+      "nome": "Frutos de café no pé",
+      "texto": "Detecta e classifica frutos de café por foto, antes da colheita, com YOLOv8, SAM e ResNet50 atrás de um sistema web.",
+      "nota": "3º lugar em Pesquisa, Congresso Unificado UFLA Paraíso 2026"
+    },
+    {
+      "nome": "Doenças em folhas de café",
+      "texto": "Compara três redes neurais para separar folhas sadias de ferrugem, phoma e bicho-mineiro.",
+      "nota": "Iniciação científica, PIBIC/FAPEMIG"
+    },
+    {
+      "nome": "Acessibilidade do Gov.br",
+      "texto": "Avaliação do portal do governo brasileiro, escrita com Saul de Souza Duarte.",
+      "nota": "TCC, UFLA, 2025"
+    }
+  ],
+  "trajetoriaTitulo": "Trajetória",
+  "trajetoria": [
+    {
+      "quando": "Hoje",
+      "nome": "Engenharia de Software, UFLA",
+      "texto": "Graduação em andamento na Universidade Federal de Lavras."
+    },
+    {
+      "quando": "Hoje",
+      "nome": "Desenvolvimento back-end, CasualConfort",
+      "texto": "Prestação de serviço na equipe que faz o sistema de produção e estoque de uma empresa de calçados, com Node.js, Express e MySQL."
+    },
+    {
+      "quando": "2025",
+      "nome": "Inovação, Ciência e Tecnologia, UFLA",
+      "texto": "Bacharelado interdisciplinar, com TCC sobre acessibilidade."
+    }
+  ],
+  "contatoTitulo": "Vamos conversar?",
+  "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
+  "copiar": "Copiar",
+  "copiado": "Copiado",
+  "conversas": [
+    {
+      "rede": "LinkedIn",
+      "valor": "Vinícius Santos",
+      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
+    },
+    {
+      "rede": "GitHub",
+      "valor": "Vini04Dev",
+      "url": "https://github.com/Vini04Dev"
+    },
+    {
+      "rede": "WhatsApp",
+      "valor": "+55 35 91022-1632",
+      "url": "https://wa.me/5535910221632"
+    }
+  ],
+  "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
+  "telefone": "Telefone",
+  "voltarTopo": "Voltar ao topo",
+  "navegacao": "Seções",
+  "outroNome": "English",
+  "secoes": [
+    {
+      "id": "projetos",
+      "secao": "Projetos"
+    },
+    {
+      "id": "pesquisa",
+      "secao": "Pesquisa"
+    },
+    {
+      "id": "trajetoria",
+      "secao": "Trajetória"
+    },
+    {
+      "id": "contato",
+      "secao": "Contato"
+    }
+  ],
+  "outraSigla": "EN",
+  "temaClaro": "Tema claro",
+  "verProjetos": "Ver projetos",
+  "falar": "Vamos conversar"
 }
