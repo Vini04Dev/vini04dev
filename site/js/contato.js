@@ -1,7 +1,6 @@
-import { criarMascote } from './mascote.js';
+import { mascote } from './companheiro.js';
 
-// O mascote visita a seção de contato e comemora quando alguém copia o e-mail
-const visita = criarMascote(document.querySelector('.visita'));
+// O mascote comemora quando alguém copia o e-mail
 const botao = document.querySelector('.email button'), email = document.querySelector('.email a');
 const rotulo = botao.textContent;
 let volta;
@@ -15,7 +14,7 @@ botao.addEventListener('click', async () => {
         return;
     }
     botao.textContent = botao.dataset.copiado;
-    visita?.cutucar();
+    mascote?.cutucar();
     clearTimeout(volta);
     volta = setTimeout(() => { botao.textContent = rotulo; }, 2200);
 });

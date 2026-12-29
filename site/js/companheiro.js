@@ -1,0 +1,47 @@
+import { criarMascote } from './mascote.js';
+
+// O mascote acompanha a leitura: cada seção tem um poleiro e ele pula para o que está na tela.
+// Entre um poleiro e outro, espera no canto.
+const canvas = document.querySelector('.mascote'), canto = document.querySelector('.canto');
+const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const mascote = criarMascote(canvas);
+let aqui = canvas.parentElement, pulando = null;
+
+// Distância do poleiro até o meio da tela: 0 no meio, 1 na borda
+const longe = p => {
+    const r = p.getBoundingClientRect();
+    return r.width ? Math.abs((r.y + r.height / 2) / innerHeight - .5) * 2 : 9;
+};
+function pular(para) {
+    const de = canvas.getBoundingClientRect();
+    aqui = para;
+    para.append(canvas);
+    const ate = canvas.getBoundingClientRect(), escala = de.width / ate.width;
+    const x = de.x + de.width / 2 - ate.x - ate.width / 2, y = de.y + de.height / 2 - ate.y - ate.height / 2;
+    if (calmo || Math.abs(y) > innerHeight * 1.5) return;
+    const altura = Math.min(170, 50 + Math.hypot(x, y) * .16);
+    const quadros = Array.from({ length: 25 }, (_, i) => {
+        const k = i / 24, m = k * k * (3 - 2 * k), falta = 1 - m, lado = Math.sign(-x) * Math.sin(k * Math.PI);
+        return { transform: `translate(${x * falta}px, ${y * falta - Math.sin(k * Math.PI) * altura}px) rotate(${lado * 16}deg) scale(${escala * falta + m})` };
+    });
+    pulando = canvas.animate(quadros, { duration: 760 });
+    pulando.onfinish = () => { pulando = null; mascote.pousar(); olhar(); };
+}
+function olhar() {
+    if (pulando) return;
+    if (aqui !== canto && longe(aqui) < .96) return;
+    const perto = poleiros.map(p => [longe(p), p]).sort((a, b) => a[0] - b[0])[0];
+    const destino = perto[0] < .78 ? perto[1] : canto;
+    if (destino !== aqui) pular(destino);
+}
+if (mascote) {
+    addEventListener('scroll', olhar, { passive: true });
+    addEventListener('resize', olhar);
+    // Quando a placa da frente cai, ele salta para não cair junto
+    document.querySelector('.cena').addEventListener('troca', () => {
+        if (calmo || pulando || !aqui.closest('.cena')) return;
+        canvas.animate([{ translate: '0 0' }, { translate: '0 -38%', easing: 'ease-in' }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }).onfinish = mascote.pousar;
+    });
+    olhar();
+}

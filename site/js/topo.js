@@ -1,9 +1,7 @@
-import { criarMascote } from './mascote.js';
 import { criarSeda } from './seda.js';
+import { mascote } from './companheiro.js';
 
-const canvas = document.querySelector('.mascote');
-criarSeda(document.querySelector('.seda'), canvas);
-const mascote = criarMascote(canvas);
+criarSeda(document.querySelector('.seda'), document.querySelector('.vaga'));
 
 // Sem ninguém mexer, ele cochila; quando a pessoa volta, espia antes de acordar
 const SONO = 25000;

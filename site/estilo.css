@@ -33,9 +33,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Topo */
-.topo { --v: min(33vw, 60svh); position: relative; display: grid; grid-template-columns: 1fr var(--v); align-items: center; gap: 3vw; min-height: max(100svh, 34rem); padding: 6rem max(6vw, calc(50vw - 62rem)) 4rem; overflow: hidden; }
+.topo { --v: min(33vw, 60svh); position: relative; display: grid; grid-template-columns: 1fr var(--v); align-items: center; gap: 3vw; min-height: max(100svh, 34rem); padding: 6rem max(6vw, calc(50vw - 62rem)) 4rem; }
 .seda { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
-.mascote { width: var(--v); aspect-ratio: 1; cursor: pointer; }
+.mascote { display: block; width: 100%; aspect-ratio: 1; cursor: pointer; }
+.vaga { width: var(--v); }
+/* Lugares onde o mascote pousa ao longo da página */
+.poleiro { position: relative; z-index: 5; display: block; aspect-ratio: 1; }
+.canto { position: fixed; right: max(1rem, calc(50vw - 46rem)); bottom: max(1rem, env(safe-area-inset-bottom)); width: 4.6rem; }
 .fala { container-type: inline-size; }
 h1 { font-size: min(8.3cqi, 10svh, 6rem); white-space: nowrap; font-weight: 600; line-height: 1.06; letter-spacing: -.045em; }
 h1 span { display: block; }
@@ -63,7 +67,7 @@ h1 span { display: block; }
 /* Em pé: mascote em cima, texto embaixo */
 @media (max-width: 760px), (orientation: portrait) {
     .topo { --v: min(66vw, 36svh); grid-template-columns: 1fr; align-content: center; gap: 1.6rem; padding: 4rem 1.5rem 6.2rem; }
-    .mascote { order: -1; justify-self: center; }
+    .vaga { order: -1; justify-self: center; }
     h1 { font-size: min(8.3cqi, 5rem); }
     .fala p { margin-top: 1.1rem; }
     .tecnologias { gap: .3rem 1.3rem; margin-top: 1.1rem; }
@@ -74,6 +78,8 @@ h1 span { display: block; }
 /* Seções */
 .secao { width: min(80rem, 100% - 3rem); margin-inline: auto; padding-block: clamp(5rem, 11vw, 9rem) 0; scroll-margin-top: 1rem; }
 h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+h2 .poleiro, h3 .poleiro { display: inline-block; width: 1.7em; margin: -1.5em 0 -.28em .12em; vertical-align: baseline; }
+h3 .poleiro { width: 2.6em; margin-top: -2em; }
 h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .secao p { text-wrap: pretty; }
 
@@ -94,6 +100,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva article { display: contents; }
 .viva .dizer { grid-area: 2 / 1; align-self: center; opacity: calc(1 - max(var(--d), -1 * var(--d)) * 2.6); translate: 0 calc(var(--d) * 5rem); }
 .viva .placa { --tras: max(0, var(--d)); --caiu: max(0, -1 * var(--d)); grid-area: 1 / 2 / 4; place-self: center; opacity: calc(1.5 - var(--caiu) * 1.6); filter: brightness(calc(1 - min(.66, var(--tras) * .24))); transform: perspective(1300px) translate3d(calc(var(--tras) * 2.6rem), calc(3rem - var(--tras) * 3.4rem + var(--caiu) * 70svh), calc(var(--tras) * -150px + var(--caiu) * 160px)) rotateX(calc(7deg + var(--caiu) * -62deg)) rotateY(calc(-17deg + var(--mx, 0) * 9deg)) rotateZ(calc(2deg + var(--caiu) * 9deg)); }
+.palco > .poleiro { display: none; }
+.viva .palco > .poleiro { display: block; grid-area: 1 / 2 / 4; place-self: center; width: 11rem; translate: 0 calc(3rem - min(50%, 14.35rem, 26.8svh) - 5rem); }
 .passos { grid-area: 3 / 1; display: flex; gap: 1.5rem; }
 .passos button { padding: .4rem 0; color: var(--suave); font: 500 1rem/1.5 Figtree, sans-serif; white-space: nowrap; background: none; border: 0; cursor: pointer; transition: color .3s; }
 .passos .agora { color: var(--tinta); }
@@ -104,6 +112,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .viva .dizer { grid-area: 3 / 1; align-self: end; }
     .dizer p { margin-top: .8rem; }
     .dizer .acoes { margin-top: 1.1rem; }
+    .viva .palco > .poleiro { grid-area: 2 / 1; width: 6rem; translate: 6rem calc(-1 * min(35vw, 16.6svh)); }
     .passos { display: none; }
 }
 
@@ -119,7 +128,11 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .tecnicas { color: var(--suave); font-size: 1rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
 .acoes .botao { padding: .6rem 1.4rem; font-size: 1.05rem; }
+.janelas article:nth-child(3) { grid-row: 2 / span 2; grid-column: 1; }
+.janelas > .poleiro { grid-row: 3; grid-column: 2; place-self: center; width: min(70%, 17rem); }
 @media (max-width: 860px) {
+    .janelas article:nth-child(3), .janelas > .poleiro { grid-area: auto; }
+    .janelas > .poleiro { width: 9rem; }
     .janelas { grid-template-columns: 1fr; gap: 3.4rem; }
     .janelas article:nth-child(2) { grid-area: auto; margin-top: 0; }
 }
@@ -184,7 +197,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 
 /* Contato */
 .contato { display: grid; justify-items: center; text-align: center; }
-.visita { width: clamp(8rem, 15vw, 12rem); aspect-ratio: 1; margin-bottom: 1rem; cursor: pointer; }
+.contato > .poleiro { width: clamp(9rem, 17vw, 15rem); margin-bottom: .6rem; }
 .contato h2 { margin-bottom: 1.4rem; font-size: clamp(2.7rem, 9.5vw, 8rem); }
 .contato > p { max-width: 26rem; color: var(--suave); font-size: 1.25rem; }
 .email { position: relative; display: flex; align-items: center; gap: .8rem; max-width: 100%; margin-top: 2.4rem; padding: .75rem .75rem .75rem 1.9rem; font-size: clamp(1rem, 4.4vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; background: var(--placa); border-radius: 99px; }
@@ -212,4 +225,4 @@ footer ul { display: grid; grid-template-columns: auto auto; align-content: star
 .fim { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 1.4rem; }
 @media (hover: hover) { footer a:not(.marca), .conversas a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; } footer a:hover, .conversas a:hover { text-decoration-color: currentColor; } }
 @media (max-width: 860px) { footer { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { footer { margin-bottom: 4.5rem; } }
+@media (max-width: 760px) { footer { margin-bottom: 4.5rem; } .canto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.3rem); width: 3.8rem; } }
