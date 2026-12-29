@@ -1,4 +1,5 @@
 // Alterna entre tema escuro e claro e lembra a escolha
+import { calmo } from './calmo.js';
 const raiz = document.documentElement, botao = document.querySelector('.tema');
 const cor = document.querySelector('meta[name=theme-color]');
 
@@ -14,7 +15,7 @@ function trocar() {
 }
 // O tema novo se abre em círculo a partir do botão
 botao.addEventListener('click', async () => {
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return trocar();
+    if (!document.startViewTransition || calmo) return trocar();
     const r = botao.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
     const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     raiz.classList.add('virando');

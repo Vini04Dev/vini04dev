@@ -1,5 +1,6 @@
 // O ano no GitHub em relevo: o calendário chega deitado, visto de cima, e as colunas crescem
 // enquanto a câmera desce até a altura delas
+import { calmo } from './calmo.js';
 import { criarPrograma, ESTUDIO, girar, mover, placa, suave, vezes } from './malhas.js';
 
 const VERTICE = `
@@ -38,7 +39,7 @@ void main() {
 }`;
 
 const caixa = document.querySelector('.calendario'), canvas = document.createElement('canvas');
-const gl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : canvas.getContext('webgl2', { alpha: true, antialias: true });
+const gl = calmo ? null : canvas.getContext('webgl2', { alpha: true, antialias: true });
 const temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
 
 function comecar() {

@@ -1,4 +1,5 @@
 // Mascote: um V de vidro fosco, em uma peça só, desenhado por um shader.
+import { calmo as parado } from './calmo.js';
 const VERTICE = `#version 300 es
 in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
 
@@ -145,7 +146,6 @@ void main() {
     saida = vec4(clamp(cor, 0., 1.) * cobre, cobre);
 }`;
 
-const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cursor = { x: innerWidth / 2, y: innerHeight / 2 };
 addEventListener('pointermove', e => { cursor.x = e.clientX; cursor.y = e.clientY; }, { passive: true });
 

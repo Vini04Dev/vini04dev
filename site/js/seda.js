@@ -1,4 +1,6 @@
 // Seda preta com luz prata nas bordas. A luz nasce no mascote e o tecido balança devagar.
+import { calmo as parado } from './calmo.js';
+
 const FRAGMENTO = `#version 300 es
 precision highp float;
 uniform vec2 tela, foco, cursor;
@@ -70,7 +72,6 @@ void main() {
     saida = vec4(cor, 1.) * coberto * (1. - fim * smoothstep(0., .25, abre));
 }`;
 
-const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 export function criarSeda(canvas, mascote) {
