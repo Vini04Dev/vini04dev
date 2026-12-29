@@ -213,9 +213,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .calendario .n3 { background: rgb(var(--fio) / .78); }
 .calendario .n4 { background: rgb(var(--fio)); box-shadow: 0 0 .9rem rgb(var(--fio) / .55); }
 .atualizado { margin-top: .8rem; color: var(--suave); }
-.atualizado.vivo::before { content: ''; display: inline-block; width: .6rem; height: .6rem; margin-right: .6rem; background: #5fe0b8; border-radius: 50%; animation: pulso 2.4s infinite; }
-[data-tema=claro] .atualizado.vivo::before { background: #12936c; }
-@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(95 224 184 / .6); } 70%, 100% { box-shadow: 0 0 0 .6rem transparent; } }
+.atualizado.vivo::before { content: ''; display: inline-block; width: .95rem; height: .95rem; margin: 0 .55rem -.12rem 0; background: var(--grao), radial-gradient(circle at 34% 26%, #a5ead3, #43b795 48%, #27856b); background-blend-mode: soft-light; border-radius: 50%; box-shadow: inset 0 1px 1px rgb(255 255 255 / .45), 0 .25rem .6rem -.2rem rgb(0 0 0 / .6); animation: respirar 3.6s ease-in-out infinite; }
+/* Respira junto com o mascote */
+@keyframes respirar { 50% { scale: .82; } }
 @media (max-width: 760px) {
     .github { grid-template-columns: 1fr; justify-items: start; }
     /* No celular cabem os últimos seis meses */
@@ -257,7 +257,10 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 /* Certificados e idiomas */
 .saberes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem clamp(2rem, 8vw, 7rem); margin-top: clamp(4rem, 9vw, 7rem); }
 .saberes h3 { margin-bottom: 1.6rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
-.saberes ul { display: grid; gap: 1.3rem; padding: 0; list-style: none; }
+.saberes ul { display: grid; gap: 2rem; padding: 0; list-style: none; }
+.saberes li { display: flex; align-items: center; gap: 1.6rem; }
+.saberes li img { flex: none; width: clamp(7rem, 11vw, 10rem); height: auto; filter: drop-shadow(0 1.2rem 1.4rem rgb(0 0 0 / var(--sombra))); transition: transform .6s cubic-bezier(.2, 1.6, .4, 1); }
+.saberes li:hover img { transform: perspective(600px) rotateY(-16deg) rotateX(8deg) scale(1.05); }
 .saberes h4 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
 .saberes p, .saberes dd { color: var(--suave); }
 .saberes p { font-size: 1rem; }
