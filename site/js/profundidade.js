@@ -76,6 +76,7 @@ if (!calmo) {
     const chegar = (seletor, de, ate, classe) => { for (const el of document.querySelectorAll(seletor)) partes.push({ el, de, ate, classe }); };
     chegar('.secao:not(#projetos) > h2', .02, .42, 'vindo');
     chegar('.area ul', .04, .5, 'juntando');
+    chegar('.anel', .05, .6);
     chegar('.artigo', .1, .72);
     chegar('.trajetoria li', .02, .36);
     // Cada palavra sai de um canto e de uma profundidade próprios, sempre os mesmos

@@ -36,6 +36,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 <script type="module" src="/js/botoes.js"></script>
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/profundidade.js"></script>
+<script type="module" src="/js/carrossel.js"></script>
 <script type="module" src="/js/tecnologias.js"></script>
 <script type="module" src="/js/github.js"></script>
 <script type="module" src="/js/relevo.js"></script>
@@ -111,6 +112,24 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     <p class="espera">{{item}}</p>{{/espera}}
                 </div>
             </article>{{/sites}}
+        </div>
+        <div class="por-dentro" role="group" aria-roledescription="{{carrossel}}" aria-label="{{porDentroTitulo}}">
+            <h3>{{porDentroTitulo}}<span class="poleiro"></span></h3>
+            <div class="anel"><div class="roda">{{#porDentro}}
+                <button type="button" class="placa" data-id="{{id}}" aria-label="{{verPorDentro}}: {{nome}}"><img src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" loading="lazy" draggable="false"></button>{{/porDentro}}
+            </div></div>
+            <div class="legendas">
+                <button type="button" class="seta" aria-label="{{anterior}}"></button>
+                <div aria-live="polite">{{#porDentro}}
+                    <div class="legenda">
+                        <p>{{situacao}}</p>
+                        <h4>{{nome}}</h4>
+                        <p>{{frase}}</p>
+                        <a class="botao cheio" href="#{{id}}">{{verPorDentro}}</a>
+                    </div>{{/porDentro}}
+                </div>
+                <button type="button" class="seta" aria-label="{{seguinte}}"></button>
+            </div>
         </div>
         <div class="github">
             <div>
