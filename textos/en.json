@@ -1067,6 +1067,10 @@
         {
           "tecnologia": "Figma",
           "uso": "Prototyping, redesign, brand identity, briefing and moodboard"
+        },
+        {
+          "tecnologia": "Cinema 4D",
+          "uso": "3D modeling, lighting and animation"
         }
       ]
     },
@@ -1148,12 +1152,57 @@
           "uso": "Hosting, serverless functions and cache"
         },
         {
+          "tecnologia": "Vercel",
+          "uso": "Continuous deployment and a preview for each branch"
+        },
+        {
           "tecnologia": "Git",
           "uso": "Versioning, one branch per task and history"
         },
         {
           "tecnologia": "GitHub",
           "uso": "Pull requests, review and continuous integration"
+        }
+      ]
+    },
+    {
+      "area": "Process and standards",
+      "itens": [
+        {
+          "tecnologia": "Scrum",
+          "uso": "Sprints, roles and short team deliveries"
+        },
+        {
+          "tecnologia": "Kanban",
+          "uso": "Visual flow and limited work in progress"
+        },
+        {
+          "tecnologia": "Jira",
+          "uso": "Backlog, sprints and task tracking"
+        },
+        {
+          "tecnologia": "Trello",
+          "uso": "Task boards and priorities"
+        },
+        {
+          "tecnologia": "GitFlow",
+          "uso": "Production, development and task branches"
+        },
+        {
+          "tecnologia": "LGPD",
+          "uso": "Personal data protection in Brazil"
+        },
+        {
+          "tecnologia": "GDPR",
+          "uso": "Personal data protection in the European Union"
+        },
+        {
+          "tecnologia": "CCPA",
+          "uso": "Consumer privacy in California"
+        },
+        {
+          "tecnologia": "WCAG",
+          "uso": "Contrast, keyboard and screen readers"
         }
       ]
     }
