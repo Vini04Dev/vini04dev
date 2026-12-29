@@ -100,5 +100,23 @@
       "texto": "An evaluation of the Brazilian government's portal, written with Saul de Souza Duarte.",
       "nota": "Final paper, UFLA, 2025"
     }
+  ],
+  "trajetoriaTitulo": "Path",
+  "trajetoria": [
+    {
+      "quando": "Now",
+      "nome": "Software Engineering, UFLA",
+      "texto": "Bachelor’s degree in progress at the Federal University of Lavras, Brazil."
+    },
+    {
+      "quando": "Now",
+      "nome": "Back-end developer, CasualConfort",
+      "texto": "Contractor in the team that builds the production and stock system of a shoe factory, with Node.js, Express and MySQL."
+    },
+    {
+      "quando": "2025",
+      "nome": "Innovation, Science and Technology, UFLA",
+      "texto": "Interdisciplinary bachelor’s degree, with a final paper on accessibility."
+    }
   ]
 }

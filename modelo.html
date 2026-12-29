@@ -71,6 +71,19 @@
             </article>{{/pesquisas}}
         </div>
     </section>
+
+    <section class="secao" id="trajetoria">
+        <h2>{{trajetoriaTitulo}}</h2>
+        <ol class="trajetoria">{{#trajetoria}}
+            <li>
+                <span>{{quando}}</span>
+                <div>
+                    <h3>{{nome}}</h3>
+                    <p>{{texto}}</p>
+                </div>
+            </li>{{/trajetoria}}
+        </ol>
+    </section>
 </main>
 </body>
 </html>

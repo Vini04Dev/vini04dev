@@ -100,5 +100,23 @@
       "texto": "Avaliação do portal do governo brasileiro, escrita com Saul de Souza Duarte.",
       "nota": "TCC, UFLA, 2025"
     }
+  ],
+  "trajetoriaTitulo": "Trajetória",
+  "trajetoria": [
+    {
+      "quando": "Hoje",
+      "nome": "Engenharia de Software, UFLA",
+      "texto": "Graduação em andamento na Universidade Federal de Lavras."
+    },
+    {
+      "quando": "Hoje",
+      "nome": "Desenvolvimento back-end, CasualConfort",
+      "texto": "Prestação de serviço na equipe que faz o sistema de produção e estoque de uma empresa de calçados, com Node.js, Express e MySQL."
+    },
+    {
+      "quando": "2025",
+      "nome": "Inovação, Ciência e Tecnologia, UFLA",
+      "texto": "Bacharelado interdisciplinar, com TCC sobre acessibilidade."
+    }
   ]
 }
