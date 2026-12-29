@@ -83,19 +83,60 @@
   "trajetoriaTitulo": "Path",
   "trajetoria": [
     {
-      "quando": "Now",
-      "nome": "Software Engineering, UFLA",
-      "texto": "Bachelor’s degree in progress at the Federal University of Lavras, Brazil."
+      "quando": "2026 – now",
+      "nome": "Software Engineering",
+      "texto": "UFLA, bachelor’s degree in progress",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora"
     },
     {
-      "quando": "Now",
-      "nome": "Back-end developer, CasualConfort",
-      "texto": "Contractor in the team that builds the production and stock system of a shoe factory, with Node.js, Express and MySQL."
+      "quando": "2026 – now",
+      "nome": "Coffee cherries on the tree",
+      "texto": "Undergraduate research on detecting and classifying cherries from photos, PIBIC/FAPEMIG",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora"
     },
     {
-      "quando": "2025",
-      "nome": "Innovation, Science and Technology, UFLA",
-      "texto": "Interdisciplinary bachelor’s degree, with a final paper on accessibility."
+      "quando": "2025 – now",
+      "nome": "Back-end developer",
+      "texto": "Freelance, building systems for companies such as CasualConfort",
+      "inicio": 6,
+      "anos": 2,
+      "agora": "agora"
+    },
+    {
+      "quando": "2025 – 2026",
+      "nome": "Diseases in coffee leaves",
+      "texto": "Undergraduate research on classification with neural networks, PIBIC/FAPEMIG",
+      "inicio": 6,
+      "anos": 2,
+      "agora": ""
+    },
+    {
+      "quando": "2022 – 2025",
+      "nome": "Innovation, Science and Technology",
+      "texto": "UFLA, interdisciplinary bachelor’s degree (BICT)",
+      "inicio": 3,
+      "anos": 4,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2023",
+      "nome": "Espumaju",
+      "texto": "Production assistant and IT technician, hardware and software",
+      "inicio": 0,
+      "anos": 5,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2021",
+      "nome": "High school",
+      "texto": "",
+      "inicio": 0,
+      "anos": 3,
+      "agora": ""
     }
   ],
   "contatoTitulo": "Let's talk?",
@@ -164,5 +205,15 @@
       "texto": "Automated tools and manual review measure who gets left out of the Brazilian government's portal.",
       "links": []
     }
+  ],
+  "anos": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
   ]
 }

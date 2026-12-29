@@ -108,18 +108,23 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .artigo .acoes { justify-content: flex-start; margin-top: auto; padding-top: 1.6rem; }
 @media (max-width: 860px) { .artigos { grid-template-columns: 1fr; } .artigo { min-height: 0; } }
 
-/* Trajetória: um fio de luz ligando os pontos */
-.trajetoria { position: relative; display: grid; gap: 2.8rem; padding: 0; list-style: none; }
-.trajetoria li { position: relative; display: grid; grid-template-columns: 7rem 1fr; gap: 2.5rem; }
-.trajetoria li > span { color: var(--suave); }
-.trajetoria li > div { position: relative; max-width: 44rem; padding-left: 2.5rem; }
-.trajetoria li > div::before { content: ''; position: absolute; top: .5rem; left: 0; width: .7rem; height: .7rem; translate: -50% 0; background: var(--prata); border-radius: 50%; box-shadow: 0 0 1.1rem var(--prata); }
-.trajetoria li:not(:last-child) > div::after { content: ''; position: absolute; top: 1.7rem; bottom: -2.8rem; left: 0; width: 1px; background: linear-gradient(rgb(var(--fio) / .5), rgb(var(--fio) / .08)); }
-.trajetoria h3 { margin-bottom: .5rem; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
-.trajetoria p { color: var(--suave); }
-@media (max-width: 760px) {
-    .trajetoria li { grid-template-columns: 3.6rem 1fr; gap: 1.2rem; }
-    .trajetoria li > div { padding-left: 1.6rem; }
+/* Trajetória: cada fio ocupa os anos em que aconteceu, então dá para ver o que andou junto */
+#trajetoria { --texto: minmax(16rem, 25rem); }
+.anos, .trajetoria li { display: grid; grid-template-columns: var(--texto) 1fr; gap: 3rem; }
+.anos { display: flex; gap: 0; margin-left: 28rem; color: var(--suave); font-size: 1rem; }
+.anos span { flex: 1; }
+.trajetoria { padding: 0; list-style: none; }
+.trajetoria li { align-items: center; padding-block: 1.25rem; border-top: 1px solid rgb(var(--fio) / .1); }
+.trajetoria h3 { font-size: 1.4rem; }
+.trajetoria p { color: var(--suave); font-size: 1rem; }
+.trilho { position: relative; height: 2.9rem; background: repeating-linear-gradient(90deg, rgb(var(--fio) / .1) 0 1px, transparent 1px 12.5%); }
+.trilho span { position: absolute; top: .25rem; left: calc(var(--inicio) * 12.5%); width: calc(var(--anos) * 12.5%); height: 2.4rem; padding: 0 1.1rem; font-size: 1rem; font-weight: 500; line-height: 2.4rem; white-space: nowrap; background: linear-gradient(180deg, rgb(var(--fio) / .3), rgb(var(--fio) / .1)); border-radius: 99px; box-shadow: inset 0 1px 0 rgb(var(--fio) / .45); clip-path: inset(0 0 0 0 round 99px); transition: clip-path 1.1s cubic-bezier(.2, .8, .2, 1); }
+.trajetoria.espera li:not(.visto) .trilho span { clip-path: inset(0 100% 0 0 round 99px); }
+/* O que ainda acontece segue aberto na ponta */
+.agora .trilho span { background: linear-gradient(90deg, rgb(var(--fio) / .5), rgb(var(--fio) / .16)); }
+@media (max-width: 1000px) {
+    .anos { display: none; }
+    .trajetoria li { grid-template-columns: 1fr; gap: .7rem; }
 }
 
 /* Contato */

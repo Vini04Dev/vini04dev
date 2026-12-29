@@ -19,6 +19,7 @@
 <script type="module" src="/js/navegacao.js"></script>
 <script type="module" src="/js/tema.js"></script>
 <script type="module" src="/js/botoes.js"></script>
+<script type="module" src="/js/trajetoria.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -79,13 +80,14 @@
 
     <section class="secao" id="trajetoria">
         <h2>{{trajetoriaTitulo}}</h2>
+        <div class="anos" aria-hidden="true">{{#anos}}<span>{{item}}</span>{{/anos}}</div>
         <ol class="trajetoria">{{#trajetoria}}
-            <li>
-                <span>{{quando}}</span>
+            <li class="{{agora}}" style="--inicio: {{inicio}}; --anos: {{anos}}">
                 <div>
                     <h3>{{nome}}</h3>
                     <p>{{texto}}</p>
                 </div>
+                <div class="trilho"><span>{{quando}}</span></div>
             </li>{{/trajetoria}}
         </ol>
     </section>

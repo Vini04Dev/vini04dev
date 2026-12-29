@@ -83,19 +83,60 @@
   "trajetoriaTitulo": "Trajetória",
   "trajetoria": [
     {
-      "quando": "Hoje",
-      "nome": "Engenharia de Software, UFLA",
-      "texto": "Graduação em andamento na Universidade Federal de Lavras."
+      "quando": "2026 – hoje",
+      "nome": "Engenharia de Software",
+      "texto": "UFLA, graduação em andamento",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora"
     },
     {
-      "quando": "Hoje",
-      "nome": "Desenvolvimento back-end, CasualConfort",
-      "texto": "Prestação de serviço na equipe que faz o sistema de produção e estoque de uma empresa de calçados, com Node.js, Express e MySQL."
+      "quando": "2026 – hoje",
+      "nome": "Frutos de café no pé",
+      "texto": "Iniciação científica: detecção e classificação dos frutos por foto, PIBIC/FAPEMIG",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora"
     },
     {
-      "quando": "2025",
-      "nome": "Inovação, Ciência e Tecnologia, UFLA",
-      "texto": "Bacharelado interdisciplinar, com TCC sobre acessibilidade."
+      "quando": "2025 – hoje",
+      "nome": "Desenvolvimento back-end",
+      "texto": "Prestação de serviço, com sistemas para empresas como a CasualConfort",
+      "inicio": 6,
+      "anos": 2,
+      "agora": "agora"
+    },
+    {
+      "quando": "2025 – 2026",
+      "nome": "Doenças em folhas de café",
+      "texto": "Iniciação científica: classificação com redes neurais, PIBIC/FAPEMIG",
+      "inicio": 6,
+      "anos": 2,
+      "agora": ""
+    },
+    {
+      "quando": "2022 – 2025",
+      "nome": "Inovação, Ciência e Tecnologia",
+      "texto": "UFLA, bacharelado interdisciplinar (BICT)",
+      "inicio": 3,
+      "anos": 4,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2023",
+      "nome": "Espumaju",
+      "texto": "Auxiliar de produção e técnico de informática, hardware e software",
+      "inicio": 0,
+      "anos": 5,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2021",
+      "nome": "Ensino médio",
+      "texto": "",
+      "inicio": 0,
+      "anos": 3,
+      "agora": ""
     }
   ],
   "contatoTitulo": "Vamos conversar?",
@@ -164,5 +205,15 @@
       "texto": "Ferramentas automáticas e revisão manual medem quem fica de fora do portal do governo brasileiro.",
       "links": []
     }
+  ],
+  "anos": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
   ]
 }
