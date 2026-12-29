@@ -35,7 +35,7 @@ function gerar() {
         // O detalhe de cada sistema aproveita o papel e os links que já estão no projeto
         textos.porDentro = textos.porDentro.map((d, i, todos) => {
             const { papel, links } = textos.sistemas.find(s => s.nome === d.nome), proximo = todos[(i + 1) % todos.length];
-            return { ...d, papel, links, proximoId: proximo.id, proximoNome: proximo.nome };
+            return { papel, ...d, links, proximoId: proximo.id, proximoNome: proximo.nome };
         });
         const dataGithub = new Date(github.dias.at(-1).dia).toLocaleDateString(textos.idioma, { timeZone: 'UTC' });
         const pagina = preencher(modelo, { ...textos, ...github, meses: meses(github.dias, textos.idioma), dataGithub }, lingua);

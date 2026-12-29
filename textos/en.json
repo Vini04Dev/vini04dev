@@ -532,7 +532,7 @@
       "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
       "situacao": "Since 2025",
       "frase": "Production and stock for a shoe factory.",
-      "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. The system also handles materials, stock, barcode labels, the daily plan and reports.",
+      "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. Labels and sheets are printed with barcodes and scanned throughout the workday. The system also handles materials, stock, the daily plan and reports.",
       "landing": [],
       "telasDele": [
         {
@@ -688,7 +688,8 @@
         "Every move between departments is saved with date and time, so each sheet keeps its own history.",
         "The label’s barcode is generated in the browser, ready to print.",
         "Every stock entry and exit leaves a record."
-      ]
+      ],
+      "papel": "Team project. Responsible for building the entire back end, designing and creating the database, training and user experience. I am now working on the migration from the local architecture to the cloud."
     },
     {
       "id": "sesspsoft",
@@ -878,7 +879,7 @@
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
       "situacao": "Public code on GitHub",
       "frase": "Online store and order dashboard for an açaí shop.",
-      "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order with a sound alert, organizes the queue and sees sales, peak hours and best sellers.",
+      "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order, organizes the queue and sees sales, peak hours and best sellers.",
       "landing": [
         {
           "altLanding": "Carioca Açaí landing page, animated by scrolling"

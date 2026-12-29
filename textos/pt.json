@@ -532,7 +532,7 @@
       "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
       "situacao": "Desde 2025",
       "frase": "Produção e estoque de uma fábrica de sapatos.",
-      "descricao": "Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. O sistema também cuida de materiais, estoque, etiquetas com código de barras, plano diário e relatórios.",
+      "descricao": "Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. Etiquetas e fichas saem com código de barras e são bipadas durante a rotina de trabalho. O sistema também cuida de materiais, estoque, plano diário e relatórios.",
       "landing": [],
       "telasDele": [
         {
@@ -688,7 +688,8 @@
         "Cada passagem de setor é gravada com data e hora, e a ficha guarda o próprio histórico.",
         "O código de barras da etiqueta é gerado no navegador, pronto para imprimir.",
         "Toda entrada e saída de estoque deixa registro."
-      ]
+      ],
+      "papel": "Em equipe. Responsável pela construção completa do back-end, pela modelagem e criação do banco de dados, por treinamento e experiência do usuário. Estou montando a migração da arquitetura local para a nuvem."
     },
     {
       "id": "sesspsoft",
@@ -878,7 +879,7 @@
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
       "situacao": "Código público no GitHub",
       "frase": "Loja online e painel de pedidos de uma açaiteria.",
-      "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido com aviso sonoro, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
+      "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
       "landing": [
         {
           "altLanding": "Página de apresentação do Carioca Açaí, que anima com a rolagem"
