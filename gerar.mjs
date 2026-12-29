@@ -45,7 +45,9 @@ if (process.argv.includes('--servir')) {
     const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
     createServer(async (pedido, resposta) => {
         if (pedido.url === '/api/github') {
-            try { return resposta.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...await contribuicoes(), em: new Date() })); } catch { return resposta.writeHead(502).end(); }
+            const dados = await contribuicoes().catch(() => null);
+            if (!dados) return resposta.writeHead(502).end();
+            return resposta.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...dados, em: new Date() }));
         }
         let caminho = normalize(decodeURIComponent(new URL(pedido.url, 'http://local').pathname));
         if (/[\\/]$/.test(caminho)) {
