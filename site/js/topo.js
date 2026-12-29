@@ -1,7 +1,10 @@
 import { criarSeda } from './seda.js';
 import { mascote } from './companheiro.js';
 
-criarSeda(document.querySelector('.seda'), document.querySelector('.vaga'));
+const ler = (el, nome, padrao) => parseFloat(el.style.getPropertyValue(nome) || padrao);
+const topo = document.querySelector('.topo'), rodape = document.querySelector('footer');
+criarSeda(topo.querySelector('.seda'), document.querySelector('.vaga'), () => ler(topo, '--q', 0) / .78);
+criarSeda(rodape.querySelector('.seda'), rodape.querySelector('.poleiro'), () => 1 - ler(rodape, '--s', 1));
 
 // Sem ninguém mexer, ele cochila; quando a pessoa volta, espia antes de acordar
 const SONO = 25000;

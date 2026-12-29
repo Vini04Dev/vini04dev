@@ -5,9 +5,11 @@ import { suave } from './malhas.js';
 
 const raiz = document.documentElement;
 const cartas = [...document.querySelectorAll('.janelas article')], baralho = document.querySelector('.janelas'), rodape = document.querySelector('footer');
-const partes = [];
+const partes = [], chegada = { el: document.querySelector('.chegada'), y: 0 };
 let visto = scrollY, antes = 0, rodando = false, alto = innerHeight;
 
+// Onde parar para ver cada site; sem o movimento eles não grudam, e não há resposta
+export const alturaDoSite = i => calmo ? null : cartas[i].preso + 4;
 // Posição na página sem contar as transformações
 function altura(el) {
     let y = 0;
@@ -17,6 +19,7 @@ function altura(el) {
 function medir() {
     alto = innerHeight;
     for (const p of partes) p.y = altura(p.el);
+    chegada.y = altura(chegada.el);
     // As cartas grudam na tela, então o lugar de cada uma vem da soma das anteriores
     const vao = parseFloat(getComputedStyle(baralho).rowGap);
     let y = altura(baralho);
@@ -38,12 +41,21 @@ function mover(y) {
         por(p.el, '--s', suave(k, p.de, p.ate));
         if (p.classe) p.el.classList.toggle(p.classe, k < p.ate);
     }
+    // O título dos sites vem do fundo do corredor, e a primeira carta sai de trás dele
+    const chegou = chegada.y, passo = (y - chegou) / alto;
+    por(chegada.el, '--t', suave(passo, .06, .56));
+    por(chegada.el, '--sai', suave(y, cartas[0].preso - alto * .62, cartas[0].preso - alto * .1));
     cartas.forEach((c, i) => {
         por(c, '--v', suave((y + alto - c.inicio) / Math.max(1, alto - (c.inicio - c.preso)), 0, 1));
         const proxima = cartas[i + 1];
+        c.passeio = Math.max(0, Math.min(1, (y - c.preso + alto * .12) / (proxima ? proxima.inicio - alto * .8 - c.preso + alto * .12 : alto * .8)));
         por(c, '--r', proxima ? suave(y, proxima.inicio - alto, proxima.preso) : 0);
     });
-    por(rodape, '--s', suave(raiz.scrollHeight - alto - y, rodape.offsetHeight * .9, 0));
+    // A primeira não sobe: fica no meio da tela e cresce, vindo de longe
+    const falta = Math.max(0, cartas[0].preso - y);
+    por(cartas[0], '--longe', Math.min(1, falta / (alto * .8)));
+    cartas[0].style.setProperty('--sobe', -falta + 'px');
+    por(rodape, '--s', suave(y, raiz.scrollHeight - alto * 1.85, raiz.scrollHeight - alto * 1.02));
 }
 function quadro(agora) {
     const falta = scrollY - visto, passou = Math.min(.05, (agora - antes) / 1000);
@@ -76,9 +88,8 @@ if (!calmo) {
     // Uma carta coberta ainda está na tela para o navegador: o foco do teclado a traz de volta
     for (const c of cartas) c.addEventListener('focusin', () => { if (parseFloat(c['--r']) > .05 || parseFloat(c['--v']) < .9) scrollTo({ top: c.preso + 4 }); });
     for (const lista of document.querySelectorAll('.area ul')) lista.addEventListener('focusin', () => { if (lista.matches('.juntando')) lista.scrollIntoView({ block: 'center' }); });
-    // O mesmo vale para o rodapé, que fica por baixo da página até o fim
-    rodape.addEventListener('focusin', () => { if (parseFloat(rodape['--s']) < .95) scrollTo({ top: raiz.scrollHeight }); });
     addEventListener('scroll', acordar, { passive: true });
+    addEventListener('salto', () => mover(visto = scrollY));
     addEventListener('resize', medir);
     new ResizeObserver(medir).observe(document.body);
     medir();

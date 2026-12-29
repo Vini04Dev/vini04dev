@@ -19,6 +19,10 @@
 // A abertura cobre a página até tudo carregar. Toca uma vez por aba, e sem resposta ela sai sozinha
 try { if (!sessionStorage.semAbertura) document.documentElement.classList.add('abrindo'); sessionStorage.semAbertura = 1; } catch {}
 setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'), 16000);
+// Ao recarregar, a página só aparece quando já está no trecho certo (lugar.js)
+history.scrollRestoration = 'manual';
+try { if (sessionStorage.lugar && performance.getEntriesByType('navigation')[0].type !== 'navigate') document.documentElement.classList.add('voltando'); } catch {}
+setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 </script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
 <link rel="stylesheet" href="/estilo.css">
@@ -35,6 +39,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
 <script type="module" src="/js/tecnologias.js"></script>
 <script type="module" src="/js/github.js"></script>
 <script type="module" src="/js/relevo.js"></script>
+<script type="module" src="/js/lugar.js"></script>
 </head>
 <body>
 <div class="abertura" aria-hidden="true"><canvas></canvas><p>0</p></div>
@@ -94,7 +99,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
             </div>
         </div>
         <div class="folha">
-        <h3 class="janelas-titulo">{{sitesTitulo}}<span class="poleiro"></span></h3>
+        <div class="chegada"><h3 class="janelas-titulo">{{sitesTitulo}}<span class="poleiro"></span></h3></div>
         <div class="janelas">{{#sites}}
             <article>
                 <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy"></picture>
@@ -181,6 +186,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
 </main>
 <span class="poleiro canto"></span>
 <footer>
+    <canvas class="seda" aria-hidden="true"></canvas>
     <p>Vinícius Santos<span>{{rodapeTexto}}</span></p>
     <ul>
         <li><a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a></li>
@@ -189,6 +195,7 @@ setTimeout(() => document.documentElement.classList.remove('abrindo', 'chegando'
         <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
         <li><button class="pausar" type="button">{{pausar}}</button></li>
     </ul>
+    <button class="botao subir" type="button">{{subir}}</button>
     <p class="aviso" role="status"></p>
     <!-- O mascote pula para o lugar do V e completa a marca -->
     <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>

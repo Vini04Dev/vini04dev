@@ -7,7 +7,7 @@ const canvas = document.querySelector('.mascote'), canto = document.querySelecto
 const assinatura = document.querySelector('.assinatura .poleiro');
 const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')].filter(p => p !== assinatura);
 export const mascote = criarMascote(canvas);
-let aqui = canvas.parentElement, pulando = null;
+let aqui = canvas.parentElement, pulando = null, preso = false;
 
 // Distância do poleiro até o meio da tela: 0 no meio, 1 na borda
 const longe = p => {
@@ -32,14 +32,30 @@ function pular(para) {
     pulando = canvas.animate(quadros, { duration: 760 });
     pulando.onfinish = () => { pulando = null; mascote.pousar(); olhar(); };
 }
+// Vai para o lugar do topo sem ser visto; devolve quem o libera depois da chegada
+export function mandarAoTopo() {
+    preso = true;
+    pulando?.cancel();
+    pulando = null;
+    const topo = document.querySelector('.vaga');
+    if (aqui !== topo) { aqui = topo; topo.append(canvas); }
+    canvas.removeAttribute('aria-hidden');
+    document.documentElement.classList.add('chegando', 'na-barra');
+    return () => {
+        document.documentElement.classList.remove('chegando', 'espiando', 'na-barra');
+        preso = false;
+        olhar();
+    };
+}
 function olhar() {
-    if (pulando) return;
+    if (pulando || preso) return;
     // No fim da página, ele completa a marca
     if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) {
         if (aqui !== assinatura) pular(assinatura);
         return;
     }
-    if (aqui !== canto && longe(aqui) < .96) return;
+    // A marca do rodapé fica atrás da página, então ali ele só está de verdade no fim
+    if (aqui !== canto && aqui !== assinatura && longe(aqui) < .96) return;
     const perto = poleiros.map(p => [longe(p), p]).sort((a, b) => a[0] - b[0])[0];
     const destino = perto[0] < .9 ? perto[1] : canto;
     if (destino !== aqui) pular(destino);
@@ -49,6 +65,7 @@ export function acompanhar() {
     if (!mascote) return;
     addEventListener('scroll', olhar, { passive: true });
     addEventListener('resize', olhar);
+    addEventListener('salto', olhar);
     document.querySelector('.cena').addEventListener('palco', olhar);
     // Quando a câmera passa ao próximo projeto, ele salta junto
     document.querySelector('.cena').addEventListener('troca', () => {

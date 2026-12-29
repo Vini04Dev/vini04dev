@@ -174,14 +174,14 @@ export function criarMundo(canvas, itens) {
     };
 
     // onde: -1 é longe, 0 é o primeiro projeto. abertos: quanto cada um está separado em camadas
-    mundo.desenhar = ({ onde, aberto, frente, mx, my, tempo, claro, recuo }) => {
+    mundo.desenhar = ({ onde, aberto, frente, mx, my, tempo, claro }) => {
         const em = caixa.l / caixa.L > .6, C = em ? 7.4 : 8.6, S = 2 * C * caixa.l / (LARGO * caixa.L);
         const perto = .3, fim = 80;
         const lente = new Float32Array([S, 0, 0, 0, 0, S * caixa.L / caixa.A, 0, 0, -caixa.x, -caixa.y, -(fim + perto) / (fim - perto), -1, 0, 0, -2 * fim * perto / (fim - perto), 0]);
         const queda = suave(-onde, 0, 1), i = Math.floor(Math.max(0, onde)), entre = suave(onde - i), anda = onde < 0 ? onde : i + entre;
         // Entre dois projetos a câmera sobe um pouco e vira para o próximo
-        const arco = onde < 0 ? 0 : Math.sin(entre * Math.PI), z = -anda * PASSO + C + recuo * 7, x = Math.max(0, anda) * DESVIO + mx * .55, y = queda * 4.2 + arco * .75 + my * -.3 + recuo * 1.2;
-        const vista = vezes(girar('z', arco * -2.2), vezes(girar('x', queda * 13 + arco * 3 + my * -1.2 + recuo * 4), vezes(girar('y', arco * 11 + mx * 3.2), mover(-x, -y, -z))));
+        const arco = onde < 0 ? 0 : Math.sin(entre * Math.PI), z = -anda * PASSO + C, x = Math.max(0, anda) * DESVIO + mx * .55, y = queda * 4.2 + arco * .75 + my * -.3;
+        const vista = vezes(girar('z', arco * -2.2), vezes(girar('x', queda * 13 + arco * 3 + my * -1.2), vezes(girar('y', arco * 11 + mx * 3.2), mover(-x, -y, -z))));
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         if (!mundo.pronto) return;

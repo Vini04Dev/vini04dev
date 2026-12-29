@@ -74,7 +74,8 @@ void main() {
 
 const toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-export function criarSeda(canvas, mascote) {
+// queda() diz o quanto o tecido já caiu, de 0 a 1
+export function criarSeda(canvas, mascote, queda) {
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return;
     const programa = gl.createProgram();
@@ -96,7 +97,6 @@ export function criarSeda(canvas, mascote) {
 
     const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 };
     const temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
-    const topo = canvas.parentElement;
     let visivel = true, ultimo = 0, claro = temaClaro(), abre = 0;
 
     function medir() {
@@ -116,7 +116,7 @@ export function criarSeda(canvas, mascote) {
     }
     function desenhar(agora) {
         // O tecido é lento: 30 quadros por segundo bastam, menos quando ele está caindo
-        const novo = Math.min(1, (parseFloat(topo.style.getPropertyValue('--q')) || 0) / .78), caindo = novo !== abre;
+        const novo = Math.min(1, queda()), caindo = novo !== abre;
         if (caindo || (agora - ultimo > 30 && abre < 1)) {
             abre = novo;
             gl.uniform1f(u.abre, abre);
@@ -137,9 +137,9 @@ export function criarSeda(canvas, mascote) {
     }, { passive: true });
     if (parado) new MutationObserver(() => { ultimo = 0; requestAnimationFrame(desenhar); }).observe(document.documentElement, { attributeFilter: ['data-tema'] });
     new ResizeObserver(medir).observe(canvas);
-    new IntersectionObserver(([e]) => {
-        const volta = e.isIntersecting && !visivel;
-        visivel = e.isIntersecting;
+    new IntersectionObserver(avisos => {
+        const agora = avisos.at(-1).isIntersecting, volta = agora && !visivel;
+        visivel = agora;
         if (volta) requestAnimationFrame(desenhar);
     }).observe(canvas);
     medir();

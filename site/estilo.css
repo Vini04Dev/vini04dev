@@ -1,7 +1,7 @@
 :root { --fundo: #08090b; --tinta: #f7f8fa; --suave: #c6cad4; --prata: #dfe7f2; --fio: 223 231 242; --placa: #111317; --contraste: #0c0d10; --vidro: rgb(20 22 27 / .62); --sombra: .8; --apagado: #858c9a; --leitoso: rgb(62 67 78 / .82); --quina: .3; --clarao: .22; --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
 [data-tema=claro] { --fundo: #eceff3; --tinta: #14161b; --suave: #525a68; --prata: #1a1d23; --fio: 32 38 50; --placa: #f8f9fb; --contraste: #f7f8fa; --vidro: rgb(250 251 253 / .62); --sombra: .22; --apagado: #5f6674; --leitoso: rgb(252 253 255 / .86); --quina: 1; --clarao: .95; }
 * { box-sizing: border-box; margin: 0; }
-html { font-size: clamp(100%, min(.55vw + .4rem, 1.6svh), 160%); scroll-behavior: smooth; scroll-padding-block: 6rem 1.5rem; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
+html { font-size: clamp(100%, min(.55vw + .4rem, 1.6svh), 160%); scroll-padding-block: 6rem 1.5rem; color-scheme: dark; background: var(--fundo); transition: background .6s; -webkit-text-size-adjust: 100%; }
 body { color: var(--tinta); font: 400 1.125rem/1.5 Figtree, system-ui, sans-serif; overflow-x: hidden; }
 /* O que gira ou pula para fora não alarga a página */
 main { overflow-x: clip; }
@@ -39,6 +39,17 @@ a { color: inherit; text-decoration: none; }
 .virando, .virando * { transition: none !important; }
 .virando::view-transition-group(root) { animation-duration: .7s; }
 .virando::view-transition-old(root), .virando::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Salto de uma seção a outra: a de antes passa pela câmera e a nova chega do fundo */
+.saltando .barra { view-transition-name: barra; }
+.saltando .ajustes { view-transition-name: ajustes; }
+.saltando::view-transition-old(root) { animation: sair .3s cubic-bezier(.5, 0, .8, .4) both; }
+.saltando::view-transition-new(root) { animation: entrar .55s .12s cubic-bezier(.1, .7, .2, 1) both; }
+@keyframes sair { to { opacity: 0; scale: 1.09; filter: blur(10px); } }
+@keyframes entrar { from { opacity: 0; scale: .93; } }
+/* Recarregou: aparece já no lugar */
+body { transition: opacity .3s; }
+.voltando body { opacity: 0; transition: none; }
+[tabindex='-1']:focus-visible { outline: none; }
 /* Troca de idioma: um texto se desfaz no outro */
 ::view-transition-group(root) { animation-duration: .32s; }
 
@@ -106,7 +117,6 @@ h1 span { display: block; }
 }
 .calmo .escrita.parada::after, .calmo .botao.cheio, .calmo .atualizado::before { animation: none !important; }
 .calmo * { transition: none !important; }
-.calmo { scroll-behavior: auto; }
 /* Alto contraste do sistema: o que era só sombra ou fundo ganha contorno */
 @media (forced-colors: active) {
     .botao, .barra, .ajustes, .tema, .trilho span, .janelas article, .artigo { border: 1px solid; }
@@ -157,7 +167,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .topo.passou { visibility: hidden; }
 .viva .fala { opacity: calc(1 - var(--q, 0) * 3.6); filter: blur(calc(var(--q, 0) * 26px)); transform: translate3d(calc(var(--q, 0) * -7vw), calc(var(--q, 0) * -9svh), 0) scale(calc(1 + var(--q, 0) * .9)); transform-origin: 0 50%; }
 .viva #projetos { width: auto; margin-top: calc(-1 * max(100svh, 34rem)); padding-top: 0; scroll-margin-top: -122svh; }
-.viva .cena { height: calc((var(--telas) + 2) * 100svh); }
+.viva .cena { height: calc((var(--telas) + 1) * 100svh); }
 .viva .palco { --l: min(50vw - 3rem, 46rem, 94svh); --lado: max(1.5rem, 50vw - 40rem); position: sticky; top: 0; display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1fr) var(--l); gap: 0 4rem; height: 100svh; padding: 5.4rem var(--lado) 1rem; overflow: clip; }
 .viva .mundo { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 /* O título nasce atrás dos aparelhos e se afasta quando eles chegam */
@@ -177,9 +187,13 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .passos { z-index: 2; display: flex; flex-wrap: wrap; grid-area: 3 / 1; gap: 0 1.5rem; margin: .5rem 0 2.4rem; opacity: calc(var(--q) * 8 - 7 - var(--w, 0) * 1.5); }
 .passos button { padding: .4rem 0; color: var(--apagado); font: 500 1.05rem/1.5 Figtree, sans-serif; white-space: nowrap; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color .3s, border-color .3s; }
 .passos .agora { color: var(--tinta); border-color: var(--prata); }
-/* Os sites sobem como uma folha por cima do corredor */
-.viva .folha { position: relative; z-index: 4; margin-top: -100svh; padding: clamp(3rem, 7vw, 6rem) max(1.5rem, 50vw - 40rem) 0; background: var(--fundo); border-radius: clamp(2rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem) 0 0; box-shadow: inset 0 1.5px 0 rgb(var(--fio) / .3), 0 -3rem 6rem rgb(0 0 0 / var(--sombra)); clip-path: inset(-14rem 0 0); transition: background .6s; }
-.viva .folha .janelas-titulo { margin-top: 0; }
+/* O corredor continua: o título dos sites vem do fundo, para no meio da tela e a primeira carta sai de trás dele */
+.viva .palco.vazio { pointer-events: none; }
+.viva .folha { position: relative; z-index: 4; margin-top: -150svh; padding: 0 max(1.5rem, 50vw - 40rem); pointer-events: none; }
+.viva .folha > :not(.chegada) { pointer-events: auto; }
+.viva .chegada { height: 215svh; margin-bottom: -75svh; }
+.viva .janelas-titulo { position: sticky; top: 0; display: grid; place-content: center; height: 100svh; margin: 0; font-size: min(11.6vw, 24svh); letter-spacing: -.055em; text-align: center; opacity: calc(var(--t, 0) * 2.2 - .15 - var(--sai, 0) * 2.4); filter: blur(calc((1 - var(--t, 0)) * 16px + var(--sai, 0) * 8px)); transform: perspective(900px) translateZ(calc((1 - var(--t, 0)) * -2600px + var(--sai, 0) * -420px)); }
+.viva .janelas-titulo .poleiro { position: absolute; top: 50%; right: 0; width: min(1.5em, 11rem); margin: 0; translate: 0 -108%; }
 @media (max-width: 860px), (orientation: portrait) {
     .palco article { grid-template-columns: 1fr; gap: 3.4rem; }
     .viva .palco { --l: min(100vw - 3rem, 40svh); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; padding-block: 5.2rem 6.6rem; }
@@ -213,8 +227,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .janelas article > div { padding: 0 .6rem .8rem; }
 }
 @media (min-height: 40rem) {
-    .funda .janelas { gap: 26svh; padding-bottom: 12svh; }
+    .funda .janelas { gap: 92svh; padding-bottom: 92svh; }
     .funda .janelas article { position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; filter: brightness(calc(1 - var(--r, 0) * .45)); }
+    .viva .janelas article:first-child { transform: translateY(calc(var(--sobe, 0px) - var(--r, 0) * 1.6rem)) perspective(1600px) translateZ(calc(var(--longe, 0) * -5200px - var(--r, 0) * 190px)) rotateX(calc(var(--r, 0) * -5deg)); transform-origin: 50% 50%; opacity: calc(3.4 - var(--longe, 0) * 3.6); }
 }
 
 /* Tecnologias: as palavras vêm de profundidades diferentes e se juntam no mesmo plano. --s é a união, de 0 a 1 */
@@ -319,14 +334,16 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .contato .links { justify-content: center; margin-top: 1.6rem; }
 .copiar { min-width: 12.2rem; }
 
-/* Rodapé: já está embaixo de tudo, e o fim da página o descobre. A marca vai de ponta a ponta, com o mascote no lugar do V */
-.funda main { position: relative; z-index: 1; padding-bottom: clamp(5rem, 11vw, 9rem); background: var(--fundo); border-radius: 0 0 clamp(2rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem); box-shadow: inset 0 -1.5px 0 rgb(var(--fio) / .26), 0 3rem 6rem rgb(0 0 0 / var(--sombra)); transition: background .6s; }
-.funda footer { position: sticky; bottom: 0; margin-top: 0; padding-top: clamp(4rem, 10vw, 9rem); }
-.funda footer > * { translate: 0 calc((1 - var(--s, 1)) * 5rem); scale: calc(.92 + var(--s, 1) * .08); }
-footer { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.6rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(6rem, 13vw, 11rem) auto 0; overflow-x: clip; }
-.assinatura { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: clamp(1rem, 4vw, 3rem); padding-bottom: .1em; font-size: min((100vw - 3rem) / 4.5, 17.6rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+/* Rodapé: a seda que caiu no começo volta a subir, por trás do contato, e a marca pousa nela com o mascote no lugar do V */
+footer > * { position: relative; }
+.funda footer > :not(.seda) { translate: 0 calc((1 - var(--s, 1)) * 7rem); opacity: calc(var(--s, 1) * 2.4 - 1.2); }
+footer .seda { position: absolute; z-index: -1; inset: auto calc(50% - 50vw) 0; width: 100vw; height: calc(100% + 62svh); }
+footer { position: relative; display: grid; grid-template-columns: 1fr auto auto; align-items: end; gap: 1.6rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(9rem, 26svh, 16rem) auto 0; }
+.assinatura { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: center; margin-top: clamp(1rem, 4vw, 3rem); padding-bottom: .1em; font-size: min((100vw - 3rem) / 4.5, 17.6rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
 .assinatura { color: transparent; background: linear-gradient(180deg, var(--tinta) 22%, rgb(var(--fio) / .16) 92%); -webkit-background-clip: text; background-clip: text; }
-footer .poleiro { flex: none; width: .86em; margin: .06em -.03em 0 -.05em; }
+/* O pé do V fica a 84,5% da altura do desenho: a sobra de baixo não conta para a linha */
+footer .poleiro { flex: none; width: .86em; margin: 0 -.03em -.133em -.05em; }
+footer .botao { padding: .6rem 1.4rem; font-size: 1rem; }
 footer p { font-weight: 600; }
 footer span { display: block; color: var(--suave); font-weight: 400; }
 footer li > * { display: inline-block; padding: .6rem 0; color: inherit; font: inherit; background: none; border: 0; cursor: pointer; }

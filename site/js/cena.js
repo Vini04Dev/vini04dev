@@ -1,23 +1,25 @@
 // A rolagem conduz tudo: a seda do topo cai, a câmera mergulha no corredor dos sistemas, para em cada um
-// enquanto ele se abre em camadas e, no fim, os sites sobem por cima
+// enquanto ele se abre em camadas e, no fim, segue até os sites
 import { calmo } from './calmo.js';
 import { criarMundo } from './mundo.js';
 import { suave } from './malhas.js';
+import { ir } from './salto.js';
 
 const topo = document.querySelector('.topo'), cena = document.querySelector('.cena'), palco = cena.querySelector('.palco');
 const itens = [...palco.querySelectorAll('article')], n = itens.length, passos = document.createElement('div');
 const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem), (min-height: 43rem)');
 const canvas = document.createElement('canvas'), mundo = calmo ? null : criarMundo(canvas, itens);
 // Em telas: o mergulho e o tempo de cada projeto
-const MERGULHO = 1.15, CADA = 1.25, FIM = MERGULHO + n * CADA + 1.1;
+const MERGULHO = 1.15, CADA = 1.25, FIM = MERGULHO + n * CADA + .3;
 const cursor = { x: 0, y: 0, ax: 0, ay: 0 }, temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
 let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro(), lento = 0, alivios = 0;
 
 function posicionar(tela) {
     const q = Math.max(0, Math.min(1, tela / MERGULHO)), p = Math.max(0, Math.min(n - .001, (tela - MERGULHO) / CADA));
-    const i = Math.floor(p), f = p - i, ultimo = i === n - 1;
-    const aberto = suave(f, .14, .36) * (ultimo ? 1 : 1 - suave(f, .58, .74));
-    const viagem = ultimo ? 0 : Math.max(0, Math.min(1, (f - .66) / .34));
+    const i = Math.floor(p), f = p - i;
+    const aberto = suave(f, .14, .36) * (1 - suave(f, .58, .74));
+    // Depois do último projeto a câmera segue em frente, para onde estão os sites
+    const viagem = Math.max(0, Math.min(1, (f - .66) / .34));
     const onde = q < 1 ? -((1 - q) ** 1.4) : i + viagem, texto = q < 1 ? onde * 7 : i + suave(viagem, 0, .9);
 
     topo.style.setProperty('--q', q.toFixed(4));
@@ -30,13 +32,13 @@ function posicionar(tela) {
     }
     palco.style.setProperty('--q', q.toFixed(4));
     palco.style.setProperty('--a', aberto.toFixed(4));
-    palco.style.setProperty('--w', Math.sin(viagem * Math.PI).toFixed(4));
+    palco.style.setProperty('--w', (i === n - 1 ? Math.min(1, viagem * 2) : Math.sin(viagem * Math.PI)).toFixed(4));
     itens.forEach((item, j) => {
         item.style.setProperty('--d', (j - texto).toFixed(4));
         item.style.setProperty('--a', j === i ? aberto.toFixed(4) : 0);
         item.classList.toggle('longe', Math.abs(j - texto) > .4);
     });
-    const novo = Math.max(0, Math.round(texto));
+    const novo = Math.max(0, Math.min(n - 1, Math.round(texto)));
     if (novo !== frente) {
         frente = novo;
         cena.dispatchEvent(new Event('troca'));
@@ -45,7 +47,7 @@ function posicionar(tela) {
         b.classList.toggle('agora', j === frente);
         if (j === frente) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-    return { onde, aberto, frente: i, recuo: suave(tela, MERGULHO + n * CADA, MERGULHO + n * CADA + 1) };
+    return { onde, aberto, frente: i };
 }
 const alvo = () => -cena.getBoundingClientRect().top / innerHeight;
 function quadro(agora) {
@@ -62,6 +64,7 @@ function quadro(agora) {
     lento = passou > .025 ? lento + 1 : Math.max(0, lento - 1);
     if (lento > 24 && alivios < 2) { alivios++; lento = 0; mundo.aliviar(); medir(); }
     if (visto > .02) mundo.desenhar({ ...estado, mx: cursor.ax, my: cursor.ay, tempo: agora / 1000 % 3600, claro });
+    palco.classList.toggle('vazio', visto > FIM - .3);
     if (visto > FIM && alvo() > FIM) rodando = false;
     else requestAnimationFrame(quadro);
 }
@@ -71,9 +74,11 @@ function acordar() {
     antes = performance.now();
     requestAnimationFrame(quadro);
 }
-function irPara(j) {
-    scrollTo({ top: scrollY + (alvo() * -1 + MERGULHO + (j + .06) * CADA) * innerHeight });
-}
+const inicio = () => scrollY + cena.getBoundingClientRect().top;
+const irPara = j => ir(alturaDoSistema(j));
+// Onde parar para ver um projeto, e qual está à frente agora. Sem o 3D, a lista é comum e não há resposta
+export const alturaDoSistema = j => viva ? inicio() + (MERGULHO + (j + .06) * CADA) * innerHeight : null;
+export const sistemaNaTela = () => viva && alvo() > .9 && alvo() < FIM - .6 ? frente : -1;
 const medir = () => mundo.medir(palco.getBoundingClientRect(), itens[0].querySelector('.mostra').getBoundingClientRect());
 function montar() {
     viva = cabe.matches && mundo !== null;
@@ -109,6 +114,8 @@ addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') Object.assign(cursor, { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 });
 }, { passive: true });
 addEventListener('scroll', acordar, { passive: true });
+// Depois de um salto não há caminho a percorrer: a cena já aparece no lugar
+addEventListener('salto', () => { if (viva) { visto = alvo(); posicionar(visto); acordar(); } });
 addEventListener('resize', montar);
 addEventListener('idioma', () => { mundo?.rotular(); montar(); });
 document.fonts.ready.then(montar);

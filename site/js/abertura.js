@@ -75,7 +75,7 @@ async function irParaBarra() {
 }
 
 // O do topo aparece torto na beirada direita, olha em volta e salta
-async function espiar() {
+export async function espiar() {
     const alvo = document.querySelector('.mascote'), r = alvo.getBoundingClientRect();
     if (!titular || !alvo.closest('.vaga') || r.bottom < 0 || r.top > innerHeight) return;
     const fora = innerWidth - r.x - r.width / 2, x = fora - r.width * .2, y = -r.height * .12;
