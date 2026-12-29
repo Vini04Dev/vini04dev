@@ -15,12 +15,17 @@
 <script type="module" src="/js/topo.js"></script>
 <script type="module" src="/js/escrita.js"></script>
 <script type="module" src="/js/contato.js"></script>
+<script type="module" src="/js/navegacao.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
 <header class="barra">
     <a class="marca" href="{{caminho}}"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
-    <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}">{{outroNome}}</a>
+    <nav aria-label="{{navegacao}}">
+        <span class="marcador"></span>{{#secoes}}
+        <a href="#{{id}}">{{secao}}</a>{{/secoes}}
+    </nav>
+    <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
 </header>
 <main id="conteudo">
     <section class="topo">

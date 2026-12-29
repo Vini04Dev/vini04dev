@@ -3,7 +3,6 @@
   "caminho": "/pt/",
   "outroIdioma": "en",
   "outroCaminho": "/",
-  "outroNome": "English",
   "titulo": "vini04dev | Full stack e IA",
   "descricao": "Desenvolvimento full stack e Engenharia de Software, com gosto por arquitetura de software e visão computacional.",
   "pular": "Ir para o conteúdo",
@@ -142,5 +141,26 @@
   ],
   "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
   "telefone": "Telefone",
-  "voltarTopo": "Voltar ao topo"
+  "voltarTopo": "Voltar ao topo",
+  "navegacao": "Seções",
+  "outroNome": "English",
+  "secoes": [
+    {
+      "id": "projetos",
+      "secao": "Projetos"
+    },
+    {
+      "id": "pesquisa",
+      "secao": "Pesquisa"
+    },
+    {
+      "id": "trajetoria",
+      "secao": "Trajetória"
+    },
+    {
+      "id": "contato",
+      "secao": "Contato"
+    }
+  ],
+  "outraSigla": "EN"
 }
