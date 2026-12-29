@@ -191,7 +191,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .palco.vazio { pointer-events: none; }
 .viva .folha { position: relative; z-index: 4; margin-top: -150svh; padding: 0 max(1.5rem, 50vw - 40rem); pointer-events: none; }
 .viva .folha > :not(.chegada) { pointer-events: auto; }
-.viva .chegada { height: 225svh; margin-bottom: -30svh; }
+.viva .chegada { height: 182svh; margin-bottom: -26svh; }
 .viva .janelas-titulo { position: sticky; top: 0; display: grid; place-content: center; height: 100svh; margin: 0; font-size: min(9.8vw, 24svh, 11rem); letter-spacing: -.055em; white-space: nowrap; opacity: calc(var(--t, 0) * 2.2 - .15 - var(--sai, 0) * 1.6); filter: blur(calc((1 - var(--t, 0)) * 16px + var(--sai, 0) * 8px)); transform: perspective(900px) translateZ(calc((1 - var(--t, 0)) * -2600px + var(--sai, 0) * -260px)); }
 .viva .janelas-titulo .poleiro { position: absolute; top: 50%; right: 0; width: min(1.5em, 11rem); margin: 0; translate: 0 -108%; }
 @media (max-width: 860px), (orientation: portrait) {
@@ -226,7 +226,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .janelas article { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1.6rem, 4vw, 4rem); padding: clamp(1rem, 1.6vw, 1.5rem); background: linear-gradient(150deg, rgb(var(--fio) / .10), rgb(var(--fio) / .02) 55%), var(--placa); border-radius: clamp(1.6rem, 3vw, 2.8rem); box-shadow: inset 0 1.5px 0 rgb(var(--fio) / .28), inset 0 0 0 1px rgb(var(--fio) / .09), 0 -1.5rem 4rem -1rem rgb(0 0 0 / var(--sombra)); }
 .janelas picture { position: relative; display: block; overflow: hidden; aspect-ratio: 1.6; border-radius: clamp(1rem, 2vw, 1.8rem); }
 .janelas img { display: block; width: 100%; height: 100%; object-fit: cover; scale: calc(1.14 - var(--v, 1) * .14); }
-.janelas canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.janelas video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s; }
+.janelas .fim { opacity: 0; }
 .janelas article > div { padding-right: 1.5rem; }
 .janelas h4 { font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 600; line-height: 1.05; letter-spacing: -.04em; }
 .janelas p { max-width: 32rem; margin-top: .8rem; }
@@ -240,10 +241,10 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .janelas article > div { padding: 0 .6rem .8rem; }
 }
 @media (min-height: 40rem) {
-    .funda .janelas { gap: 118svh; }
+    .funda .janelas { gap: 46svh; }
     /* Depois da última carta sobra um espaço, para ela também ter o tempo dela */
     .funda .janelas::after { content: ''; }
-    .funda .janelas article { position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; filter: brightness(calc(1 - var(--r, 0) * .45)); }
+    .funda .janelas article { will-change: transform; position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; filter: brightness(calc(1 - var(--r, 0) * .45)); }
 }
 
 /* Tecnologias: as palavras vêm de profundidades diferentes e se juntam no mesmo plano. --s é a união, de 0 a 1 */
