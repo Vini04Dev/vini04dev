@@ -176,6 +176,9 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .trilho { position: relative; height: 2.9rem; background: repeating-linear-gradient(90deg, rgb(var(--fio) / .1) 0 1px, transparent 1px 12.5%); }
 .trilho span { position: absolute; top: .25rem; left: calc(var(--inicio) * 12.5%); width: calc(var(--anos) * 12.5%); height: 2.4rem; padding: 0 1.1rem; font-size: 1rem; font-weight: 500; line-height: 2.4rem; white-space: nowrap; background: linear-gradient(180deg, rgb(var(--fio) / .3), rgb(var(--fio) / .1)); border-radius: 99px; box-shadow: inset 0 1px 0 rgb(var(--fio) / .45); clip-path: inset(0 0 0 0 round 99px); transition: clip-path 1.1s cubic-bezier(.2, .8, .2, 1); }
 .trajetoria.espera li:not(.visto) .trilho span { clip-path: inset(0 100% 0 0 round 99px); }
+/* Encostado no fim, cresce para a esquerda se o texto não couber */
+.trilho span { min-width: max-content; }
+.ponta .trilho span { left: auto; right: 0; }
 /* O que ainda acontece segue aberto na ponta */
 .agora .trilho span { background: linear-gradient(90deg, rgb(var(--fio) / .5), rgb(var(--fio) / .16)); }
 @media (max-width: 1000px) {
