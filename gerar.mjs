@@ -33,7 +33,7 @@ function gerar() {
 
 gerar();
 if (process.argv.includes('--servir')) {
-    const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
+    const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
     createServer((pedido, resposta) => {
         let caminho = normalize(decodeURIComponent(new URL(pedido.url, 'http://local').pathname));
         if (/[\\/]$/.test(caminho)) {

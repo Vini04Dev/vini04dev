@@ -216,5 +216,50 @@
     "2025",
     "2026"
   ],
-  "inicio": "Back to the start"
+  "inicio": "Back to the start",
+  "sistemasTitulo": "Systems",
+  "sistemas": [
+    {
+      "nome": "No Corre!",
+      "texto": "Money tracking for delivery riders: earnings, expenses, bills and goals in a few taps.",
+      "papel": "Built on my own",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "imagem": "nocorre",
+      "links": []
+    },
+    {
+      "nome": "CasualSoft",
+      "texto": "Production and stock control for CasualConfort, a shoe factory: production sheets, orders, labels and reports.",
+      "papel": "Team project, in products, sheets, orders and stock",
+      "tecnicas": "Node.js, Express, MySQL, JavaScript",
+      "imagem": "casualsoft",
+      "links": []
+    },
+    {
+      "nome": "SESSPSoft",
+      "texto": "Athlete grant requests for the city of São Sebastião do Paraíso, from the application to the final report.",
+      "papel": "Team project, in sign-in and athlete registration",
+      "tecnicas": "JavaScript, Cloudflare, Supabase",
+      "imagem": "sesspsoft",
+      "links": [
+        {
+          "rotulo": "Documents",
+          "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
+        }
+      ]
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Website, digital menu and order dashboard for an açaí shop, from the customer's phone to the owner's screen.",
+      "papel": "Built on my own, with a client",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "imagem": "carioca",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    }
+  ]
 }

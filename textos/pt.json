@@ -216,5 +216,50 @@
     "2025",
     "2026"
   ],
-  "inicio": "Voltar ao início"
+  "inicio": "Voltar ao início",
+  "sistemasTitulo": "Sistemas",
+  "sistemas": [
+    {
+      "nome": "No Corre!",
+      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
+      "papel": "Feito por mim, do banco à interface",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "imagem": "nocorre",
+      "links": []
+    },
+    {
+      "nome": "CasualSoft",
+      "texto": "Controle de produção e estoque da CasualConfort, fábrica de calçados: fichas, pedidos, etiquetas e relatórios.",
+      "papel": "Em equipe, com atuação em produtos, fichas, pedidos e estoque",
+      "tecnicas": "Node.js, Express, MySQL, JavaScript",
+      "imagem": "casualsoft",
+      "links": []
+    },
+    {
+      "nome": "SESSPSoft",
+      "texto": "Pedidos de auxílio atleta da prefeitura de São Sebastião do Paraíso, da solicitação à prestação de contas.",
+      "papel": "Em equipe, com atuação na autenticação e no cadastro do atleta",
+      "tecnicas": "JavaScript, Cloudflare, Supabase",
+      "imagem": "sesspsoft",
+      "links": [
+        {
+          "rotulo": "Documentação",
+          "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
+        }
+      ]
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
+      "papel": "Feito por mim, junto com o cliente",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "imagem": "carioca",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    }
+  ]
 }

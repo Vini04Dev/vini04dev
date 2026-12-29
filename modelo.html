@@ -19,6 +19,7 @@
 <script type="module" src="/js/navegacao.js"></script>
 <script type="module" src="/js/tema.js"></script>
 <script type="module" src="/js/botoes.js"></script>
+<script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/trajetoria.js"></script>
 </head>
 <body>
@@ -56,6 +57,20 @@
 
     <section class="secao" id="projetos">
         <h2>{{projetosTitulo}}</h2>
+        <div class="cena">
+            <div class="palco">
+                <h3>{{sistemasTitulo}}</h3>{{#sistemas}}
+                <article>
+                    <div class="dizer">
+                        <h4>{{nome}}</h4>
+                        <p>{{texto}}</p>
+                        <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
+                        <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+                    </div>
+                    <div class="placa"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></div>
+                </article>{{/sistemas}}
+            </div>
+        </div>
         <div class="projetos">{{#projetos}}
             <article>
                 <h3>{{nome}}</h3>
