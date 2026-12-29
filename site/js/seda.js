@@ -2,7 +2,7 @@
 const FRAGMENTO = `#version 300 es
 precision highp float;
 uniform vec2 tela, foco, cursor;
-uniform float tempo, base, esticada;
+uniform float tempo, base, esticada, claro;
 out vec4 saida;
 float acaso(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
@@ -14,7 +14,7 @@ float dobra(vec2 p, float altura, float inclina, vec3 onda, vec3 fina) {
 }
 const vec3 PRATA = vec3(.76, .80, .89);
 
-void cobrir(inout vec3 cor, vec2 p, float d, float forca, float largura, float listras) {
+void cobrir(inout vec3 cor, inout vec3 perola, vec2 p, float d, float forca, float largura, float listras) {
     float pixel = 1. / tela.y, dentro = max(d, 0.), fora = step(d, 0.);
     // A luz do mascote cai com a distância; longe, só um fio frio
     vec2 longe = p - foco;
@@ -32,28 +32,37 @@ void cobrir(inout vec3 cor, vec2 p, float d, float forca, float largura, float l
     float passo = .030, linha = abs(fract(d / passo) - .5) * passo;
     float risco = (1. - smoothstep(.0008, .0008 + pixel * 1.4, linha)) * step(passo * .9, d) * exp(-dentro / .22);
     tecido += mix(vec3(.62, .68, .78), luz, .5) * risco * listras;
-    cor = mix(cor, tecido, smoothstep(-pixel, pixel, d));
+    float borda = smoothstep(-pixel, pixel, d);
+    cor = mix(cor, tecido, borda);
+    // Tema claro: seda pérola, com sombra na dobra de trás e brilho branco na borda
+    perola *= 1. - (.10 + .16 * perto) * exp(min(d, 0.) / .07) * fora;
+    vec3 cetim = vec3(.865, .885, .915) + .012 * sin(d * 26. + p.x * 2.) - vec3(.055, .050, .040) * (1. - exp(-dentro / .28));
+    cetim += (exp(-dentro / (largura * .16)) * .16 + exp(-dentro / largura) * .07) * (.45 + .55 * perto);
+    cetim -= vec3(.17, .16, .14) * risco * listras * 2.2;
+    perola = mix(perola, cetim, borda);
 }
 void main() {
     vec2 p = vec2(gl_FragCoord.x, tela.y - gl_FragCoord.y) / tela.y;
     p.x = (p.x - foco.x) * esticada + foco.x;
     vec2 q = p - vec2(foco.x, 0.);
     float t = tempo;
-    vec3 cor = vec3(.020, .022, .028);
+    vec3 cor = vec3(.020, .022, .028), perola = vec3(.865, .885, .915);
     // De trás para a frente; as da frente respondem mais ao cursor
     #define CAMADA(fundo) vec2(q.x + cursor.x * .05 * fundo, q.y + cursor.y * .025 * fundo)
     vec2 a = CAMADA(.2), b = CAMADA(.4), c = CAMADA(.6), d = CAMADA(.8);
-    cobrir(cor, p, dobra(a, .20, -.05, vec3(.13, 2.1, 3.9 + t * .05), vec3(.02, 5.0, t * .11)), .45, .12, 0.);
-    cobrir(cor, p, dobra(b, base - .52, -.16, vec3(.24, 1.9, 5.0 - t * .04), vec3(.02, 4.2, t * .09)), .60, .12, .34 * smoothstep(-.35, .12, q.x));
-    cobrir(cor, p, dobra(c, base - .20, .10, vec3(.22, 2.2, 1.5 + t * .045), vec3(.02, 5.1, -t * .08)), .90, .10, 0.);
-    cobrir(cor, p, dobra(d, base - .02, -.10, vec3(.13, 2.6, 2.3 - t * .05), vec3(.015, 4.4, t * .1)), .55, .09, .20 * (1. - smoothstep(-1.15, -.75, q.x)));
+    cobrir(cor, perola, p, dobra(a, .20, -.05, vec3(.13, 2.1, 3.9 + t * .05), vec3(.02, 5.0, t * .11)), .45, .12, 0.);
+    cobrir(cor, perola, p, dobra(b, base - .52, -.16, vec3(.24, 1.9, 5.0 - t * .04), vec3(.02, 4.2, t * .09)), .60, .12, .34 * smoothstep(-.35, .12, q.x));
+    cobrir(cor, perola, p, dobra(c, base - .20, .10, vec3(.22, 2.2, 1.5 + t * .045), vec3(.02, 5.1, -t * .08)), .90, .10, 0.);
+    cobrir(cor, perola, p, dobra(d, base - .02, -.10, vec3(.13, 2.6, 2.3 - t * .05), vec3(.015, 4.4, t * .1)), .55, .09, .20 * (1. - smoothstep(-1.15, -.75, q.x)));
     // A da frente sustenta o mascote, então só balança de leve
-    cobrir(cor, p, dobra(q, base + .11, 0., vec3(.115, 1.9, -1.571 + sin(t * .16) * .10), vec3(.008, 4.1, t * .07)), .75, .10, 0.);
+    cobrir(cor, perola, p, dobra(q, base + .11, 0., vec3(.115, 1.9, -1.571 + sin(t * .16) * .10), vec3(.008, 4.1, t * .07)), .75, .10, 0.);
     cor = 1. - exp(-cor * 1.35);
-    // Em cima e embaixo o tecido escurece
-    cor *= 1. - .55 * smoothstep(.80, 1., p.y);
+    cor = pow(max(cor, 0.), vec3(.92));
+    // Embaixo o tecido se desfaz na cor da página
+    float fim = smoothstep(.76, 1., p.y);
+    cor = mix(mix(cor, vec3(.0314, .0353, .0431), fim), mix(perola, vec3(.9255, .9373, .9529), fim), claro);
     cor += (acaso(gl_FragCoord.xy) - .5) / 160.;
-    saida = vec4(pow(max(cor, 0.), vec3(.92)), 1.);
+    saida = vec4(cor, 1.);
 }`;
 
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,10 +86,11 @@ export function criarSeda(canvas, mascote) {
     const posicao = gl.getAttribLocation(programa, 'p');
     gl.enableVertexAttribArray(posicao);
     gl.vertexAttribPointer(posicao, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['tela', 'foco', 'cursor', 'tempo', 'base', 'esticada'].map(n => [n, gl.getUniformLocation(programa, n)]));
+    const u = Object.fromEntries(['tela', 'foco', 'cursor', 'tempo', 'base', 'esticada', 'claro'].map(n => [n, gl.getUniformLocation(programa, n)]));
 
     const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 };
-    let visivel = true, ultimo = 0;
+    const temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
+    let visivel = true, ultimo = 0, claro = temaClaro();
 
     function medir() {
         const area = canvas.getBoundingClientRect(), v = mascote.getBoundingClientRect();
@@ -103,6 +113,8 @@ export function criarSeda(canvas, mascote) {
             ultimo = agora;
             atual.x += (alvo.x - atual.x) * .06;
             atual.y += (alvo.y - atual.y) * .06;
+            claro = parado ? temaClaro() : claro + (temaClaro() - claro) * .14;
+            gl.uniform1f(u.claro, claro);
             gl.uniform2f(u.cursor, atual.x, atual.y);
             gl.uniform1f(u.tempo, parado ? 0 : agora / 1000);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -113,6 +125,7 @@ export function criarSeda(canvas, mascote) {
         alvo.x = e.clientX / innerWidth * 2 - 1;
         alvo.y = e.clientY / innerHeight * 2 - 1;
     }, { passive: true });
+    if (parado) new MutationObserver(() => { ultimo = 0; requestAnimationFrame(desenhar); }).observe(document.documentElement, { attributeFilter: ['data-tema'] });
     new ResizeObserver(medir).observe(canvas);
     new IntersectionObserver(([e]) => {
         const volta = e.isIntersecting && !visivel;

@@ -11,11 +11,13 @@
 <link rel="apple-touch-icon" href="/img/icone-celular.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
 <link rel="stylesheet" href="/estilo.css">
 <script type="module" src="/js/topo.js"></script>
 <script type="module" src="/js/escrita.js"></script>
 <script type="module" src="/js/contato.js"></script>
 <script type="module" src="/js/navegacao.js"></script>
+<script type="module" src="/js/tema.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -26,6 +28,7 @@
         <a href="#{{id}}">{{secao}}</a>{{/secoes}}
     </nav>
     <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
+    <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
 </header>
 <main id="conteudo">
     <section class="topo">
