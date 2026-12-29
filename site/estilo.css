@@ -244,11 +244,13 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .contato .links { justify-content: center; margin-top: 1.6rem; }
 .copiar { min-width: 12.2rem; }
 
-/* Rodapé, com uma última dobra de seda */
-footer { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 4rem; margin-top: clamp(4rem, 9vw, 8rem); padding: clamp(9rem, 17vw, 15rem) max(1.5rem, calc(50vw - 40rem)) 2.6rem; background: radial-gradient(75% 105% at 62% 118%, var(--placa) 62%, transparent 62.3%), radial-gradient(78% 112% at 62% 121%, rgb(var(--fio) / .62) 60%, rgb(var(--fio) / .1) 66%, transparent 76%), radial-gradient(70% 120% at 4% 128%, var(--fundo) 60%, transparent 60.3%), radial-gradient(74% 128% at 4% 132%, rgb(var(--fio) / .4) 58%, transparent 74%); }
-footer .poleiro { position: absolute; bottom: clamp(5.6rem, 11.2vw, 10.8rem); left: 58%; width: 6.5rem; }
+/* Rodapé: a marca de ponta a ponta, com o mascote no lugar do V */
+footer { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.6rem 4rem; width: min(80rem, 100% - 3rem); margin: clamp(6rem, 13vw, 11rem) auto 0; overflow-x: clip; }
+.assinatura { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: clamp(1rem, 4vw, 3rem); padding-bottom: .1em; font-size: min((100vw - 3rem) / 4.5, 17.6rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+.assinatura { color: transparent; background: linear-gradient(180deg, var(--tinta) 22%, rgb(var(--fio) / .16) 92%); -webkit-background-clip: text; background-clip: text; }
+footer .poleiro { flex: none; width: .86em; margin: .06em -.03em 0 -.05em; }
 footer p { font-weight: 600; }
 footer span { display: block; color: var(--suave); font-weight: 400; }
 footer ul { display: flex; flex-wrap: wrap; gap: .6rem 2rem; padding: 0; font-weight: 500; list-style: none; }
 @media (hover: hover) { footer a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; } footer a:hover { text-decoration-color: currentColor; } }
-@media (max-width: 760px) { footer { padding-bottom: 6.4rem; background: radial-gradient(120% 150% at 60% 118%, var(--placa) 62%, transparent 62.3%), radial-gradient(124% 158% at 60% 122%, rgb(var(--fio) / .62) 60%, rgb(var(--fio) / .1) 66%, transparent 76%); } footer .poleiro { bottom: 73%; } .canto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.3rem); width: 3.8rem; } }
+@media (max-width: 760px) { footer { grid-template-columns: 1fr; padding-bottom: 5.6rem; } .canto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.3rem); width: 3.8rem; } }

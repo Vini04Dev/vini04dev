@@ -3,7 +3,8 @@ import { criarMascote } from './mascote.js';
 // O mascote acompanha a leitura: cada seção tem um poleiro e ele pula para o que está na tela.
 // Entre um poleiro e outro, espera no canto.
 const canvas = document.querySelector('.mascote'), canto = document.querySelector('.canto');
-const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')];
+const assinatura = document.querySelector('.assinatura .poleiro');
+const poleiros = [...document.querySelectorAll('.poleiro:not(.canto)')].filter(p => p !== assinatura);
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const mascote = criarMascote(canvas);
 let aqui = canvas.parentElement, pulando = null;
@@ -30,6 +31,11 @@ function pular(para) {
 }
 function olhar() {
     if (pulando) return;
+    // No fim da página, ele completa a marca
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) {
+        if (aqui !== assinatura) pular(assinatura);
+        return;
+    }
     if (aqui !== canto && longe(aqui) < .96) return;
     const perto = poleiros.map(p => [longe(p), p]).sort((a, b) => a[0] - b[0])[0];
     const destino = perto[0] < .9 ? perto[1] : canto;
