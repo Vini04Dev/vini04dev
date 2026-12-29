@@ -23,14 +23,16 @@
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
-<header class="barra">
-    <a class="marca" href="{{caminho}}"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
-    <nav aria-label="{{navegacao}}">
+<header>
+    <nav class="barra" aria-label="{{navegacao}}">
         <span class="marcador"></span>{{#secoes}}
-        <a href="#{{id}}">{{secao}}</a>{{/secoes}}
+        <a href="#{{id}}" class="vai-{{id}}">{{secao}}</a>{{/secoes}}
+        <a class="inicio" href="#conteudo" aria-label="{{inicio}}"><img src="/img/icone.png" alt="" width="44" height="34"></a>
     </nav>
-    <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
-    <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
+    <div class="ajustes">
+        <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
+        <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
+    </div>
 </header>
 <main id="conteudo">
     <section class="topo">
