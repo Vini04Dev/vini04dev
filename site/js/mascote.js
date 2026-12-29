@@ -237,7 +237,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         gl.viewport(0, 0, lado, lado);
         gl.uniform2f(u.tela, lado, lado);
         gl.uniform2f(u.olhar, atual.x, atual.y);
-        const treme = parado || t > bravoAte ? 0 : Math.sin(t * 46) * .11;
+        const treme = parado || t > bravoAte ? 0 : Math.sin(t * 46) * .11 * Math.min(1, (bravoAte - t) * 1.6);
         gl.uniform2f(u.giro, atual.x * .34 + Math.sin(t * .7) * .05 + treme, -atual.y * .22 + Math.sin(t * .9) * .03);
         gl.uniform1f(u.tempo, t);
         gl.uniform1f(u.piscar, atual.piscar);
@@ -279,7 +279,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         if (cliques <= 12) return mascote.cutucar();
         felizAte = 0;
         atual.impulso += cliques > 25 ? 3.4 : 1.6;
-        if (cliques > 25) bravoAte = t + 3.5;
+        if (cliques > 25) bravoAte = t + 1.3;
         if (parado) requestAnimationFrame(desenhar);
     });
     return mascote;
