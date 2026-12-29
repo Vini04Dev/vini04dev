@@ -69,6 +69,9 @@ void main() {
     uv.y += .10;
     // Amassa e estica sem mudar o volume
     uv = vec2(uv.x / (1. + amasso), (uv.y + .56) / (1. - amasso) - .56);
+    // Na piscadela ele tomba a cabeça, apoiado no pé do V
+    float tomba = piscadela * .10, ct = cos(tomba), st = sin(tomba);
+    uv = mat2(ct, st, -st, ct) * (uv + vec2(0., .56)) * (1. + .10 * piscadela) - vec2(0., .56);
     float pixel = 2. / min(tela.x, tela.y);
     // Fora do alcance do V não há o que calcular
     if (abs(uv.x) > 1.02 || abs(uv.y) > .98) { saida = vec4(0); return; }
@@ -120,13 +123,22 @@ void main() {
     // Dormindo, só o olho da direita abre um pouco para espiar
     float fechado = piscar * (1. - (lado > 0. ? espiar : 0.) * .62);
     float abre = mix(1., .07, fechado);
-    vec2 raio = vec2(.092, .138 * abre);
+    // O olho que fica aberto na piscadela cresce um pouco
+    float vivo = lado < 0. ? piscadela * (1. - alegria) : 0.;
+    vec2 raio = vec2(.092, .138 * abre) * (1. + .13 * vivo);
     float forma = (length(o / raio) - 1.) * min(raio.x, raio.y);
     // Alegre: o olho vira um arco. Na piscadela, só o da direita
     float feliz = max(alegria, lado > 0. ? piscadela : 0.);
     vec2 s = o + vec2(0, .03);
-    float arco = max(abs(length(s) - .098) - .030, -s.y - .012);
+    float curva = .098 + .026 * piscadela;
+    float arco = max(abs(length(s) - curva) - .030 - .005 * piscadela, -s.y - .012);
     forma = mix(forma, arco, feliz);
+    // Na piscadela, a sobrancelha do olho aberto sobe bem arqueada
+    if (piscadela > .01 && lado < 0.) {
+        vec2 c = o - vec2(-.012, .085 + .075 * piscadela);
+        float ponta = atan(c.x, c.y) * .15, sobe = abs(length(c) - .15) - .024 * piscadela * (1. - .45 * smoothstep(.04, .13, abs(ponta)));
+        forma = min(forma, max(sobe, abs(ponta) - .125));
+    }
     // Fazendo força: os olhos se fecham em > <
     vec2 m = vec2(o.x * lado + .075, abs(o.y)), h = vec2(.15, .088);
     float aperto = length(m - h * clamp(dot(m, h) / dot(h, h), 0., 1.)) - .027;
@@ -203,7 +215,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         if (t > proximaPiscada + .16) {
             proximaPiscada = t + 2 + Math.random() * 3.5;
             // De vez em quando, no lugar da próxima piscada vem uma piscadela
-            if (humor === 'normal' && atento && Math.random() < .18) piscadelaAte = t + .75;
+            if (humor === 'normal' && atento && Math.random() < .18) { atual.impulso += 1.2; piscadelaAte = t + 1.15; }
         }
         const piscando = humor === 'piscadela' || (humor !== 'dormindo' && t < piscadelaAte);
         const fecha = !piscando && t > bravoAte && t > proximaPiscada ? Math.sin((t - proximaPiscada) / .16 * Math.PI) : 0;
@@ -212,9 +224,9 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
 
         ir('forca', humor === 'forca' ? 1 : 0, 26);
         // Vai fechando a cara antes de perder a paciência
-        const insistindo = t - ultimoClique < 1.2 ? Math.max(0, cliques - 25) / 25 * .55 : 0;
+        const insistindo = t - ultimoClique < 1.2 ? Math.max(0, cliques - 12) / 13 * .55 : 0;
         ir('raiva', t < bravoAte ? 1 : insistindo, t < bravoAte ? 18 : 5);
-        ir('piscadela', piscando ? 1 : 0, 20);
+        ir('piscadela', piscando ? 1 : 0, piscando ? 17 : 11);
         ir('espiar', humor === 'dormindo' && t < espiarAte ? 1 : 0, 7);
 
         // Mola do amasso
@@ -253,21 +265,21 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
         piscadela() {
             const agora = (performance.now() - inicio) / 1000;
             if (humor === 'dormindo') { espiarAte = agora + 2.4; return; }
-            atual.impulso += .9; piscadelaAte = agora + .75;
+            atual.impulso += 1.5; piscadelaAte = agora + 1.15;
         },
         pousar(peso = 1) { atual.impulso += 1.7 * peso; },
         sair() { visivel = false; canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
         cutucar() { atual.impulso += 2.6; felizAte = (performance.now() - inicio) / 1000 + 1.1; },
     };
-    // Um clique alegra. Mais de 50 seguidos irritam, e ele só se acalma quando param
+    // Um clique alegra. Mais de 25 seguidos irritam, e ele só se acalma quando param
     canvas.addEventListener('click', () => {
         const t = (performance.now() - inicio) / 1000;
         cliques = t - ultimoClique < 1.2 ? cliques + 1 : 1;
         ultimoClique = t;
-        if (cliques <= 25) return mascote.cutucar();
+        if (cliques <= 12) return mascote.cutucar();
         felizAte = 0;
-        atual.impulso += cliques > 50 ? 3.4 : 1.6;
-        if (cliques > 50) bravoAte = t + 3.5;
+        atual.impulso += cliques > 25 ? 3.4 : 1.6;
+        if (cliques > 25) bravoAte = t + 3.5;
         if (parado) requestAnimationFrame(desenhar);
     });
     return mascote;
