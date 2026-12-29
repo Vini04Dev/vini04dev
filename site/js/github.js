@@ -18,6 +18,7 @@ function mostrar() {
     }));
     aviso.textContent = `${aviso.dataset.vivo} ${new Date(em).toLocaleTimeString(idioma, { hour: '2-digit', minute: '2-digit' })}`;
     aviso.classList.add('vivo');
+    dispatchEvent(new Event('github'));
 }
 async function atualizar() {
     if (document.hidden) return;
