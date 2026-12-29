@@ -258,11 +258,6 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             <h3>{{decisoesTitulo}}</h3>
             <ul class="decisoes">{{#decisoes}}<li>{{item}}</li>{{/decisoes}}</ul>
         </section>
-        <section>
-            <h3>{{identidadeTitulo}}</h3>{{#tiras}}
-            <div class="estados" style="--tira: url(/img/sistemas/{{tira}}.webp); --tira-escura: url(/img/sistemas/{{tiraEscura}}.webp)">{{#estados}}<figure><i></i><figcaption>{{item}}</figcaption></figure>{{/estados}}</div>{{/tiras}}
-            <div class="pecas">{{#pecas}}<figure class="{{classePeca}}"><img src="/img/sistemas/{{peca}}.webp" alt="" loading="lazy"><figcaption>{{legenda}}</figcaption></figure>{{/pecas}}</div>
-        </section>
         <a class="botao proximo" href="#{{proximoId}}">{{proximo}} {{proximoNome}}</a>
     </div>
 </dialog>{{/porDentro}}

@@ -400,14 +400,11 @@
   ],
   "porDentroTitulo": "Por dentro dos sistemas",
   "carrossel": "Carrossel dos sistemas",
-  "anterior": "Sistema anterior",
-  "seguinte": "Próximo sistema",
   "verPorDentro": "Ver por dentro",
   "fecharDetalhe": "Fechar",
   "minhaParte": "Minha parte",
   "arquiteturaTitulo": "Arquitetura",
   "decisoesTitulo": "Decisões de engenharia",
-  "identidadeTitulo": "Identidade visual",
   "roleJanela": "Role dentro da tela para ver tudo",
   "telasRotulo": "Telas do sistema",
   "proximo": "Próximo:",
@@ -530,43 +527,6 @@
         "Sem cache offline, para a pessoa nunca decidir com um saldo desatualizado.",
         "O limite de pagamento de uma conta fica num trigger com trava e vale até para dois lançamentos simultâneos.",
         "Um teste em SQL tenta burlar as regras de acesso e desfaz tudo no final."
-      ],
-      "estados": [
-        "Nada por aqui",
-        "Carregando",
-        "Meta batida",
-        "Sem conexão",
-        "Boas-vindas",
-        "Receita lançada",
-        "Hora do lanche",
-        "Dia de folga"
-      ],
-      "pecas": [
-        {
-          "peca": "uso-no-corre-1",
-          "legenda": "Mochila",
-          "classePeca": "larga"
-        },
-        {
-          "peca": "uso-no-corre-2",
-          "legenda": "Camiseta",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-3",
-          "legenda": "Boné",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-4",
-          "legenda": "Chaveiro",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-5",
-          "legenda": "Pulseiras",
-          "classePeca": ""
-        }
       ]
     },
     {
@@ -665,18 +625,7 @@
         "Cada passagem de setor é gravada com data e hora, e a ficha guarda o próprio histórico.",
         "O código de barras da etiqueta é gerado no navegador, pronto para imprimir.",
         "Toda entrada e saída de estoque deixa registro."
-      ],
-      "estados": [
-        "Nada por aqui",
-        "Ficha nova",
-        "Em produção",
-        "Parada",
-        "Finalizada",
-        "Estoque baixo",
-        "Etiqueta",
-        "Despachado"
-      ],
-      "pecas": []
+      ]
     },
     {
       "id": "sesspsoft",
@@ -790,18 +739,7 @@
         "Toda mudança no banco é uma migration revisada, testada num Postgres local a cada pull request.",
         "Uma rotina diária confere os prazos.",
         "Os formulários oficiais saem preenchidos, e o processo vira um PDF único."
-      ],
-      "estados": [
-        "Nada por aqui",
-        "Pedido enviado",
-        "Em análise",
-        "Pendências",
-        "Deferido",
-        "Verba liberada",
-        "Prestação de contas",
-        "Encerrado"
-      ],
-      "pecas": []
+      ]
     },
     {
       "id": "carioca-acai",
@@ -902,39 +840,6 @@
         "O cliente acompanha o pedido por uma chave aleatória. Só o número não dá acesso.",
         "O painel usa cookie HttpOnly e limita as tentativas de senha.",
         "Os testes rodam num Postgres em memória, sem instalar nada."
-      ],
-      "estados": [],
-      "pecas": [
-        {
-          "peca": "marca-carioca-1",
-          "legenda": "Original",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-2",
-          "legenda": "Novo acabamento",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-3",
-          "legenda": "Tamanho pequeno",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-4",
-          "legenda": "Fundo claro",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-5",
-          "legenda": "Fundo roxo",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-6",
-          "legenda": "Fundo escuro",
-          "classePeca": ""
-        }
       ]
     }
   ],
@@ -1114,5 +1019,7 @@
   "repositoriosPublicos": "repositórios públicos",
   "diasAtivos": "dias com contribuições",
   "diasSeguidos": "dias seguidos, a maior sequência",
-  "maisUsadas": "linguagens mais usadas"
+  "maisUsadas": "linguagens mais usadas",
+  "anterior": "Sistema anterior",
+  "seguinte": "Próximo sistema"
 }

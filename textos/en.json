@@ -400,14 +400,11 @@
   ],
   "porDentroTitulo": "Inside the systems",
   "carrossel": "Systems carousel",
-  "anterior": "Previous system",
-  "seguinte": "Next system",
   "verPorDentro": "Look inside",
   "fecharDetalhe": "Close",
   "minhaParte": "My role",
   "arquiteturaTitulo": "Architecture",
   "decisoesTitulo": "Engineering decisions",
-  "identidadeTitulo": "Visual identity",
   "roleJanela": "Scroll inside the screen to see it all",
   "telasRotulo": "System screens",
   "proximo": "Next:",
@@ -530,43 +527,6 @@
         "No offline cache, so nobody decides based on an outdated balance.",
         "The payment limit of a bill lives in a trigger with a lock and holds even for two simultaneous entries.",
         "A SQL test tries to get around the access rules and rolls everything back."
-      ],
-      "estados": [
-        "Nothing here",
-        "Loading",
-        "Goal reached",
-        "No connection",
-        "Welcome",
-        "Income logged",
-        "Lunch break",
-        "Day off"
-      ],
-      "pecas": [
-        {
-          "peca": "uso-no-corre-1",
-          "legenda": "Delivery bag",
-          "classePeca": "larga"
-        },
-        {
-          "peca": "uso-no-corre-2",
-          "legenda": "T-shirt",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-3",
-          "legenda": "Cap",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-4",
-          "legenda": "Key ring",
-          "classePeca": ""
-        },
-        {
-          "peca": "uso-no-corre-5",
-          "legenda": "Wristbands",
-          "classePeca": ""
-        }
       ]
     },
     {
@@ -665,18 +625,7 @@
         "Every move between departments is saved with date and time, so each sheet keeps its own history.",
         "The label’s barcode is generated in the browser, ready to print.",
         "Every stock entry and exit leaves a record."
-      ],
-      "estados": [
-        "Nothing here",
-        "New sheet",
-        "In production",
-        "On hold",
-        "Finished",
-        "Low stock",
-        "Label",
-        "Shipped"
-      ],
-      "pecas": []
+      ]
     },
     {
       "id": "sesspsoft",
@@ -790,18 +739,7 @@
         "Every database change is a reviewed migration, tested on a local Postgres in each pull request.",
         "A daily job checks the deadlines.",
         "Official forms come out filled in, and the whole case becomes a single PDF."
-      ],
-      "estados": [
-        "Nothing here",
-        "Request sent",
-        "Under review",
-        "Corrections",
-        "Approved",
-        "Funds released",
-        "Expense report",
-        "Closed"
-      ],
-      "pecas": []
+      ]
     },
     {
       "id": "carioca-acai",
@@ -902,39 +840,6 @@
         "Customers track orders with a random key. The number alone gives no access.",
         "The dashboard uses an HttpOnly cookie and limits password attempts.",
         "Tests run on an in-memory Postgres, with nothing to install."
-      ],
-      "estados": [],
-      "pecas": [
-        {
-          "peca": "marca-carioca-1",
-          "legenda": "Original",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-2",
-          "legenda": "New finish",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-3",
-          "legenda": "Small size",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-4",
-          "legenda": "Light background",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-5",
-          "legenda": "Purple background",
-          "classePeca": ""
-        },
-        {
-          "peca": "marca-carioca-6",
-          "legenda": "Dark background",
-          "classePeca": ""
-        }
       ]
     }
   ],
@@ -1114,5 +1019,7 @@
   "repositoriosPublicos": "public repositories",
   "diasAtivos": "days with contributions",
   "diasSeguidos": "days in a row, the longest streak",
-  "maisUsadas": "most used languages"
+  "maisUsadas": "most used languages",
+  "anterior": "Previous system",
+  "seguinte": "Next system"
 }
