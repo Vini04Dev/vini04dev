@@ -1203,6 +1203,14 @@
         {
           "tecnologia": "WCAG",
           "uso": "Contrast, keyboard and screen readers"
+        },
+        {
+          "tecnologia": "eMAG",
+          "uso": "Accessibility for Brazilian government websites"
+        },
+        {
+          "tecnologia": "ABNT NBR 17225",
+          "uso": "Brazilian web accessibility standard"
         }
       ]
     }

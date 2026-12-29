@@ -1203,6 +1203,14 @@
         {
           "tecnologia": "WCAG",
           "uso": "Contraste, teclado e leitores de tela"
+        },
+        {
+          "tecnologia": "eMAG",
+          "uso": "Acessibilidade em sites do governo brasileiro"
+        },
+        {
+          "tecnologia": "ABNT NBR 17225",
+          "uso": "Norma brasileira de acessibilidade na web"
         }
       ]
     }
