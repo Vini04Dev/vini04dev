@@ -4,6 +4,8 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contribuicoes } from './contribuicoes.mjs';
+import { meses } from './site/js/calendario.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url)), publico = join(raiz, 'publico');
 
@@ -19,14 +21,6 @@ function preencher(trecho, dados, lingua) {
         .replace(/{{(\w+)}}/g, (_, chave) => ler(chave));
 }
 
-// Em qual coluna do calendário cada mês começa
-function meses(dias, idioma) {
-    const nome = new Intl.DateTimeFormat(idioma, { month: 'short', timeZone: 'UTC' });
-    return dias.map((d, i) => ({ d, coluna: Math.floor(i / 7) + 1 }))
-        .filter(({ d, coluna }) => d.dia.endsWith('-01') && coluna < 52)
-        .map(({ d, coluna }) => ({ mes: nome.format(new Date(d.dia)).replace('.', ''), coluna }));
-}
-
 function gerar() {
     cpSync(join(raiz, 'site'), publico, { recursive: true });
     const modelo = readFileSync(join(raiz, 'modelo.html'), 'utf8');
@@ -38,7 +32,8 @@ function gerar() {
             const links = s.links.filter(l => l.url);
             return { ...s, links, espera: links.length ? [] : [textos.embreve] };
         });
-        const pagina = preencher(modelo, { ...textos, ...github, meses: meses(github.dias, textos.idioma) }, lingua);
+        const dataGithub = new Date(github.dias.at(-1).dia).toLocaleDateString(textos.idioma, { timeZone: 'UTC' });
+        const pagina = preencher(modelo, { ...textos, ...github, meses: meses(github.dias, textos.idioma), dataGithub }, lingua);
         const pasta = join(publico, textos.caminho);
         mkdirSync(pasta, { recursive: true });
         writeFileSync(join(pasta, 'index.html'), pagina);
@@ -48,7 +43,10 @@ function gerar() {
 gerar();
 if (process.argv.includes('--servir')) {
     const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
-    createServer((pedido, resposta) => {
+    createServer(async (pedido, resposta) => {
+        if (pedido.url === '/api/github') {
+            try { return resposta.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...await contribuicoes(), em: new Date() })); } catch { return resposta.writeHead(502).end(); }
+        }
         let caminho = normalize(decodeURIComponent(new URL(pedido.url, 'http://local').pathname));
         if (/[\\/]$/.test(caminho)) {
             try { gerar(); } catch (erro) { return resposta.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(erro.message); }

@@ -350,5 +350,7 @@
     }
   ],
   "enviarEmail": "Send an email",
-  "embreve": "Coming soon"
+  "embreve": "Coming soon",
+  "aovivo": "Live from GitHub, updated at",
+  "copiaDe": "GitHub data from"
 }

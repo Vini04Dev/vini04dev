@@ -350,5 +350,7 @@
     }
   ],
   "enviarEmail": "Enviar e-mail",
-  "embreve": "No ar em breve"
+  "embreve": "No ar em breve",
+  "aovivo": "Ao vivo do GitHub, atualizado às",
+  "copiaDe": "Dados do GitHub de"
 }

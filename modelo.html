@@ -22,6 +22,7 @@
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/janelas.js"></script>
 <script type="module" src="/js/trajetoria.js"></script>
+<script type="module" src="/js/github.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -86,7 +87,10 @@
             <span class="poleiro"></span>
         </div>
         <div class="github">
-            <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+            <div>
+                <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+                <p class="atualizado" data-vivo="{{aovivo}}">{{copiaDe}} {{dataGithub}}</p>
+            </div>
             <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
             <div class="calendario" aria-hidden="true"><div>{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}</div><div>{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div></div>
         </div>
