@@ -33,15 +33,12 @@ vec3 cobrir(vec3 c, vec2 p, int i) {
     float quente = .8 + pow(.5 + .5 * sin(p.x * 3.3 + p.y * 5.2 + 1.2 + tempo * .25), 3.);
     vec3 luz = mix(mix(longe, perto, junto), extra, mistura[i]);
     float borda = smoothstep(-pixel, pixel, d);
-    // Riscas que acompanham a curva: fios, faixa de estrada ou raias de pista
+    // Riscas que acompanham a curva: fios ou raias de pista
     float risco = 0.;
     if (l.w > 0.) {
         if (risca < .5) {
             float s = .034, x = abs(fract(d / s) - .5) * s;
             risco = (1. - smoothstep(.0008, .0008 + pixel * 1.4, x)) * step(s * .9, d) * exp(-dentro / .24);
-        } else if (risca < 1.5) {
-            float x = abs(d - .085) - .0085, t = abs(fract(p.x * 4.2 - tempo * .06) - .5) - .29;
-            risco = (1. - smoothstep(0., pixel * 1.6, x)) * (1. - smoothstep(0., pixel * 6.5, t)) * 2.2;
         } else {
             float s = .058, x = abs(fract(d / s) - .5) * s;
             risco = (1. - smoothstep(.0022, .0022 + pixel * 1.5, x)) * step(s * .9, d) * (1. - smoothstep(s * 6.4, s * 6.5, d));
@@ -77,11 +74,11 @@ void main() {
 }`;
 
 const MARCAS = {
-    // Asfalto com a faixa amarela da estrada
+    // Seda preta com luz de farol, sem riscas
     'no-corre': {
-        risca: 1, fundo: [.020, .018, .016], pano: [.028, .026, .024], longe: [.42, .33, .20], perto: [1, .66, .14], extra: [1, 1, 1],
+        risca: 0, fundo: [.020, .018, .016], pano: [.028, .026, .024], longe: [.42, .33, .20], perto: [1, .66, .14], extra: [1, 1, 1],
         forma: [[-.62, -.06, .13, 2.0], [-.40, -.22, .20, 1.6], [-.12, .16, .24, 1.9], [.05, -.10, .12, 2.6], [.11, 0, .115, 1.9]],
-        luzes: [[3.9, .45, .12, 0], [5.0, .8, .13, .8], [1.2, .9, .11, 0], [2.3, .5, .09, 0], [-1.571, .85, .10, 1]],
+        luzes: [[3.9, .45, .12, 0], [5.0, .8, .13, 0], [1.2, .9, .11, 0], [2.3, .5, .09, 0], [-1.571, .85, .10, 0]],
     },
     // Cetim claro, em pregas largas como as pétalas
     casualsoft: {
@@ -91,7 +88,7 @@ const MARCAS = {
     },
     // Azul do município, raias de pista e a fita verde
     sesspsoft: {
-        risca: 2, fundo: [.004, .040, .115], pano: [.006, .075, .210], longe: [.05, .30, .62], perto: [.10, .68, 1], extra: [.30, .85, .06],
+        risca: 1, fundo: [.004, .040, .115], pano: [.006, .075, .210], longe: [.05, .30, .62], perto: [.10, .68, 1], extra: [.30, .85, .06],
         forma: [[-.66, .02, .10, 2.2], [-.36, -.26, .16, 1.5], [-.20, .14, .20, 2.1], [.03, -.12, .14, 2.3], [.11, 0, .115, 1.9]],
         luzes: [[1.9, .5, .12, 0], [4.6, .7, .13, .75], [1.6, .9, .11, 0], [2.6, .7, .08, 0], [-1.571, .85, .10, 0]],
         mistura: [0, 0, 0, .9, 0],
