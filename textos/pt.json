@@ -430,5 +430,133 @@
   "enviarEmail": "Enviar e-mail",
   "embreve": "No ar em breve",
   "aovivo": "Ao vivo do GitHub, atualizado às",
-  "copiaDe": "Dados do GitHub de"
+  "copiaDe": "Dados do GitHub de",
+  "tecnologiasTitulo": "Tecnologias",
+  "tecnologias": [
+    {
+      "area": "Interfaces",
+      "itens": [
+        {
+          "tecnologia": "TypeScript",
+          "uso": "No Corre!"
+        },
+        {
+          "tecnologia": "React",
+          "uso": "No Corre!"
+        },
+        {
+          "tecnologia": "Next.js",
+          "uso": "No Corre!"
+        },
+        {
+          "tecnologia": "JavaScript",
+          "uso": "CasualSoft, SESSPSoft e Zé Store"
+        },
+        {
+          "tecnologia": "Tailwind CSS",
+          "uso": "No Corre!"
+        },
+        {
+          "tecnologia": "three.js",
+          "uso": "Delgado Team"
+        },
+        {
+          "tecnologia": "WebGL",
+          "uso": "O 3D, a seda e o mascote deste site"
+        },
+        {
+          "tecnologia": "Figma",
+          "uso": "Oficina em 2025 e telas de projetos"
+        }
+      ]
+    },
+    {
+      "area": "Back-end e dados",
+      "itens": [
+        {
+          "tecnologia": "Node.js",
+          "uso": "CasualSoft e Carioca Açaí"
+        },
+        {
+          "tecnologia": "Express",
+          "uso": "CasualSoft e Carioca Açaí"
+        },
+        {
+          "tecnologia": "Postgres",
+          "uso": "No Corre!, SESSPSoft e Carioca Açaí"
+        },
+        {
+          "tecnologia": "MySQL",
+          "uso": "CasualSoft"
+        },
+        {
+          "tecnologia": "Supabase",
+          "uso": "No Corre! e SESSPSoft"
+        },
+        {
+          "tecnologia": "Flask",
+          "uso": "Saint Seiya RAG e pesquisa com café"
+        }
+      ]
+    },
+    {
+      "area": "IA e visão computacional",
+      "itens": [
+        {
+          "tecnologia": "Python",
+          "uso": "Pesquisa, Saint Seiya RAG e Flappy Hands"
+        },
+        {
+          "tecnologia": "PyTorch",
+          "uso": "Pesquisa com café e Saint Seiya RAG"
+        },
+        {
+          "tecnologia": "YOLOv8",
+          "uso": "Detecção de frutos de café"
+        },
+        {
+          "tecnologia": "SAM",
+          "uso": "Segmentação de frutos de café"
+        },
+        {
+          "tecnologia": "ResNet50",
+          "uso": "Classificação de folhas e frutos de café"
+        },
+        {
+          "tecnologia": "OpenCV",
+          "uso": "Imagens da pesquisa com café"
+        },
+        {
+          "tecnologia": "MediaPipe",
+          "uso": "Flappy Hands"
+        },
+        {
+          "tecnologia": "RAG",
+          "uso": "Saint Seiya RAG"
+        }
+      ]
+    },
+    {
+      "area": "Nuvem e ferramentas",
+      "itens": [
+        {
+          "tecnologia": "AWS",
+          "uso": "Certificação em Cloud Architecting"
+        },
+        {
+          "tecnologia": "Cloudflare",
+          "uso": "API do SESSPSoft"
+        },
+        {
+          "tecnologia": "Git",
+          "uso": "Todos os projetos"
+        },
+        {
+          "tecnologia": "GitHub",
+          "uso": "Código e revisão por pull request"
+        }
+      ]
+    }
+  ],
+  "contribuicoesNoDia": "contribuições em"
 }
