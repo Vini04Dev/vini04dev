@@ -5,7 +5,7 @@ import { alturaDoSite } from './profundidade.js';
 import { chegar } from './salto.js';
 
 const raiz = document.documentElement;
-const trechos = [...document.querySelectorAll('.topo, .palco > article, .janelas > article, .github, .area, .artigo, .trajetoria li, .saberes, .contato')];
+const trechos = [...document.querySelectorAll('.topo, .palco > article, .janelas > article, .por-dentro, .github, .area, .artigo, .trajetoria li, .saberes, .contato')];
 const forma = () => [innerWidth, innerHeight, raiz.scrollHeight, raiz.classList.contains('viva')].join();
 
 function anotar() {

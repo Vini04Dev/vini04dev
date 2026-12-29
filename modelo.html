@@ -36,6 +36,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 <script type="module" src="/js/botoes.js"></script>
 <script type="module" src="/js/cena.js"></script>
 <script type="module" src="/js/profundidade.js"></script>
+<script type="module" src="/js/carrossel.js"></script>
+<script type="module" src="/js/detalhe.js"></script>
 <script type="module" src="/js/tecnologias.js"></script>
 <script type="module" src="/js/github.js"></script>
 <script type="module" src="/js/relevo.js"></script>
@@ -111,6 +113,22 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     <p class="espera">{{item}}</p>{{/espera}}
                 </div>
             </article>{{/sites}}
+        </div>
+        <div class="por-dentro" role="group" aria-roledescription="{{carrossel}}" aria-label="{{porDentroTitulo}}">
+            <h3>{{porDentroTitulo}}<span class="poleiro"></span></h3>
+            <div class="anel">
+                <canvas aria-hidden="true"></canvas>{{#porDentro}}
+                <button type="button" class="placa" data-id="{{id}}" aria-label="{{verPorDentro}}: {{nome}}"><img src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" draggable="false"></button>{{/porDentro}}
+            </div>
+            <div class="legendas" aria-live="polite">{{#porDentro}}
+                <div class="legenda">
+                    <p>{{situacao}}</p>
+                    <h4>{{nome}}</h4>
+                    <p>{{frase}}</p>
+                    <a class="botao cheio" href="#{{id}}">{{verPorDentro}}</a>
+                </div>{{/porDentro}}
+            </div>
+            <p class="arraste">{{arraste}}</p>
         </div>
         <div class="github">
             <div>
@@ -205,6 +223,45 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <p class="aviso" role="status"></p>
     <!-- O mascote pula para o lugar do V e completa a marca -->
     <div class="assinatura" aria-hidden="true"><span class="poleiro"></span>ini04dev</div>
-</footer>
+</footer>{{#porDentro}}
+<dialog class="detalhe" id="{{id}}" aria-labelledby="{{id}}-nome">
+    <div class="ficha">
+        <button type="button" class="fechar" aria-label="{{fecharDetalhe}}"></button>
+        <div class="capa">
+            <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <img class="letreiro" src="/img/sistemas/letreiro-{{id}}.webp" alt="" loading="lazy">
+            <img class="icone" src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" loading="lazy">
+        </div>
+        <div class="resumo">
+            <div>
+                <p class="situacao">{{situacao}}</p>
+                <h2 id="{{id}}-nome" tabindex="-1">{{nome}}</h2>
+                <p>{{descricao}}</p>
+                <h3>{{minhaParte}}</h3>
+                <p>{{papel}}</p>
+                <ul class="pilha">{{#pilha}}<li>{{item}}</li>{{/pilha}}</ul>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </div>
+            <div class="janela {{janela}}">
+                <div class="abas" role="tablist" aria-label="{{telasRotulo}}">{{#telasDele}}<button type="button" role="tab" aria-controls="{{id}}-visor">{{tela}}</button>{{/telasDele}}</div>
+                <div class="visor" id="{{id}}-visor" role="tabpanel" tabindex="0">{{#telasDele}}<img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" loading="lazy">{{/telasDele}}</div>
+                <p class="dica">{{roleJanela}}</p>
+            </div>
+        </div>
+        <section>
+            <div class="titulo"><h3>{{arquiteturaTitulo}}</h3><p>{{resumo}}</p></div>
+            <div class="mapa" data-ligacoes="{{ligacoes}}">
+                <svg aria-hidden="true"></svg>{{#colunas}}
+                <div>{{#nos}}<div class="no {{tipo}}" data-no="{{no}}"><b>{{rotuloNo}}</b>{{nota}}</div>{{/nos}}</div>{{/colunas}}
+            </div>
+            <ul class="tipos">{{#legendaMapa}}<li class="{{tipo}}">{{rotuloTipo}}</li>{{/legendaMapa}}</ul>
+        </section>
+        <section>
+            <h3>{{decisoesTitulo}}</h3>
+            <ul class="decisoes">{{#decisoes}}<li>{{item}}</li>{{/decisoes}}</ul>
+        </section>
+        <a class="botao proximo" href="#{{proximoId}}">{{proximo}} {{proximoNome}}</a>
+    </div>
+</dialog>{{/porDentro}}
 </body>
 </html>

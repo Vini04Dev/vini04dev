@@ -398,6 +398,452 @@
       "alt": "Partida do jogo, com o pássaro entre os canos"
     }
   ],
+  "porDentroTitulo": "Por dentro dos sistemas",
+  "carrossel": "Carrossel dos sistemas",
+  "arraste": "Arraste ou toque em um ícone",
+  "verPorDentro": "Ver por dentro",
+  "fecharDetalhe": "Fechar",
+  "minhaParte": "Minha parte",
+  "arquiteturaTitulo": "Arquitetura",
+  "decisoesTitulo": "Decisões de engenharia",
+  "roleJanela": "Role dentro da tela para ver tudo",
+  "telasRotulo": "Telas do sistema",
+  "proximo": "Próximo:",
+  "legendaMapa": [
+    {
+      "tipo": "interface",
+      "rotuloTipo": "interface"
+    },
+    {
+      "tipo": "servico",
+      "rotuloTipo": "serviço"
+    },
+    {
+      "tipo": "dados",
+      "rotuloTipo": "dados"
+    },
+    {
+      "tipo": "externo",
+      "rotuloTipo": "externo"
+    }
+  ],
+  "porDentro": [
+    {
+      "id": "no-corre",
+      "nome": "No Corre!",
+      "janela": "telefone",
+      "pilha": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Supabase"
+      ],
+      "ligacoes": "app>next:HTTPS; app>api:supabase-js; next>auth; next>banco; api>banco; api>fotos",
+      "situacao": "Versão beta, com mais de 20 usuários",
+      "frase": "Controle financeiro para quem trabalha de moto.",
+      "descricao": "O entregador lança corridas, gastos e contas em poucos toques e vê o saldo do dia, da semana e do mês. Também acompanha metas, carteiras e a manutenção da moto. Instala direto pelo navegador.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Início",
+          "altTela": "Início, com saldo da semana, recebidos e despesas"
+        },
+        {
+          "numero": 2,
+          "tela": "Receita",
+          "altTela": "Lançamento de uma receita"
+        },
+        {
+          "numero": 3,
+          "tela": "Relatórios",
+          "altTela": "Relatórios de ganhos, gastos e horários"
+        },
+        {
+          "numero": 4,
+          "tela": "Carteiras",
+          "altTela": "Carteiras, com saldo e movimentos"
+        },
+        {
+          "numero": 5,
+          "tela": "Moto",
+          "altTela": "Saúde da moto, com peças em dia e vencidas"
+        }
+      ],
+      "resumo": "Next.js e Supabase, com o acesso decidido no banco",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "app",
+              "rotuloNo": "PWA no celular",
+              "nota": "React e TanStack Query",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "next",
+              "rotuloNo": "Next.js",
+              "nota": "Páginas e sessão, na Vercel",
+              "tipo": "servico"
+            },
+            {
+              "no": "api",
+              "rotuloNo": "API do Supabase",
+              "nota": "Leitura e escrita de dados",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "auth",
+              "rotuloNo": "Supabase Auth",
+              "nota": "Contas e login",
+              "tipo": "dados"
+            },
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "RLS, constraints e triggers",
+              "tipo": "dados"
+            },
+            {
+              "no": "fotos",
+              "rotuloNo": "Storage",
+              "nota": "Fotos com link temporário",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "O dono de cada registro vem da sessão. O banco recusa qualquer outro valor que o navegador envie.",
+        "O total de cada receita é calculado pelo Postgres, em numeric, e nunca diverge de quantidade vezes valor.",
+        "Ligar um registro ao cliente de outra conta é impossível: a chave estrangeira inclui o dono.",
+        "Sem cache offline, para a pessoa nunca decidir com um saldo desatualizado.",
+        "O limite de pagamento de uma conta fica num trigger com trava e vale até para dois lançamentos simultâneos.",
+        "Um teste em SQL tenta burlar as regras de acesso e desfaz tudo no final."
+      ]
+    },
+    {
+      "id": "casualsoft",
+      "nome": "CasualSoft",
+      "janela": "",
+      "pilha": [
+        "Node.js",
+        "MySQL",
+        "JavaScript",
+        "Nginx",
+        "Chart.js"
+      ],
+      "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
+      "situacao": "Desde 2025",
+      "frase": "Produção e estoque de uma fábrica de sapatos.",
+      "descricao": "Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. O sistema também cuida de materiais, estoque, etiquetas com código de barras, plano diário e relatórios.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Painel",
+          "altTela": "Painel de estoque, com gráficos"
+        },
+        {
+          "numero": 2,
+          "tela": "Plano diário",
+          "altTela": "Plano diário de pedidos e fichas"
+        },
+        {
+          "numero": 3,
+          "tela": "Fichas",
+          "altTela": "Lista de fichas de produção"
+        },
+        {
+          "numero": 4,
+          "tela": "Mover ficha",
+          "altTela": "Movimentação de fichas entre setores"
+        },
+        {
+          "numero": 5,
+          "tela": "Ficha",
+          "altTela": "Ficha de produção pronta para imprimir"
+        }
+      ],
+      "resumo": "API própria em camadas, num servidor local",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "telas",
+              "rotuloNo": "Telas da fábrica",
+              "nota": "HTML, CSS e JavaScript",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "nginx",
+              "rotuloNo": "Nginx",
+              "nota": "Páginas e entrada da API",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "api",
+              "rotuloNo": "API em Node.js",
+              "nota": "Rotas, controladores e repositórios",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "banco",
+              "rotuloNo": "MySQL",
+              "nota": "Pedidos, fichas e estoque",
+              "tipo": "dados"
+            },
+            {
+              "no": "imagens",
+              "rotuloNo": "Disco local",
+              "nota": "Fotos dos produtos",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "Rotas, controladores e repositórios separados: todo o SQL fica em um só lugar.",
+        "Cada passagem de setor é gravada com data e hora, e a ficha guarda o próprio histórico.",
+        "O código de barras da etiqueta é gerado no navegador, pronto para imprimir.",
+        "Toda entrada e saída de estoque deixa registro."
+      ]
+    },
+    {
+      "id": "sesspsoft",
+      "nome": "SESSPSoft",
+      "janela": "",
+      "pilha": [
+        "JavaScript",
+        "Cloudflare Functions",
+        "Supabase",
+        "pdf-lib",
+        "GitHub Actions"
+      ],
+      "ligacoes": "portal>api:REST; secretaria>api; prazos>api; api>auth; api>banco; api>arquivos; api>fora",
+      "situacao": "Para a Secretaria de Esportes",
+      "frase": "Auxílio financeiro para atletas do município.",
+      "descricao": "O atleta pede o auxílio, envia os documentos e presta contas pelo celular. A Secretaria analisa, pede correções, libera a verba e acompanha o orçamento do ano. Cada processo guarda a própria linha do tempo.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Atleta",
+          "altTela": "Início do atleta"
+        },
+        {
+          "numero": 2,
+          "tela": "Pedido",
+          "altTela": "Dados da competição no pedido de auxílio"
+        },
+        {
+          "numero": 3,
+          "tela": "Secretaria",
+          "altTela": "Painel da Secretaria, com a verba do ano"
+        },
+        {
+          "numero": 4,
+          "tela": "Análise",
+          "altTela": "Análise de uma solicitação"
+        },
+        {
+          "numero": 5,
+          "tela": "Contas",
+          "altTela": "Análise da prestação de contas"
+        }
+      ],
+      "resumo": "Monólito modular serverless",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "portal",
+              "rotuloNo": "Portal do atleta",
+              "nota": "Celular e computador",
+              "tipo": "interface"
+            },
+            {
+              "no": "secretaria",
+              "rotuloNo": "Área da Secretaria",
+              "nota": "Análise e verba",
+              "tipo": "interface"
+            },
+            {
+              "no": "prazos",
+              "rotuloNo": "Rotina diária",
+              "nota": "Cron da Cloudflare",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "api",
+              "rotuloNo": "API",
+              "nota": "Cloudflare Functions, em serviços",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "auth",
+              "rotuloNo": "Supabase Auth",
+              "nota": "Sessão e duas etapas",
+              "tipo": "dados"
+            },
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "RLS, triggers e auditoria",
+              "tipo": "dados"
+            },
+            {
+              "no": "arquivos",
+              "rotuloNo": "Storage",
+              "nota": "Documentos do pedido",
+              "tipo": "dados"
+            },
+            {
+              "no": "fora",
+              "rotuloNo": "CEP e Turnstile",
+              "nota": "Endereço e bloqueio de robôs",
+              "tipo": "externo"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "A situação do pedido só avança por caminhos permitidos, e quem garante isso é o banco.",
+        "A Secretaria só altera um processo depois da verificação em duas etapas.",
+        "O tipo de cada arquivo é conferido pelos primeiros bytes, não pela extensão.",
+        "Toda mudança no banco é uma migration revisada, testada num Postgres local a cada pull request.",
+        "Uma rotina diária confere os prazos.",
+        "Os formulários oficiais saem preenchidos, e o processo vira um PDF único."
+      ]
+    },
+    {
+      "id": "carioca-acai",
+      "nome": "Carioca Açaí",
+      "janela": "",
+      "pilha": [
+        "Node.js",
+        "Express",
+        "Postgres",
+        "JavaScript",
+        "OpenAPI"
+      ],
+      "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
+      "situacao": "Código público no GitHub",
+      "frase": "Loja online e painel de pedidos de uma açaiteria.",
+      "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido com aviso sonoro, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
+      "telasDele": [
+        {
+          "numero": 1,
+          "tela": "Site",
+          "altTela": "Página inicial, com as montanhas do Rio"
+        },
+        {
+          "numero": 2,
+          "tela": "Cardápio",
+          "altTela": "Cardápio com os produtos"
+        },
+        {
+          "numero": 3,
+          "tela": "Montar",
+          "altTela": "Montagem do açaí, com tamanho e acompanhamentos"
+        },
+        {
+          "numero": 4,
+          "tela": "Pedidos",
+          "altTela": "Pedidos em colunas, no painel do dono"
+        },
+        {
+          "numero": 5,
+          "tela": "Vendas",
+          "altTela": "Vendas por dia e por horário"
+        }
+      ],
+      "resumo": "Uma API e um só módulo de regras",
+      "colunas": [
+        {
+          "nos": [
+            {
+              "no": "site",
+              "rotuloNo": "Site",
+              "nota": "Canvas e CSS",
+              "tipo": "interface"
+            },
+            {
+              "no": "cardapio",
+              "rotuloNo": "Cardápio",
+              "nota": "Pedido e andamento",
+              "tipo": "interface"
+            },
+            {
+              "no": "painel",
+              "rotuloNo": "Painel do dono",
+              "nota": "Pedidos e vendas",
+              "tipo": "interface"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "regras",
+              "rotuloNo": "Regras",
+              "nota": "Preço, horário e validação",
+              "tipo": "servico"
+            },
+            {
+              "no": "api",
+              "rotuloNo": "API em Express",
+              "nota": "Sessão e OpenAPI",
+              "tipo": "servico"
+            }
+          ]
+        },
+        {
+          "nos": [
+            {
+              "no": "banco",
+              "rotuloNo": "Postgres",
+              "nota": "Valores em centavos",
+              "tipo": "dados"
+            }
+          ]
+        }
+      ],
+      "decisoes": [
+        "O preço é sempre calculado no servidor. O valor enviado pelo navegador é ignorado.",
+        "Preço, horário e validação ficam em um único módulo, usado pelas telas e pela API.",
+        "O cliente acompanha o pedido por uma chave aleatória. Só o número não dá acesso.",
+        "O painel usa cookie HttpOnly e limita as tentativas de senha.",
+        "Os testes rodam num Postgres em memória, sem instalar nada."
+      ]
+    }
+  ],
   "contribuicoes": "contribuições no último ano",
   "verGithub": "Ver meu GitHub",
   "certificadosTitulo": "Certificações",
