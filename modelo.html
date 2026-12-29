@@ -244,7 +244,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             <div class="janela {{janela}}">
                 <div class="visor" role="region" aria-label="{{telasRotulo}}" tabindex="0">{{#landing}}
                     <div class="filme" data-filme="/video/landing-{{id}}"><video muted playsinline preload="none" poster="/img/sistemas/landing-{{id}}.webp" aria-label="{{altLanding}}"></video></div>{{/landing}}{{#telasDele}}
-                    <figure><figcaption>{{tela}}</figcaption><img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" width="{{larguraTela}}" height="{{alturaTela}}" loading="lazy"></figure>{{/telasDele}}
+                    <figure class="{{corte}}"><figcaption>{{tela}}</figcaption><img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" width="{{larguraTela}}" height="{{alturaTela}}" loading="lazy"></figure>{{/telasDele}}
                 </div>
                 <p class="dica">{{roleJanela}}</p>
             </div>

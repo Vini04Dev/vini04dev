@@ -540,98 +540,112 @@
           "tela": "Dashboard",
           "altTela": "Stock dashboard, with charts",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 2,
           "tela": "Daily plan",
           "altTela": "Daily plan of orders and sheets",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 3,
           "tela": "Orders",
           "altTela": "List of orders",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 4,
           "tela": "New order",
           "altTela": "Creating an order with four sheets",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 5,
           "tela": "Sheets",
           "altTela": "List of production sheets",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 6,
           "tela": "Move sheet",
           "altTela": "Moving sheets between departments",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 7,
           "tela": "Production sheet",
           "altTela": "Production sheet ready to print",
-          "larguraTela": 1200,
-          "alturaTela": 1110
+          "larguraTela": 1000,
+          "alturaTela": 1414,
+          "corte": "impresso"
         },
         {
           "numero": 8,
           "tela": "Products",
           "altTela": "List of products",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 9,
           "tela": "Product details",
           "altTela": "Product details, with the materials used",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 10,
           "tela": "Stock",
           "altTela": "Stock by product, size and location",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 11,
           "tela": "Stock movements",
           "altTela": "Stock entries and exits",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 12,
           "tela": "Label",
           "altTela": "Label with barcode",
-          "larguraTela": 1200,
-          "alturaTela": 786
+          "larguraTela": 900,
+          "alturaTela": 590,
+          "corte": "etiqueta"
         },
         {
           "numero": 13,
           "tela": "Shipping",
           "altTela": "Shipping report",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 14,
           "tela": "Reports",
           "altTela": "Orders report",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         }
       ],
       "resumo": "A custom layered API, on a local server",
@@ -713,84 +727,96 @@
           "tela": "Portal entrance",
           "altTela": "Portal entrance page",
           "larguraTela": 1200,
-          "alturaTela": 812
+          "alturaTela": 812,
+          "corte": ""
         },
         {
           "numero": 2,
           "tela": "Athlete home",
           "altTela": "Athlete home",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 3,
           "tela": "Grant request",
           "altTela": "Competition details in the grant request",
           "larguraTela": 1200,
-          "alturaTela": 1500
+          "alturaTela": 1500,
+          "corte": ""
         },
         {
           "numero": 4,
           "tela": "Documents",
           "altTela": "Sending documents",
           "larguraTela": 1200,
-          "alturaTela": 1478
+          "alturaTela": 1478,
+          "corte": ""
         },
         {
           "numero": 5,
           "tela": "Cases",
           "altTela": "Current cases and pending items",
           "larguraTela": 1200,
-          "alturaTela": 1188
+          "alturaTela": 1188,
+          "corte": ""
         },
         {
           "numero": 6,
           "tela": "Expense report",
           "altTela": "Athlete expense report",
           "larguraTela": 1200,
-          "alturaTela": 1500
+          "alturaTela": 1500,
+          "corte": ""
         },
         {
           "numero": 7,
           "tela": "Department dashboard",
           "altTela": "Department dashboard, with the yearly budget",
           "larguraTela": 1200,
-          "alturaTela": 1241
+          "alturaTela": 1241,
+          "corte": ""
         },
         {
           "numero": 8,
           "tela": "Requests",
           "altTela": "Request queue",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 9,
           "tela": "Request review",
           "altTela": "Reviewing a request",
           "larguraTela": 1200,
-          "alturaTela": 1500
+          "alturaTela": 1500,
+          "corte": ""
         },
         {
           "numero": 10,
           "tela": "Expense reports",
           "altTela": "List of expense reports",
           "larguraTela": 1200,
-          "alturaTela": 750
+          "alturaTela": 750,
+          "corte": ""
         },
         {
           "numero": 11,
           "tela": "Expense review",
           "altTela": "Reviewing an expense report",
           "larguraTela": 1200,
-          "alturaTela": 1308
+          "alturaTela": 1308,
+          "corte": ""
         },
         {
           "numero": 12,
           "tela": "Settings",
           "altTela": "Budget, amounts table and holidays",
           "larguraTela": 1200,
-          "alturaTela": 1500
+          "alturaTela": 1500,
+          "corte": ""
         }
       ],
       "resumo": "Serverless modular monolith",
