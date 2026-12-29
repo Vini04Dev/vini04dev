@@ -2,6 +2,7 @@
 // se junta ou recua, e o CSS decide o que fazer com esse número de 0 a 1
 import { calmo } from './calmo.js';
 import { suave } from './malhas.js';
+import { criarMiniatura } from './miniaturas.js';
 
 const raiz = document.documentElement;
 const cartas = [...document.querySelectorAll('.janelas article')], baralho = document.querySelector('.janelas'), rodape = document.querySelector('footer');
@@ -48,7 +49,8 @@ function mover(y) {
     cartas.forEach((c, i) => {
         por(c, '--v', suave((y + alto - c.inicio) / Math.max(1, alto - (c.inicio - c.preso)), 0, 1));
         const proxima = cartas[i + 1];
-        c.passeio = Math.max(0, Math.min(1, (y - c.preso + alto * .12) / (proxima ? proxima.inicio - alto * .8 - c.preso + alto * .12 : alto * .8)));
+        const passeio = Math.max(0, Math.min(1, (y - c.preso + alto * .12) / (proxima ? proxima.inicio - alto * .8 - c.preso + alto * .12 : alto * .8)));
+        if (c.passeio !== passeio) c.mostrar(c.passeio = passeio);
         por(c, '--r', proxima ? suave(y, proxima.inicio - alto, proxima.preso) : 0);
     });
     // A primeira não sobe: fica no meio da tela e cresce, vindo de longe
@@ -73,6 +75,7 @@ function acordar() {
 }
 
 if (!calmo) {
+    for (const c of cartas) c.mostrar = criarMiniatura(c);
     raiz.classList.add('funda');
     const chegar = (seletor, de, ate, classe) => { for (const el of document.querySelectorAll(seletor)) partes.push({ el, de, ate, classe }); };
     chegar('.secao:not(#projetos) > h2', .02, .42, 'vindo');
