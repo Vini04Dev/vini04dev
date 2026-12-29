@@ -297,7 +297,27 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .fechar::after { rotate: -45deg; }
 /* Com espaço ao lado, o botão sai de cima do conteúdo */
 @media (min-width: 1400px) { .fechar { margin: .4rem -4.2rem -3.6rem 0; } }
-.capa { display: block; width: 100%; height: auto; aspect-ratio: 3.05; object-fit: cover; border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
+.capa { position: relative; display: grid; grid-template-columns: 46% 17.5%; align-items: center; justify-content: space-between; overflow: hidden; isolation: isolate; aspect-ratio: 3; padding: 0 7% 5.5% 6%; background: var(--base); border-radius: clamp(1.1rem, 2.4vw, 2.1rem); }
+.capa img { display: block; width: 100%; height: auto; }
+#carioca-acai .letreiro { width: 80%; }
+/* Cada faixa vai da própria onda até o pé da capa, por cima da anterior */
+.ondas { position: absolute; z-index: -1; inset: 58% 0 0; }
+.ondas i { position: absolute; inset: calc(var(--n) * 15%) auto 0 0; width: calc(100% + 24rem); background: var(--listra); -webkit-mask: var(--onda) 0 0 / 12rem 24rem repeat-x; mask: var(--onda) 0 0 / 12rem 24rem repeat-x; animation: onda 11s calc(var(--n) * -.42s) linear infinite; }
+.ondas i:nth-child(even) { background: var(--base); }
+.ondas i:nth-child(1) { --n: 0; }
+.ondas i:nth-child(2) { --n: 1; }
+.ondas i:nth-child(3) { --n: 2; }
+.ondas i:nth-child(4) { --n: 3; }
+.ondas i:nth-child(5) { --n: 4; }
+.ondas i:nth-child(6) { --n: 5; }
+.ondas { --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 480' preserveAspectRatio='none'%3E%3Cpath d='M-1 34C44 34 76 2 120 2S196 34 241 34V480H-1Z'/%3E%3C/svg%3E"); }
+@keyframes onda-menor { to { transform: translateX(-8rem); } }
+@keyframes onda { to { transform: translateX(-12rem); } }
+.calmo .ondas i { animation: none; }
+#no-corre { --base: #ffc338; --listra: #0d0d0f; }
+#casualsoft { --base: #ecdff1; --listra: #a34fb6; }
+#sesspsoft { --base: #0450a0; --listra: #00a6e6; }
+#carioca-acai { --base: #990099; --listra: #fff; }
 .resumo { display: grid; grid-template-columns: 1fr 1.25fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); }
 .resumo, .ficha section { padding: clamp(1.8rem, 3.4vw, 3.2rem) clamp(.8rem, 3vw, 2.6rem) 0; }
 .resumo h2 { margin-block: .2rem 1.1rem; font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
@@ -348,7 +368,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (max-width: 860px) {
     .detalhe { padding: 0; }
     .ficha { padding-bottom: 1.5rem; border-radius: 0; }
-    .capa { height: 11.5rem; aspect-ratio: auto; object-position: 4% 50%; }
+    .capa { grid-template-columns: 52% 20%; height: 12rem; aspect-ratio: auto; padding: 0 22% 2.4rem 6%; }
+    .ondas i { width: calc(100% + 16rem); -webkit-mask-size: 8rem 16rem; mask-size: 8rem 16rem; animation-name: onda-menor; }
     .resumo, .decisoes { grid-template-columns: minmax(0, 1fr); }
     .abas { margin-inline: 0; }
     .telefone .abas { margin-inline: auto; }
