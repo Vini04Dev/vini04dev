@@ -2,8 +2,7 @@ import { mascote } from './companheiro.js';
 
 // O mascote comemora quando alguém copia o e-mail
 const botao = document.querySelector('.copiar'), email = document.querySelector('.email');
-const rotulo = botao.textContent;
-let volta;
+let rotulo = '', volta;
 
 botao.addEventListener('click', async () => {
     try {
@@ -13,8 +12,10 @@ botao.addEventListener('click', async () => {
         getSelection().selectAllChildren(email);
         return;
     }
+    if (!rotulo) rotulo = botao.textContent;
     botao.textContent = botao.dataset.copiado;
     mascote?.cutucar();
     clearTimeout(volta);
-    volta = setTimeout(() => { botao.textContent = rotulo; }, 2200);
+    volta = setTimeout(() => { botao.textContent = rotulo; rotulo = ''; }, 2200);
 });
+addEventListener('idioma', () => { clearTimeout(volta); rotulo = ''; });

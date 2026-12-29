@@ -34,6 +34,9 @@ a { color: inherit; text-decoration: none; }
     .ajustes { right: 1rem; }
 }
 
+/* Troca de idioma: um texto se desfaz no outro */
+::view-transition-group(root) { animation-duration: .32s; }
+
 /* Abertura: cobre tudo até a página carregar */
 .abertura { position: fixed; z-index: 30; inset: 0; display: none; overflow: hidden; background: var(--fundo); transition: background .6s; }
 .abrindo .abertura, .chegando:not(.na-barra) .abertura { display: block; }
