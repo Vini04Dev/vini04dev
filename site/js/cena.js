@@ -1,6 +1,6 @@
 // A rolagem passa as placas dos sistemas, uma de cada vez
 const cena = document.querySelector('.cena'), palco = cena.querySelector('.palco'), itens = [...palco.querySelectorAll('article')];
-const cabe = matchMedia('(min-height: 34rem) and (prefers-reduced-motion: no-preference)');
+const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem) and (prefers-reduced-motion: no-preference), (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
 const n = itens.length, passos = document.createElement('div');
 let frente = 0;
 
