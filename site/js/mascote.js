@@ -233,6 +233,7 @@ export function criarMascote(canvas, { grao = 1, atento = true, olhar = [0, 0] }
             if (humor === 'dormindo') { espiarAte = agora + 2.4; return; }
             atual.impulso += .9; piscadelaAte = agora + .75;
         },
+        pousar() { atual.impulso += 1.7; },
         cutucar() { atual.impulso += 2.6; felizAte = (performance.now() - inicio) / 1000 + 1.1; },
     };
     canvas.addEventListener('click', mascote.cutucar);

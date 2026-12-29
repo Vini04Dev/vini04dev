@@ -1,6 +1,6 @@
 // Marca na barra a seção que está no meio da tela
-const nav = document.querySelector('.barra nav'), marcador = nav.querySelector('.marcador');
-const links = new Map([...nav.querySelectorAll('a')].map(a => [document.querySelector(a.hash), a]));
+const nav = document.querySelector('.barra'), marcador = nav.querySelector('.marcador');
+const links = new Map([...nav.querySelectorAll('a:not(.inicio)')].map(a => [document.querySelector(a.hash), a]));
 let atual = null;
 
 function marcar(link) {

@@ -19,17 +19,22 @@
 <script type="module" src="/js/navegacao.js"></script>
 <script type="module" src="/js/tema.js"></script>
 <script type="module" src="/js/botoes.js"></script>
+<script type="module" src="/js/cena.js"></script>
+<script type="module" src="/js/janelas.js"></script>
+<script type="module" src="/js/trajetoria.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
-<header class="barra">
-    <a class="marca" href="{{caminho}}"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
-    <nav aria-label="{{navegacao}}">
+<header>
+    <nav class="barra" aria-label="{{navegacao}}">
         <span class="marcador"></span>{{#secoes}}
-        <a href="#{{id}}">{{secao}}</a>{{/secoes}}
+        <a href="#{{id}}" class="vai-{{id}}">{{secao}}</a>{{/secoes}}
+        <a class="inicio" href="#conteudo" aria-label="{{inicio}}"><img src="/img/icone.png" alt="" width="44" height="34"></a>
     </nav>
-    <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
-    <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
+    <div class="ajustes">
+        <a class="idioma" href="{{outroCaminho}}" hreflang="{{outroIdioma}}" lang="{{outroIdioma}}" aria-label="{{outroNome}}">{{outraSigla}}</a>
+        <button class="tema" type="button" aria-label="{{temaClaro}}"><span></span></button>
+    </div>
 </header>
 <main id="conteudo">
     <section class="topo">
@@ -48,82 +53,105 @@
                 <a class="botao" href="#projetos">{{verProjetos}}</a>
             </div>
         </div>
-        <canvas class="mascote" role="img" aria-label="{{mascote}}"></canvas>
+        <div class="poleiro vaga"><canvas class="mascote" role="img" aria-label="{{mascote}}"></canvas></div>
     </section>
 
     <section class="secao" id="projetos">
         <h2>{{projetosTitulo}}</h2>
-        <div class="projetos">{{#projetos}}
+        <div class="cena">
+            <div class="palco">
+                <h3>{{sistemasTitulo}}</h3>{{#sistemas}}
+                <article>
+                    <div class="dizer">
+                        <h4>{{nome}}</h4>
+                        <p>{{texto}}</p>
+                        <p class="tecnicas">{{papel}}<br>{{tecnicas}}</p>
+                        <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+                    </div>
+                    <div class="placa"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></div>
+                </article>{{/sistemas}}
+                <span class="poleiro"></span>
+            </div>
+        </div>
+        <h3 class="janelas-titulo">{{sitesTitulo}}</h3>
+        <div class="janelas">{{#sites}}
             <article>
-                <h3>{{nome}}</h3>
-                <div>
-                    <p>{{texto}}</p>
-                    <p class="tecnicas">{{tecnicas}}</p>
-                </div>
-                <div class="acoes"><span>{{nota}}</span>{{#links}}<a href="{{url}}">{{rotulo}}</a>{{/links}}</div>
-            </article>{{/projetos}}
+                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></picture>
+                <h4>{{nome}}</h4>
+                <p>{{texto}}</p>
+                <p class="tecnicas">{{tecnicas}}</p>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </article>{{/sites}}
+            <span class="poleiro"></span>
+        </div>
+        <div class="github">
+            <h3><strong>{{total}}</strong> {{contribuicoes}}</h3>
+            <a class="botao" href="https://github.com/Vini04Dev">{{verGithub}}</a>
+            <div class="calendario" aria-hidden="true"><div>{{#meses}}<b style="grid-column: {{coluna}}">{{mes}}</b>{{/meses}}</div><div>{{#dias}}<i class="n{{nivel}}" title="{{dia}}: {{vezes}}"></i>{{/dias}}</div></div>
         </div>
     </section>
 
     <section class="secao" id="pesquisa">
-        <h2>{{pesquisaTitulo}}</h2>
-        <article class="artigo">
-            <p>{{artigoRotulo}}</p>
-            <h3 lang="en">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</h3>
-            <p>{{artigoResumo}}</p>
-            <div class="acoes"><a href="https://doi.org/10.5753/sbqs.2026.32737">{{artigoLink}}</a></div>
-        </article>
-        <div class="pesquisas">{{#pesquisas}}
-            <article>
-                <h3>{{nome}}</h3>
+        <h2>{{pesquisaTitulo}}<span class="poleiro"></span></h2>
+        <div class="artigos">{{#artigos}}
+            <article class="artigo">
+                <p>{{onde}}</p>
+                <h3 lang="en">{{nome}}</h3>
                 <p>{{texto}}</p>
-                <p class="tecnicas">{{nota}}</p>
-            </article>{{/pesquisas}}
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </article>{{/artigos}}
         </div>
     </section>
 
     <section class="secao" id="trajetoria">
-        <h2>{{trajetoriaTitulo}}</h2>
+        <h2>{{trajetoriaTitulo}}<span class="poleiro"></span></h2>
+        <div class="anos" aria-hidden="true">{{#anos}}<span>{{item}}</span>{{/anos}}</div>
         <ol class="trajetoria">{{#trajetoria}}
-            <li>
-                <span>{{quando}}</span>
+            <li class="{{agora}}" style="--inicio: {{inicio}}; --anos: {{anos}}">
                 <div>
                     <h3>{{nome}}</h3>
                     <p>{{texto}}</p>
                 </div>
+                <div class="trilho"><span>{{quando}}</span></div>
             </li>{{/trajetoria}}
         </ol>
+        <div class="saberes">
+            <div>
+                <h3>{{certificadosTitulo}}</h3>
+                <ul>{{#certificados}}
+                    <li><h4>{{nome}}</h4><p>{{texto}}</p></li>{{/certificados}}
+                </ul>
+            </div>
+            <div>
+                <h3>{{idiomasTitulo}}<span class="poleiro"></span></h3>
+                <dl>{{#idiomas}}
+                    <div><dt>{{lingua}}</dt><dd>{{nivelLingua}}</dd></div>{{/idiomas}}
+                </dl>
+            </div>
+        </div>
     </section>
 
     <section class="secao contato" id="contato">
-        <canvas class="visita" aria-hidden="true"></canvas>
+        <span class="poleiro"></span>
         <h2>{{contatoTitulo}}</h2>
         <p>{{contatoTexto}}</p>
-        <div class="email">
-            <a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a>
-            <button class="botao cheio" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
+        <p class="email">vini0102033@gmail.com</p>
+        <div class="links">
+            <a class="botao cheio" href="mailto:vini0102033@gmail.com">{{enviarEmail}}</a>
+            <button class="botao copiar" type="button" data-copiado="{{copiado}}">{{copiar}}</button>
         </div>
-        <ul class="conversas">{{#conversas}}
-            <li><a href="{{url}}"><span>{{rede}}</span>{{valor}}</a></li>{{/conversas}}
-        </ul>
     </section>
 </main>
+<span class="poleiro canto"></span>
 <footer>
-    <div class="quem">
-        <a class="marca" href="#conteudo"><img src="/img/icone.png" alt="" width="34" height="34">vini04dev</a>
-        <p>Vinícius Santos<br>{{rodapeTexto}}</p>
-    </div>
-    <dl>
-        <div><dt>E-mail</dt><dd><a href="mailto:vini0102033@gmail.com">vini0102033@gmail.com</a></dd></div>
-        <div><dt>{{telefone}}</dt><dd><a href="tel:+5535910221632">+55 35 91022-1632</a></dd></div>
-    </dl>
+    <span class="poleiro"></span>
+    <p>Vinícius Santos<span>{{rodapeTexto}}</span></p>
     <ul>
-        <li><a href="https://github.com/Vini04Dev">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/">LinkedIn</a></li>
         <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/7441096802853748">Lattes</a></li>
         <li><a href="https://orcid.org/0009-0005-3358-8255">ORCID</a></li>
+        <li><a href="https://wa.me/5535910221632">+55 35 91022-1632</a></li>
     </ul>
-    <p class="fim">© 2026 vini04dev<a href="#conteudo">{{voltarTopo}}</a></p>
 </footer>
 </body>
 </html>

@@ -6,7 +6,7 @@
   "titulo": "vini04dev | Full stack e IA",
   "descricao": "Desenvolvimento full stack e Engenharia de Software, com gosto por arquitetura de software e visão computacional.",
   "pular": "Ir para o conteúdo",
-  "apresentacao": "Da pesquisa ao produto. Estudo Engenharia de Software na UFLA, e arquitetura de software é o que mais gosto.",
+  "apresentacao": "Levo ideias da pesquisa ao produto, com cuidado pela arquitetura em cada etapa.",
   "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos",
   "ola": "Olá, sou o Vinícius.",
   "construo": "Eu construo",
@@ -18,130 +18,71 @@
     "IA que enxerga"
   ],
   "projetosTitulo": "Projetos",
-  "projetos": [
-    {
-      "nome": "No Corre!",
-      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
-      "tecnicas": "Next.js, React, TypeScript, Supabase",
-      "nota": "Código privado",
-      "links": []
-    },
-    {
-      "nome": "Carioca Açaí",
-      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
-      "tecnicas": "Node.js, Express, Postgres, JavaScript",
-      "nota": "",
-      "links": [
-        {
-          "rotulo": "Código",
-          "url": "https://github.com/Vini04Dev/carioca-acai"
-        }
-      ]
-    },
-    {
-      "nome": "Saint Seiya RAG",
-      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra os trechos que usou.",
-      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
-      "nota": "",
-      "links": [
-        {
-          "rotulo": "Código",
-          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
-        }
-      ]
-    },
-    {
-      "nome": "Flappy Hands",
-      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
-      "tecnicas": "Python, MediaPipe, pygame",
-      "nota": "",
-      "links": [
-        {
-          "rotulo": "Código",
-          "url": "https://github.com/Vini04Dev/flappy-hands"
-        }
-      ]
-    },
-    {
-      "nome": "Zé Store",
-      "texto": "Loja virtual com catálogo, filtros e carrinho, em JavaScript puro e com cenas que andam com a rolagem.",
-      "tecnicas": "JavaScript, CSS",
-      "nota": "",
-      "links": [
-        {
-          "rotulo": "Ver no ar",
-          "url": "https://vini04dev.github.io/ze-store/"
-        },
-        {
-          "rotulo": "Código",
-          "url": "https://github.com/Vini04Dev/ze-store"
-        }
-      ]
-    }
-  ],
   "pesquisaTitulo": "Pesquisa",
-  "artigoRotulo": "Publicado no SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
-  "artigoResumo": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em Python e Java. Sou o segundo de seis autores.",
-  "artigoLink": "Ler o artigo",
-  "pesquisas": [
-    {
-      "nome": "Frutos de café no pé",
-      "texto": "Detecta e classifica frutos de café por foto, antes da colheita, com YOLOv8, SAM e ResNet50 atrás de um sistema web.",
-      "nota": "3º lugar em Pesquisa, Congresso Unificado UFLA Paraíso 2026"
-    },
-    {
-      "nome": "Doenças em folhas de café",
-      "texto": "Compara três redes neurais para separar folhas sadias de ferrugem, phoma e bicho-mineiro.",
-      "nota": "Iniciação científica, PIBIC/FAPEMIG"
-    },
-    {
-      "nome": "Acessibilidade do Gov.br",
-      "texto": "Avaliação do portal do governo brasileiro, escrita com Saul de Souza Duarte.",
-      "nota": "TCC, UFLA, 2025"
-    }
-  ],
   "trajetoriaTitulo": "Trajetória",
   "trajetoria": [
     {
-      "quando": "Hoje",
-      "nome": "Engenharia de Software, UFLA",
-      "texto": "Graduação em andamento na Universidade Federal de Lavras."
+      "quando": "2026 – hoje",
+      "nome": "Engenharia de Software",
+      "texto": "UFLA, graduação em andamento",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora ponta"
     },
     {
-      "quando": "Hoje",
-      "nome": "Desenvolvimento back-end, CasualConfort",
-      "texto": "Prestação de serviço na equipe que faz o sistema de produção e estoque de uma empresa de calçados, com Node.js, Express e MySQL."
+      "quando": "2026 – hoje",
+      "nome": "Frutos de café no pé",
+      "texto": "Iniciação científica: detecção e classificação dos frutos por foto, PIBIC/FAPEMIG",
+      "inicio": 7,
+      "anos": 1,
+      "agora": "agora ponta"
     },
     {
-      "quando": "2025",
-      "nome": "Inovação, Ciência e Tecnologia, UFLA",
-      "texto": "Bacharelado interdisciplinar, com TCC sobre acessibilidade."
+      "quando": "2025 – hoje",
+      "nome": "Desenvolvimento back-end",
+      "texto": "Prestação de serviço, com sistemas para empresas como a CasualConfort",
+      "inicio": 6,
+      "anos": 2,
+      "agora": "agora ponta"
+    },
+    {
+      "quando": "2025 – 2026",
+      "nome": "Doenças em folhas de café",
+      "texto": "Iniciação científica: classificação com redes neurais, PIBIC/FAPEMIG",
+      "inicio": 6,
+      "anos": 2,
+      "agora": "ponta"
+    },
+    {
+      "quando": "2022 – 2025",
+      "nome": "Inovação, Ciência e Tecnologia",
+      "texto": "UFLA, bacharelado interdisciplinar (BICT)",
+      "inicio": 3,
+      "anos": 4,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2023",
+      "nome": "Espumaju",
+      "texto": "Auxiliar de produção e técnico de informática, hardware e software",
+      "inicio": 0,
+      "anos": 5,
+      "agora": ""
+    },
+    {
+      "quando": "2019 – 2021",
+      "nome": "Ensino médio",
+      "texto": "",
+      "inicio": 0,
+      "anos": 3,
+      "agora": ""
     }
   ],
   "contatoTitulo": "Vamos conversar?",
   "contatoTexto": "Tem um estágio, uma pesquisa ou uma ideia? Me manda uma mensagem.",
-  "copiar": "Copiar",
+  "copiar": "Copiar endereço",
   "copiado": "Copiado",
-  "conversas": [
-    {
-      "rede": "LinkedIn",
-      "valor": "Vinícius Santos",
-      "url": "https://www.linkedin.com/in/s%C3%A9rgio-vin%C3%ADcius-santos-0ab3503b3/"
-    },
-    {
-      "rede": "GitHub",
-      "valor": "Vini04Dev",
-      "url": "https://github.com/Vini04Dev"
-    },
-    {
-      "rede": "WhatsApp",
-      "valor": "+55 35 91022-1632",
-      "url": "https://wa.me/5535910221632"
-    }
-  ],
   "rodapeTexto": "Engenharia de Software na UFLA, Brasil",
-  "telefone": "Telefone",
-  "voltarTopo": "Voltar ao topo",
   "navegacao": "Seções",
   "outroNome": "English",
   "secoes": [
@@ -165,5 +106,163 @@
   "outraSigla": "EN",
   "temaClaro": "Tema claro",
   "verProjetos": "Ver projetos",
-  "falar": "Vamos conversar"
+  "falar": "Vamos conversar",
+  "artigos": [
+    {
+      "onde": "SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
+      "nome": "An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java",
+      "texto": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em duas linguagens.",
+      "links": [
+        {
+          "rotulo": "Ler o artigo",
+          "url": "https://doi.org/10.5753/sbqs.2026.32737"
+        }
+      ]
+    },
+    {
+      "onde": "Em preparação para o JIS, Journal on Interactive Systems",
+      "nome": "Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities",
+      "texto": "Ferramentas automáticas e revisão manual medem quem fica de fora do portal do governo brasileiro.",
+      "links": []
+    }
+  ],
+  "anos": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "inicio": "Voltar ao início",
+  "sistemasTitulo": "Sistemas",
+  "sistemas": [
+    {
+      "nome": "No Corre!",
+      "texto": "Controle financeiro para motoboys e entregadores: ganhos, gastos, contas e metas em poucos toques.",
+      "papel": "Feito por mim, do banco à interface",
+      "tecnicas": "Next.js, React, TypeScript, Supabase",
+      "imagem": "nocorre",
+      "links": []
+    },
+    {
+      "nome": "CasualSoft",
+      "texto": "Controle de produção e estoque da CasualConfort, fábrica de calçados: fichas, pedidos, etiquetas e relatórios.",
+      "papel": "Em equipe, com atuação em produtos, fichas, pedidos e estoque",
+      "tecnicas": "Node.js, Express, MySQL, JavaScript",
+      "imagem": "casualsoft",
+      "links": []
+    },
+    {
+      "nome": "SESSPSoft",
+      "texto": "Pedidos de auxílio atleta da prefeitura de São Sebastião do Paraíso, da solicitação à prestação de contas.",
+      "papel": "Em equipe, com atuação na autenticação e no cadastro do atleta",
+      "tecnicas": "JavaScript, Cloudflare, Supabase",
+      "imagem": "sesspsoft",
+      "links": [
+        {
+          "rotulo": "Documentação",
+          "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
+        }
+      ]
+    },
+    {
+      "nome": "Carioca Açaí",
+      "texto": "Site, cardápio digital e painel de pedidos para uma loja de açaí, do celular do cliente à tela do dono.",
+      "papel": "Feito por mim, junto com o cliente",
+      "tecnicas": "Node.js, Express, Postgres, JavaScript",
+      "imagem": "carioca",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/carioca-acai"
+        }
+      ]
+    }
+  ],
+  "sitesTitulo": "Sites e protótipos",
+  "sites": [
+    {
+      "nome": "Zé Store",
+      "texto": "Loja virtual com catálogo, filtros e carrinho, e cenas que andam com a rolagem.",
+      "tecnicas": "JavaScript, CSS",
+      "imagem": "ze-store",
+      "parada": "ze-store",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/ze-store/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/ze-store"
+        }
+      ]
+    },
+    {
+      "nome": "Saint Seiya RAG",
+      "texto": "Responde sobre Cavaleiros do Zodíaco com um modelo pequeno que roda no próprio computador, e mostra as fontes.",
+      "tecnicas": "Python, BM25, embeddings, Qwen2.5",
+      "imagem": "saint-seiya",
+      "parada": "saint-seiya",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/saint-seiya-rag"
+        }
+      ]
+    },
+    {
+      "nome": "Flappy Hands",
+      "texto": "Flappy Bird jogado com a mão na frente da webcam: cada gesto é um movimento.",
+      "tecnicas": "Python, MediaPipe, pygame",
+      "imagem": "flappy-hands",
+      "parada": "flappy-hands-parado",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/flappy-hands"
+        }
+      ]
+    }
+  ],
+  "contribuicoes": "contribuições no último ano",
+  "verGithub": "Ver meu GitHub",
+  "certificadosTitulo": "Certificados",
+  "certificados": [
+    {
+      "nome": "Núcleo de Estudos em Engenharia de Software Aplicada",
+      "texto": "NEESA/UFLA, membro, 60 horas, 2025"
+    },
+    {
+      "nome": "Mentoria Acadêmica I",
+      "texto": "UFLA, comissão organizadora, 12 horas, 2025"
+    },
+    {
+      "nome": "Oficina de Figma, da ideia ao protótipo",
+      "texto": "Congresso Unificado Paraíso, 4 horas, 2025"
+    },
+    {
+      "nome": "Carreira internacional e indústria automotiva",
+      "texto": "IEEE UFLA, ciclo de palestras, 2025"
+    },
+    {
+      "nome": "Rumo à internacionalização",
+      "texto": "UFLA, inglês para fins acadêmicos, 2025"
+    }
+  ],
+  "idiomasTitulo": "Idiomas",
+  "idiomas": [
+    {
+      "lingua": "Inglês",
+      "nivelLingua": "Proficiência avançada"
+    },
+    {
+      "lingua": "Português",
+      "nivelLingua": "Língua materna"
+    }
+  ],
+  "enviarEmail": "Enviar e-mail"
 }
