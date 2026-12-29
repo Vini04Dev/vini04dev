@@ -80,26 +80,6 @@
     }
   ],
   "pesquisaTitulo": "Research",
-  "artigoRotulo": "Published at SBQS 2026, the Brazilian Symposium on Software Quality",
-  "artigoResumo": "We compared test tools that already existed with tests written by language models, in Python and Java. I am the second of six authors.",
-  "artigoLink": "Read the paper",
-  "pesquisas": [
-    {
-      "nome": "Coffee cherries on the tree",
-      "texto": "Detects and classifies coffee cherries from photos, before the harvest, with YOLOv8, SAM and ResNet50 behind a web app.",
-      "nota": "3rd place in Research, Congresso Unificado UFLA Paraíso 2026"
-    },
-    {
-      "nome": "Diseases in coffee leaves",
-      "texto": "Compares three neural networks at telling healthy leaves from rust, phoma and leaf miner.",
-      "nota": "Undergraduate research, PIBIC/FAPEMIG"
-    },
-    {
-      "nome": "Accessibility of Gov.br",
-      "texto": "An evaluation of the Brazilian government's portal, written with Saul de Souza Duarte.",
-      "nota": "Final paper, UFLA, 2025"
-    }
-  ],
   "trajetoriaTitulo": "Path",
   "trajetoria": [
     {
@@ -165,5 +145,24 @@
   "outraSigla": "PT",
   "temaClaro": "Light theme",
   "verProjetos": "See projects",
-  "falar": "Let's talk"
+  "falar": "Let's talk",
+  "artigos": [
+    {
+      "onde": "SBQS 2026, Brazilian Symposium on Software Quality",
+      "nome": "An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java",
+      "texto": "We compared test tools that already existed with tests written by language models, in two languages.",
+      "links": [
+        {
+          "rotulo": "Read the paper",
+          "url": "https://doi.org/10.5753/sbqs.2026.32737"
+        }
+      ]
+    },
+    {
+      "onde": "In preparation for JIS, Journal on Interactive Systems",
+      "nome": "Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities",
+      "texto": "Automated tools and manual review measure who gets left out of the Brazilian government's portal.",
+      "links": []
+    }
+  ]
 }

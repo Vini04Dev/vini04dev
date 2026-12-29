@@ -80,26 +80,6 @@
     }
   ],
   "pesquisaTitulo": "Pesquisa",
-  "artigoRotulo": "Publicado no SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
-  "artigoResumo": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em Python e Java. Sou o segundo de seis autores.",
-  "artigoLink": "Ler o artigo",
-  "pesquisas": [
-    {
-      "nome": "Frutos de café no pé",
-      "texto": "Detecta e classifica frutos de café por foto, antes da colheita, com YOLOv8, SAM e ResNet50 atrás de um sistema web.",
-      "nota": "3º lugar em Pesquisa, Congresso Unificado UFLA Paraíso 2026"
-    },
-    {
-      "nome": "Doenças em folhas de café",
-      "texto": "Compara três redes neurais para separar folhas sadias de ferrugem, phoma e bicho-mineiro.",
-      "nota": "Iniciação científica, PIBIC/FAPEMIG"
-    },
-    {
-      "nome": "Acessibilidade do Gov.br",
-      "texto": "Avaliação do portal do governo brasileiro, escrita com Saul de Souza Duarte.",
-      "nota": "TCC, UFLA, 2025"
-    }
-  ],
   "trajetoriaTitulo": "Trajetória",
   "trajetoria": [
     {
@@ -165,5 +145,24 @@
   "outraSigla": "EN",
   "temaClaro": "Tema claro",
   "verProjetos": "Ver projetos",
-  "falar": "Vamos conversar"
+  "falar": "Vamos conversar",
+  "artigos": [
+    {
+      "onde": "SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
+      "nome": "An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java",
+      "texto": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em duas linguagens.",
+      "links": [
+        {
+          "rotulo": "Ler o artigo",
+          "url": "https://doi.org/10.5753/sbqs.2026.32737"
+        }
+      ]
+    },
+    {
+      "onde": "Em preparação para o JIS, Journal on Interactive Systems",
+      "nome": "Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities",
+      "texto": "Ferramentas automáticas e revisão manual medem quem fica de fora do portal do governo brasileiro.",
+      "links": []
+    }
+  ]
 }
