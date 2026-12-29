@@ -381,6 +381,23 @@
       "alt": "Home page with the store brand"
     },
     {
+      "nome": "Meu Sítio",
+      "texto": "App for logging a small farm’s harvest and checking each day’s total. It installs on the phone and works offline.",
+      "tecnicas": "React, TypeScript, Dexie and PWA",
+      "imagem": "meu-sitio",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/meu-sitio/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/meu-sitio"
+        }
+      ],
+      "alt": "Harvest log and daily summary on the phone"
+    },
+    {
       "nome": "Saint Seiya RAG",
       "texto": "Question and answer assistant about Saint Seiya, with hybrid search and a local model. It got 24 of 27 test questions right.",
       "tecnicas": "Python, Flask, BM25, embeddings and Qwen2.5",

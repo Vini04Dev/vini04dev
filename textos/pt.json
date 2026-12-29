@@ -381,6 +381,23 @@
       "alt": "Página inicial com a marca da loja"
     },
     {
+      "nome": "Meu Sítio",
+      "texto": "Aplicativo para anotar a colheita de um sítio e ver o total de cada dia. Fica instalado no celular e funciona sem internet.",
+      "tecnicas": "React, TypeScript, Dexie e PWA",
+      "imagem": "meu-sitio",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/meu-sitio/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/meu-sitio"
+        }
+      ],
+      "alt": "Anotação da colheita e resumo do dia no celular"
+    },
+    {
       "nome": "Saint Seiya RAG",
       "texto": "Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.",
       "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",

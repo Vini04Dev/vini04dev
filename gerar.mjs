@@ -30,7 +30,7 @@ function gerar() {
         // Link com url vazia ainda não tem botão: o site mostra "em breve" até ela ser preenchida
         textos.sites = textos.sites.map(s => {
             const links = s.links.filter(l => l.url);
-            return { ...s, links, espera: links.length ? [] : [textos.embreve] };
+            return { ...s, links, video: existsSync(join(raiz, `site/video/${s.imagem}.mp4`)) ? s.imagem : '', espera: links.length ? [] : [textos.embreve] };
         });
         // O detalhe de cada sistema aproveita o papel e os links que já estão no projeto
         textos.porDentro = textos.porDentro.map((d, i, todos) => {
