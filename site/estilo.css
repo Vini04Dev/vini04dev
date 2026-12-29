@@ -326,6 +326,11 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .visor .impresso img { width: 66%; }
 .visor .etiqueta img { width: 46%; border-radius: .5rem; }
 .visor figcaption { position: sticky; z-index: 1; top: .5rem; width: fit-content; margin-bottom: .6rem; padding: .3rem .95rem; font-size: 1rem; font-weight: 500; background: var(--vidro); border-radius: 99px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* Uma tela só ocupa a janela inteira e não rola */
+.visor:has(> figure:only-child) { aspect-ratio: auto; overflow: hidden; }
+.visor > figure:only-child { padding: 0; }
+.visor > figure:only-child img { border-radius: 0; }
+.visor > figure:only-child figcaption, .visor:has(> figure:only-child) + .dica { display: none; }
 .filme { height: 1500%; }
 .filme video { position: sticky; top: 0; display: block; width: 100%; height: calc(100% / 15); object-fit: cover; }
 .dica { margin-top: 1.2rem; font-size: 1rem; text-align: center; }

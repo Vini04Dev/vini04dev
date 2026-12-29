@@ -202,11 +202,6 @@
           "arquivo": "casualsoft-plano",
           "tipo": "tela",
           "alt": "Daily plan with charts of orders and production"
-        },
-        {
-          "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre",
-          "alt": "List of job tickets with code and sector"
         }
       ],
       "links": [],
@@ -242,14 +237,9 @@
       "forma": "",
       "telas": [
         {
-          "arquivo": "sesspsoft-painel",
+          "arquivo": "sesspsoft-entrada",
           "tipo": "tela",
-          "alt": "Department dashboard with amounts and requests by status"
-        },
-        {
-          "arquivo": "sesspsoft-celular",
-          "tipo": "celular",
-          "alt": "Athlete home screen on a phone"
+          "alt": "Portal home page, with the sports hall in the background"
         }
       ],
       "links": [
@@ -565,113 +555,9 @@
       "landing": [],
       "telasDele": [
         {
-          "numero": 1,
-          "tela": "Dashboard",
-          "altTela": "Stock dashboard, with charts",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
           "numero": 2,
           "tela": "Daily plan",
           "altTela": "Daily plan of orders and sheets",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 3,
-          "tela": "Orders",
-          "altTela": "List of orders",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 4,
-          "tela": "New order",
-          "altTela": "Creating an order with four sheets",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 5,
-          "tela": "Sheets",
-          "altTela": "List of production sheets",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 6,
-          "tela": "Move sheet",
-          "altTela": "Moving sheets between departments",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 7,
-          "tela": "Production sheet",
-          "altTela": "Production sheet ready to print",
-          "larguraTela": 1000,
-          "alturaTela": 1414,
-          "corte": "impresso"
-        },
-        {
-          "numero": 8,
-          "tela": "Products",
-          "altTela": "List of products",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 9,
-          "tela": "Product details",
-          "altTela": "Product details, with the materials used",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 10,
-          "tela": "Stock",
-          "altTela": "Stock by product, size and location",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 11,
-          "tela": "Stock movements",
-          "altTela": "Stock entries and exits",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 12,
-          "tela": "Label",
-          "altTela": "Label with barcode",
-          "larguraTela": 900,
-          "alturaTela": 590,
-          "corte": "etiqueta"
-        },
-        {
-          "numero": 13,
-          "tela": "Shipping",
-          "altTela": "Shipping report",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 14,
-          "tela": "Reports",
-          "altTela": "Orders report",
           "larguraTela": 1200,
           "alturaTela": 750,
           "corte": ""
@@ -757,94 +643,6 @@
           "altTela": "Portal entrance page",
           "larguraTela": 1200,
           "alturaTela": 812,
-          "corte": ""
-        },
-        {
-          "numero": 2,
-          "tela": "Athlete home",
-          "altTela": "Athlete home",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 3,
-          "tela": "Grant request",
-          "altTela": "Competition details in the grant request",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 4,
-          "tela": "Documents",
-          "altTela": "Sending documents",
-          "larguraTela": 1200,
-          "alturaTela": 1478,
-          "corte": ""
-        },
-        {
-          "numero": 5,
-          "tela": "Cases",
-          "altTela": "Current cases and pending items",
-          "larguraTela": 1200,
-          "alturaTela": 1188,
-          "corte": ""
-        },
-        {
-          "numero": 6,
-          "tela": "Expense report",
-          "altTela": "Athlete expense report",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 7,
-          "tela": "Department dashboard",
-          "altTela": "Department dashboard, with the yearly budget",
-          "larguraTela": 1200,
-          "alturaTela": 1241,
-          "corte": ""
-        },
-        {
-          "numero": 8,
-          "tela": "Requests",
-          "altTela": "Request queue",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 9,
-          "tela": "Request review",
-          "altTela": "Reviewing a request",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 10,
-          "tela": "Expense reports",
-          "altTela": "List of expense reports",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 11,
-          "tela": "Expense review",
-          "altTela": "Reviewing an expense report",
-          "larguraTela": 1200,
-          "alturaTela": 1308,
-          "corte": ""
-        },
-        {
-          "numero": 12,
-          "tela": "Settings",
-          "altTela": "Budget, amounts table and holidays",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
           "corte": ""
         }
       ],
@@ -932,7 +730,7 @@
         "OpenAPI"
       ],
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
-      "situacao": "Public code on GitHub",
+      "situacao": "Live demo",
       "frase": "Online store and order dashboard for an açaí shop.",
       "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order, organizes the queue and sees sales, peak hours and best sellers.",
       "landing": [

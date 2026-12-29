@@ -202,11 +202,6 @@
           "arquivo": "casualsoft-plano",
           "tipo": "tela",
           "alt": "Plano diário, com gráficos de pedidos e produção"
-        },
-        {
-          "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre",
-          "alt": "Lista de fichas com código e setor"
         }
       ],
       "links": [],
@@ -242,14 +237,9 @@
       "forma": "",
       "telas": [
         {
-          "arquivo": "sesspsoft-painel",
+          "arquivo": "sesspsoft-entrada",
           "tipo": "tela",
-          "alt": "Painel da Secretaria, com valores e pedidos por situação"
-        },
-        {
-          "arquivo": "sesspsoft-celular",
-          "tipo": "celular",
-          "alt": "Início do atleta no celular"
+          "alt": "Página de entrada do portal, com o ginásio ao fundo"
         }
       ],
       "links": [
@@ -565,113 +555,9 @@
       "landing": [],
       "telasDele": [
         {
-          "numero": 1,
-          "tela": "Painel",
-          "altTela": "Painel de estoque, com gráficos",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
           "numero": 2,
           "tela": "Plano diário",
           "altTela": "Plano diário de pedidos e fichas",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 3,
-          "tela": "Pedidos",
-          "altTela": "Lista de pedidos",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 4,
-          "tela": "Novo pedido",
-          "altTela": "Cadastro de um pedido com quatro fichas",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 5,
-          "tela": "Fichas",
-          "altTela": "Lista de fichas de produção",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 6,
-          "tela": "Mover ficha",
-          "altTela": "Movimentação de fichas entre setores",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 7,
-          "tela": "Ficha de produção",
-          "altTela": "Ficha de produção pronta para imprimir",
-          "larguraTela": 1000,
-          "alturaTela": 1414,
-          "corte": "impresso"
-        },
-        {
-          "numero": 8,
-          "tela": "Produtos",
-          "altTela": "Lista de produtos",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 9,
-          "tela": "Cadastro de produto",
-          "altTela": "Cadastro de produto, com os materiais usados",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 10,
-          "tela": "Estoque",
-          "altTela": "Estoque por produto, numeração e local",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 11,
-          "tela": "Entrada e saída",
-          "altTela": "Entrada e saída do estoque",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 12,
-          "tela": "Etiqueta",
-          "altTela": "Etiqueta com código de barras",
-          "larguraTela": 900,
-          "alturaTela": 590,
-          "corte": "etiqueta"
-        },
-        {
-          "numero": 13,
-          "tela": "Envio",
-          "altTela": "Relatório para envio",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 14,
-          "tela": "Relatórios",
-          "altTela": "Relatório de pedidos",
           "larguraTela": 1200,
           "alturaTela": 750,
           "corte": ""
@@ -757,94 +643,6 @@
           "altTela": "Página de entrada do portal",
           "larguraTela": 1200,
           "alturaTela": 812,
-          "corte": ""
-        },
-        {
-          "numero": 2,
-          "tela": "Início do atleta",
-          "altTela": "Início do atleta",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 3,
-          "tela": "Pedido de auxílio",
-          "altTela": "Dados da competição no pedido de auxílio",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 4,
-          "tela": "Documentos",
-          "altTela": "Envio de documentos",
-          "larguraTela": 1200,
-          "alturaTela": 1478,
-          "corte": ""
-        },
-        {
-          "numero": 5,
-          "tela": "Processos",
-          "altTela": "Processos atuais e pendências",
-          "larguraTela": 1200,
-          "alturaTela": 1188,
-          "corte": ""
-        },
-        {
-          "numero": 6,
-          "tela": "Prestação de contas",
-          "altTela": "Prestação de contas do atleta",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 7,
-          "tela": "Painel da Secretaria",
-          "altTela": "Painel da Secretaria, com a verba do ano",
-          "larguraTela": 1200,
-          "alturaTela": 1241,
-          "corte": ""
-        },
-        {
-          "numero": 8,
-          "tela": "Solicitações",
-          "altTela": "Fila de solicitações",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 9,
-          "tela": "Análise do pedido",
-          "altTela": "Análise de uma solicitação",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
-          "corte": ""
-        },
-        {
-          "numero": 10,
-          "tela": "Prestações",
-          "altTela": "Lista de prestações de contas",
-          "larguraTela": 1200,
-          "alturaTela": 750,
-          "corte": ""
-        },
-        {
-          "numero": 11,
-          "tela": "Análise da prestação",
-          "altTela": "Análise da prestação de contas",
-          "larguraTela": 1200,
-          "alturaTela": 1308,
-          "corte": ""
-        },
-        {
-          "numero": 12,
-          "tela": "Configurações",
-          "altTela": "Verba, tabela de valores e feriados",
-          "larguraTela": 1200,
-          "alturaTela": 1500,
           "corte": ""
         }
       ],
@@ -932,7 +730,7 @@
         "OpenAPI"
       ],
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
-      "situacao": "Código público no GitHub",
+      "situacao": "Demonstração no ar",
       "frase": "Loja online e painel de pedidos de uma açaiteria.",
       "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
       "landing": [
