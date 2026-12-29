@@ -20,6 +20,7 @@
 <script type="module" src="/js/tema.js"></script>
 <script type="module" src="/js/botoes.js"></script>
 <script type="module" src="/js/cena.js"></script>
+<script type="module" src="/js/janelas.js"></script>
 <script type="module" src="/js/trajetoria.js"></script>
 </head>
 <body>
@@ -71,15 +72,15 @@
                 </article>{{/sistemas}}
             </div>
         </div>
-        <div class="projetos">{{#projetos}}
+        <h3 class="janelas-titulo">{{sitesTitulo}}</h3>
+        <div class="janelas">{{#sites}}
             <article>
-                <h3>{{nome}}</h3>
-                <div>
-                    <p>{{texto}}</p>
-                    <p class="tecnicas">{{tecnicas}}</p>
-                </div>
-                <div class="acoes"><span>{{nota}}</span>{{#links}}<a href="{{url}}">{{rotulo}}</a>{{/links}}</div>
-            </article>{{/projetos}}
+                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/projetos/{{parada}}.webp"><img src="/img/projetos/{{imagem}}.webp" alt="" loading="lazy"></picture>
+                <h4>{{nome}}</h4>
+                <p>{{texto}}</p>
+                <p class="tecnicas">{{tecnicas}}</p>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+            </article>{{/sites}}
         </div>
     </section>
 
@@ -90,7 +91,7 @@
                 <p>{{onde}}</p>
                 <h3 lang="en">{{nome}}</h3>
                 <p>{{texto}}</p>
-                <div class="acoes">{{#links}}<a href="{{url}}">{{rotulo}}</a>{{/links}}</div>
+                <div class="acoes">{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div>
             </article>{{/artigos}}
         </div>
     </section>
