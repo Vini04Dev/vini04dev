@@ -60,7 +60,7 @@ void main() {
             soma.a += c.a / 3.;
         }
     } else soma = cena(p, 0.);
-    cor = soma * (1. - smoothstep(centro - raio * .1, tela.x * .5, abs(p.x)));
+    cor = soma * (1. - smoothstep(centro - raio * .1, min(centro + raio * .95, tela.x * .5), abs(p.x)));
 }`;
 function criarLente() {
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: false });
@@ -78,7 +78,7 @@ function criarLente() {
         const dpr = Math.min(devicePixelRatio, 2), w = Math.round(largura * dpr), h = Math.round(altura * dpr);
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         gl.viewport(0, 0, w, h);
-        const raio = lado * .5, centro = Math.min(passo * 2, largura / 2 - raio * .2);
+        const raio = lado * .5, centro = Math.min(passo * 2, largura / 2 - raio * .3);
         gl.uniform2f(u.tela, w / dpr, h / dpr);
         for (const [nome, valor] of Object.entries({ dpr, lugar: resto(lugar, n), passo, lado, centro, raio, sombra: document.documentElement.dataset.tema === 'claro' ? .3 : .75 })) gl.uniform1f(u[nome], valor);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -126,7 +126,7 @@ function medir() {
     largura = anel.clientWidth;
     altura = anel.clientHeight;
     lado = originais[0].offsetWidth;
-    passo = Math.max(lado * .5 + lado * MENOR * .5 + lado * .24, Math.min(lado * 1.2, largura * .21));
+    passo = Math.max(lado * 1.1, Math.min(lado * 1.36, largura * .235));
     desenhar();
 }
 // Cada sistema tem dois botões; vale o mais perto do meio

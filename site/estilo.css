@@ -261,7 +261,7 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .por-dentro { --lado: min(clamp(10.5rem, 19vw, 16rem), 32svh); margin-top: clamp(5rem, 11vw, 9rem); text-align: center; }
 .por-dentro h3 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.045em; }
 .por-dentro h3 .poleiro { width: 1.7em; margin: -1.5em 0 -.28em .12em; }
-.anel { position: relative; overflow: clip; height: calc(var(--lado) * 1.6); margin-top: clamp(.5rem, 2vw, 1.5rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.anel { position: relative; --faixa: min(100vw, 1840px); width: var(--faixa); margin-inline: calc(50% - var(--faixa) / 2); overflow: clip; height: calc(var(--lado) * 1.6); margin-top: clamp(.5rem, 2vw, 1.5rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .anel canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .anel.puxando { cursor: grabbing; }
 .anel.puxando .placa { pointer-events: none; }
@@ -282,7 +282,6 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 @media (hover: hover) { .fechar:hover { scale: 1.1; } }
 .funda .anel { transform: translateY(calc((1 - var(--s, 1)) * 6rem)) scale(calc(.8 + var(--s, 1) * .2)); opacity: calc(var(--s, 1) * 1.8); }
 @media (max-width: 760px) {
-    .anel { margin-inline: -1.5rem; }
     .por-dentro h3 .poleiro { display: block; width: 4.2rem; margin: 0 auto .2rem; }
 }
 
