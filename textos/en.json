@@ -7,7 +7,15 @@
   "titulo": "vini04dev | Full stack and AI",
   "descricao": "Full stack developer and software engineering student in Brazil, into software architecture and computer vision.",
   "pular": "Skip to content",
-  "chamada": "Full stack and <em>AI</em>,<br>from research to product.",
-  "apresentacao": "I'm Vinícius, a software engineering student in Brazil. I like software architecture and computer vision.",
-  "mascote": "Mascot shaped like the letter V, made of frosted glass, with two eyes"
+  "apresentacao": "From research to product. I study software engineering in Brazil, and software architecture is what I enjoy most.",
+  "mascote": "Mascot shaped like the letter V, made of frosted glass, with two eyes",
+  "ola": "Hi, I'm Vinícius.",
+  "construo": "I build",
+  "palavras": [
+    "full stack products",
+    "APIs and back ends",
+    "AI automation",
+    "well-architected software",
+    "AI that can see"
+  ]
 }

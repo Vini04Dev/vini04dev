@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
 <script type="module" src="/js/topo.js"></script>
+<script type="module" src="/js/escrita.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
@@ -24,7 +25,12 @@
     <section class="topo">
         <canvas class="seda" aria-hidden="true"></canvas>
         <div class="fala">
-            <h1>{{chamada}}</h1>
+            <h1>
+                {{ola}}
+                <span class="construo">{{construo}}</span>
+                <span class="escrita" aria-hidden="true"></span>
+                <span class="palavras">{{#palavras}}<span>{{item}}</span>, {{/palavras}}</span>
+            </h1>
             <p>{{apresentacao}}</p>
             <ul class="tecnologias"><li>Python</li><li>Node.js</li><li>TypeScript</li><li>MySQL</li></ul>
             <div class="links">

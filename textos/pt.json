@@ -7,7 +7,15 @@
   "titulo": "vini04dev | Full stack e IA",
   "descricao": "Desenvolvimento full stack e Engenharia de Software, com gosto por arquitetura de software e visão computacional.",
   "pular": "Ir para o conteúdo",
-  "chamada": "Full stack e <em>IA</em>,<br>da pesquisa ao produto.",
-  "apresentacao": "Sou o Vinícius, estudo Engenharia de Software na UFLA. Gosto de arquitetura de software e de visão computacional.",
-  "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos"
+  "apresentacao": "Da pesquisa ao produto. Estudo Engenharia de Software na UFLA, e arquitetura de software é o que mais gosto.",
+  "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos",
+  "ola": "Olá, sou o Vinícius.",
+  "construo": "Eu construo",
+  "palavras": [
+    "soluções full stack",
+    "APIs e back-end",
+    "automações com IA",
+    "software bem arquitetado",
+    "IA que enxerga"
+  ]
 }
