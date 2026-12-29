@@ -1,6 +1,7 @@
 // Monta as páginas em inglês e português: modelo.html + textos/*.json -> publico/
 // node gerar.mjs gera uma vez; com --servir, gera a cada visita em http://localhost:5095
-import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+// Com --base=pasta, os endereços apontam para uma pasta do domínio, como no GitHub Pages
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +46,17 @@ function gerar() {
     }
 }
 
+// Só os endereços que começam na raiz do site: /img, /js, /video, /api, /pt e a própria raiz
+function mudarBase(base) {
+    for (const nome of readdirSync(publico, { recursive: true }).filter(n => /\.(html|js|css)$/.test(n))) {
+        const arquivo = join(publico, nome);
+        writeFileSync(arquivo, readFileSync(arquivo, 'utf8').replace(/((?:href|src|poster|data-filme)="|(?:fetch|url)\(['"`]?)\/(?!\/)/g, `$1/${base}/`));
+    }
+}
+
 gerar();
+const base = process.argv.find(a => a.startsWith('--base='))?.slice(7);
+if (base) mudarBase(base);
 if (process.argv.includes('--servir')) {
     const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' };
     createServer(async (pedido, resposta) => {
