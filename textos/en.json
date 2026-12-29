@@ -4,9 +4,9 @@
   "outroIdioma": "pt-BR",
   "outroCaminho": "/pt/",
   "titulo": "vini04dev | Full stack and AI",
-  "descricao": "Full stack developer and software engineering student in Brazil, into software architecture and computer vision.",
+  "descricao": "Vinícius Santos, full stack developer. Systems in Node.js, TypeScript and Postgres, and computer vision research at UFLA, Brazil.",
   "pular": "Skip to content",
-  "apresentacao": "I take ideas from research to product, with care for the architecture along the way.",
+  "apresentacao": "I study Software Engineering at UFLA, build systems for companies and do research in computer vision.",
   "mascote": "Mascot shaped like the letter V, made of frosted glass, with two eyes",
   "ola": "Hi, I'm Vinícius.",
   "construo": "I build",
@@ -15,7 +15,7 @@
     "APIs and back ends",
     "AI automation",
     "systems from zero to deploy",
-    "websites that come alive"
+    "computer vision"
   ],
   "projetosTitulo": "Projects",
   "pesquisaTitulo": "Research",
@@ -32,7 +32,7 @@
     {
       "quando": "2026 – now",
       "nome": "Coffee cherries on the tree",
-      "texto": "Undergraduate research on detecting and classifying cherries from photos, PIBIC/FAPEMIG",
+      "texto": "Undergraduate research, PIBIC/FAPEMIG. Detection and classification with YOLOv8, SAM and ResNet50",
       "inicio": 7,
       "anos": 1,
       "agora": "agora ponta"
@@ -40,7 +40,7 @@
     {
       "quando": "2025 – now",
       "nome": "Back-end developer",
-      "texto": "Freelance, building systems for companies such as CasualConfort",
+      "texto": "Contract work for companies such as CasualConfort",
       "inicio": 6,
       "anos": 2,
       "agora": "agora ponta"
@@ -48,7 +48,7 @@
     {
       "quando": "2025 – 2026",
       "nome": "Diseases in coffee leaves",
-      "texto": "Undergraduate research on classification with neural networks, PIBIC/FAPEMIG",
+      "texto": "Undergraduate research, PIBIC/FAPEMIG. Custom CNN with 98.95% accuracy",
       "inicio": 6,
       "anos": 2,
       "agora": "ponta"
@@ -64,7 +64,7 @@
     {
       "quando": "2019 – 2023",
       "nome": "Espumaju",
-      "texto": "Production assistant and IT technician, hardware and software",
+      "texto": "Production, then IT support",
       "inicio": 0,
       "anos": 5,
       "agora": ""
@@ -79,7 +79,6 @@
     }
   ],
   "contatoTitulo": "Let's talk?",
-  "contatoTexto": "Got a research project or an idea? Send me a message.",
   "copiar": "Copy address",
   "copiado": "Copied",
   "rodapeTexto": "Software Engineer",
@@ -111,7 +110,7 @@
     {
       "onde": "SBQS 2026, Brazilian Symposium on Software Quality",
       "nome": "An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java",
-      "texto": "We compared test tools that already existed with tests written by language models, in two languages.",
+      "texto": "Pynguin and Randoop against Codex and GitHub Copilot. In Python, Codex reached the highest coverage with fewer tests; in Java, Randoop led.",
       "links": [
         {
           "rotulo": "Read the paper",
@@ -122,7 +121,7 @@
     {
       "onde": "In preparation for JIS, Journal on Interactive Systems",
       "nome": "Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities",
-      "texto": "Automated tools and manual review measure who gets left out of the Brazilian government's portal.",
+      "texto": "Accessibility of the government portal measured with automated tools and manual review.",
       "links": []
     }
   ],
@@ -141,8 +140,8 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "A finance PWA for delivery riders. It brings together earnings, expenses, bills and motorcycle maintenance, and shows the balance right away.",
-      "papel": "My own project, from database to interface.",
+      "texto": "Personal finance for delivery riders: earnings, expenses, bills and motorcycle maintenance.",
+      "papel": "Sole author.",
       "tecnicas": "Next.js 16, React 19, TypeScript, TanStack Query, Supabase",
       "forma": "celulares",
       "telas": [
@@ -161,9 +160,9 @@
       ],
       "links": [],
       "pontos": [
-        "Access rules live in Postgres itself (RLS): each account only reaches its own data",
-        "Money in an exact type, with rules enforced by constraints and triggers",
-        "Database versioned in 22 migrations, plus 54 automated tests"
+        "Row Level Security in Postgres isolates each account’s data",
+        "Constraints and triggers block invalid amounts in the database",
+        "22 versioned migrations and 54 automated tests"
       ],
       "camadas": [
         {
@@ -186,8 +185,8 @@
     },
     {
       "nome": "CasualSoft",
-      "texto": "Production and stock for a shoe factory. Each order becomes barcoded job tickets, tracked sector by sector from cutting to shipping.",
-      "papel": "Team project, on the back end: products, tickets, orders, reports and stock.",
+      "texto": "Production and stock for a shoe factory, with barcoded job tickets from cutting to shipping.",
+      "papel": "Team project. I built products, tickets, orders, reports and stock on the back end.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
       "forma": "",
       "telas": [
@@ -202,9 +201,9 @@
       ],
       "links": [],
       "pontos": [
-        "REST API split into routes, controllers and repositories",
-        "A history for every ticket, with sector, date and time of each move",
-        "Reports, printing and the daily plan built from MySQL"
+        "REST API in routes, controllers and repositories",
+        "Every ticket tracked by sector, date and time",
+        "Reports and daily plan generated from MySQL"
       ],
       "camadas": [
         {
@@ -227,8 +226,8 @@
     },
     {
       "nome": "SESSPSoft",
-      "texto": "A city grant for athletes, from request to spending report. Athletes use their phones; the Department reviews and releases the money on a dashboard.",
-      "papel": "Team project. My part: initial structure, authentication and athlete sign-up.",
+      "texto": "A city grant for athletes, from application to spending report.",
+      "papel": "Team project. I built the initial structure, authentication and athlete sign-up.",
       "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
@@ -248,9 +247,9 @@
         }
       ],
       "pontos": [
-        "Serverless API on Cloudflare Functions, with permissions also checked in the database",
-        "Session in an HttpOnly cookie and two-step verification for the Department",
-        "Automated tests for the API, the rules and the permissions"
+        "API on Cloudflare Functions, with permissions also checked in the database",
+        "HttpOnly cookie sessions and two-step verification",
+        "Tests for the API, the rules and the permissions"
       ],
       "camadas": [
         {
@@ -273,8 +272,8 @@
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Ordering for an açaí shop. Customers build their cup and follow the preparation; the owner handles orders, menu, hours and sales on a dashboard.",
-      "papel": "My own project, from landing page to API. Demo version.",
+      "texto": "Online ordering for an açaí shop, with a dashboard for the owner.",
+      "papel": "Sole author. Demo version.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
       "forma": "",
       "telas": [
@@ -294,9 +293,9 @@
         }
       ],
       "pontos": [
-        "Prices are always calculated on the server; amounts sent by the browser are ignored",
-        "A single rules module serves both the API and the demo",
-        "Money in cents and a random key to track each order"
+        "Prices calculated only on the server",
+        "One rules module for both the API and the demo",
+        "Amounts in cents, with no rounding errors"
       ],
       "camadas": [
         {
@@ -330,7 +329,7 @@
           "url": ""
         }
       ],
-      "texto": "Personal website in English, Portuguese and Spanish. A custom Node generator builds the static pages, and the 3D screens orbiting the portrait use only CSS and JavaScript.",
+      "texto": "Personal website in three languages, with 3D screens around the portrait. A Node generator builds the pages.",
       "tecnicas": "Node.js, HTML, CSS and JavaScript, no dependencies"
     },
     {
@@ -343,12 +342,12 @@
           "url": ""
         }
       ],
-      "texto": "Website of a jiu-jitsu school. A 3D scene tied to the scroll takes two fighters from the grip to the armlock.",
+      "texto": "Jiu-jitsu school. Scrolling drives two 3D fighters from the grip to the armlock.",
       "tecnicas": "three.js, JavaScript, HTML and CSS"
     },
     {
       "nome": "Zé Store",
-      "texto": "Demo store with no framework and no build step. The cart stays in sync across open tabs, and the glass bar bends what passes behind it with a displacement map.",
+      "texto": "Demo store, with a cart synced across tabs and a glass bar that refracts the page.",
       "tecnicas": "Plain JavaScript, HTML and CSS",
       "imagem": "ze-store",
       "parada": "ze-store",
@@ -365,7 +364,7 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Questions and answers about Saint Seiya, all on your own computer. It combines word search and meaning search, shows its sources and got 24 of 27 test questions right.",
+      "texto": "Questions and answers about Saint Seiya, with hybrid search and cited sources. It runs locally and got 24 of 27 test questions right.",
       "tecnicas": "Python, Flask, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
@@ -378,7 +377,7 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird played with your hand. MediaPipe follows 21 points in its own thread, and distances are measured by the palm, so it works near or far from the camera.",
+      "texto": "Flappy Bird played with your hand, with 21 points tracked by the camera in a separate thread.",
       "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",

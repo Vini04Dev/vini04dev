@@ -4,9 +4,9 @@
   "outroIdioma": "en",
   "outroCaminho": "/",
   "titulo": "vini04dev | Full stack e IA",
-  "descricao": "Desenvolvimento full stack e Engenharia de Software, com gosto por arquitetura de software e visão computacional.",
+  "descricao": "Vinícius Santos, desenvolvedor full stack. Sistemas com Node.js, TypeScript e Postgres, e pesquisa em visão computacional na UFLA.",
   "pular": "Ir para o conteúdo",
-  "apresentacao": "Levo ideias da pesquisa ao produto, com cuidado pela arquitetura em cada etapa.",
+  "apresentacao": "Curso Engenharia de Software na UFLA, desenvolvo sistemas para empresas e pesquiso visão computacional.",
   "mascote": "Mascote em forma de V, de vidro fosco, com dois olhinhos",
   "ola": "Olá, sou o Vinícius.",
   "construo": "Eu construo",
@@ -15,7 +15,7 @@
     "APIs e back-end",
     "automações com IA",
     "sistemas do zero ao deploy",
-    "sites que ganham vida"
+    "visão computacional"
   ],
   "projetosTitulo": "Projetos",
   "pesquisaTitulo": "Pesquisa",
@@ -32,7 +32,7 @@
     {
       "quando": "2026 – hoje",
       "nome": "Frutos de café no pé",
-      "texto": "Iniciação científica: detecção e classificação dos frutos por foto, PIBIC/FAPEMIG",
+      "texto": "Iniciação científica, PIBIC/FAPEMIG. Detecção e classificação com YOLOv8, SAM e ResNet50",
       "inicio": 7,
       "anos": 1,
       "agora": "agora ponta"
@@ -40,7 +40,7 @@
     {
       "quando": "2025 – hoje",
       "nome": "Desenvolvimento back-end",
-      "texto": "Prestação de serviço, com sistemas para empresas como a CasualConfort",
+      "texto": "Prestação de serviço para empresas como a CasualConfort",
       "inicio": 6,
       "anos": 2,
       "agora": "agora ponta"
@@ -48,7 +48,7 @@
     {
       "quando": "2025 – 2026",
       "nome": "Doenças em folhas de café",
-      "texto": "Iniciação científica: classificação com redes neurais, PIBIC/FAPEMIG",
+      "texto": "Iniciação científica, PIBIC/FAPEMIG. CNN própria com 98,95% de acurácia",
       "inicio": 6,
       "anos": 2,
       "agora": "ponta"
@@ -64,7 +64,7 @@
     {
       "quando": "2019 – 2023",
       "nome": "Espumaju",
-      "texto": "Auxiliar de produção e técnico de informática, hardware e software",
+      "texto": "Produção e, depois, suporte de informática",
       "inicio": 0,
       "anos": 5,
       "agora": ""
@@ -79,7 +79,6 @@
     }
   ],
   "contatoTitulo": "Vamos conversar?",
-  "contatoTexto": "Tem uma pesquisa ou uma ideia? Me manda uma mensagem.",
   "copiar": "Copiar endereço",
   "copiado": "Copiado",
   "rodapeTexto": "Engenheiro de Software",
@@ -111,7 +110,7 @@
     {
       "onde": "SBQS 2026, Simpósio Brasileiro de Qualidade de Software",
       "nome": "An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java",
-      "texto": "Comparamos ferramentas de teste que já existiam com testes escritos por modelos de linguagem, em duas linguagens.",
+      "texto": "Pynguin e Randoop contra Codex e GitHub Copilot. Em Python, o Codex teve a maior cobertura com menos testes; em Java, o Randoop liderou.",
       "links": [
         {
           "rotulo": "Ler o artigo",
@@ -122,7 +121,7 @@
     {
       "onde": "Em preparação para o JIS, Journal on Interactive Systems",
       "nome": "Assessment of the Accessibility of the Gov.br Portal: Barriers and Opportunities",
-      "texto": "Ferramentas automáticas e revisão manual medem quem fica de fora do portal do governo brasileiro.",
+      "texto": "Acessibilidade do portal do governo medida por ferramentas automáticas e revisão manual.",
       "links": []
     }
   ],
@@ -141,8 +140,8 @@
   "sistemas": [
     {
       "nome": "No Corre!",
-      "texto": "PWA de controle financeiro para entregadores. Junta ganhos, gastos, contas e manutenção da moto, e mostra o saldo na hora.",
-      "papel": "Projeto próprio, do banco de dados à interface.",
+      "texto": "Controle financeiro para entregadores: ganhos, gastos, contas e manutenção da moto.",
+      "papel": "Autor único.",
       "tecnicas": "Next.js 16, React 19, TypeScript, TanStack Query, Supabase",
       "forma": "celulares",
       "telas": [
@@ -161,9 +160,9 @@
       ],
       "links": [],
       "pontos": [
-        "Regras de acesso no próprio Postgres (RLS): cada conta só alcança os próprios dados",
-        "Dinheiro em tipo exato, com as regras garantidas por constraints e triggers",
-        "Banco versionado em 22 migrations e 54 testes automatizados"
+        "Row Level Security no Postgres isola os dados de cada conta",
+        "Constraints e triggers barram valores inválidos no banco",
+        "22 migrations versionadas e 54 testes automatizados"
       ],
       "camadas": [
         {
@@ -186,8 +185,8 @@
     },
     {
       "nome": "CasualSoft",
-      "texto": "Produção e estoque de uma fábrica de calçados. Cada pedido vira fichas com código de barras, seguidas setor a setor, do corte à expedição.",
-      "papel": "Em equipe, no back-end: produtos, fichas, pedidos, relatórios e estoque.",
+      "texto": "Produção e estoque de uma fábrica de calçados, com fichas por código de barras do corte à expedição.",
+      "papel": "Em equipe. Fiz produtos, fichas, pedidos, relatórios e estoque no back-end.",
       "tecnicas": "Node.js, Express, MySQL, JavaScript",
       "forma": "",
       "telas": [
@@ -202,9 +201,9 @@
       ],
       "links": [],
       "pontos": [
-        "API REST separada em rotas, controladores e repositórios",
-        "Histórico de cada ficha, com setor, data e hora de toda movimentação",
-        "Relatórios, impressão e plano diário montados a partir do MySQL"
+        "API REST em rotas, controladores e repositórios",
+        "Rastreio de cada ficha por setor, data e hora",
+        "Relatórios e plano diário gerados do MySQL"
       ],
       "camadas": [
         {
@@ -227,8 +226,8 @@
     },
     {
       "nome": "SESSPSoft",
-      "texto": "Auxílio Atleta da prefeitura, do pedido à prestação de contas. O atleta usa o celular; a Secretaria analisa e libera a verba no painel.",
-      "papel": "Em equipe. Minha parte: estrutura inicial, autenticação e cadastro do atleta.",
+      "texto": "Auxílio Atleta da prefeitura, da inscrição à prestação de contas.",
+      "papel": "Em equipe. Fiz a estrutura inicial, a autenticação e o cadastro do atleta.",
       "tecnicas": "JavaScript, Cloudflare Functions, Supabase",
       "forma": "",
       "telas": [
@@ -248,9 +247,9 @@
         }
       ],
       "pontos": [
-        "API sem servidor em Cloudflare Functions, com a permissão conferida também no banco",
-        "Sessão em cookie HttpOnly e verificação em duas etapas para a Secretaria",
-        "Testes automatizados da API, das regras e das permissões"
+        "API em Cloudflare Functions, com permissões conferidas também no banco",
+        "Sessão em cookie HttpOnly e verificação em duas etapas",
+        "Testes da API, das regras e das permissões"
       ],
       "camadas": [
         {
@@ -273,8 +272,8 @@
     },
     {
       "nome": "Carioca Açaí",
-      "texto": "Pedidos de uma loja de açaí. O cliente monta o copo e acompanha o preparo; o dono cuida de pedidos, cardápio, horários e vendas em um painel.",
-      "papel": "Projeto próprio, da página de entrada à API. Versão de demonstração.",
+      "texto": "Pedidos online de uma loja de açaí, com painel para o dono.",
+      "papel": "Autor único. Versão de demonstração.",
       "tecnicas": "Node.js, Express, Postgres, JavaScript",
       "forma": "",
       "telas": [
@@ -294,9 +293,9 @@
         }
       ],
       "pontos": [
-        "O preço é sempre calculado no servidor; valor vindo do navegador é ignorado",
-        "Um único módulo de regras serve à API e à demonstração",
-        "Valores em centavos e uma chave aleatória para acompanhar cada pedido"
+        "Preço calculado só no servidor",
+        "Um módulo de regras para a API e a demonstração",
+        "Valores em centavos, sem erro de arredondamento"
       ],
       "camadas": [
         {
@@ -330,7 +329,7 @@
           "url": ""
         }
       ],
-      "texto": "Site pessoal em inglês, português e espanhol. Um gerador próprio em Node monta as páginas estáticas, e as telas em 3D que giram em volta do retrato usam só CSS e JavaScript.",
+      "texto": "Site pessoal em três idiomas, com telas em 3D ao redor do retrato. Um gerador em Node monta as páginas.",
       "tecnicas": "Node.js, HTML, CSS e JavaScript, sem dependências"
     },
     {
@@ -343,12 +342,12 @@
           "url": ""
         }
       ],
-      "texto": "Site de uma escola de jiu-jitsu. Uma cena 3D ligada à rolagem leva dois lutadores da pegada ao armlock.",
+      "texto": "Escola de jiu-jitsu. A rolagem conduz dois lutadores em 3D, da pegada ao armlock.",
       "tecnicas": "three.js, JavaScript, HTML e CSS"
     },
     {
       "nome": "Zé Store",
-      "texto": "Loja de demonstração sem framework nem etapa de build. O carrinho se mantém igual entre abas abertas, e o vidro da barra curva o que passa atrás com um mapa de deslocamento.",
+      "texto": "Loja de demonstração, com carrinho sincronizado entre abas e uma barra de vidro com refração.",
       "tecnicas": "JavaScript puro, HTML e CSS",
       "imagem": "ze-store",
       "parada": "ze-store",
@@ -365,7 +364,7 @@
     },
     {
       "nome": "Saint Seiya RAG",
-      "texto": "Perguntas e respostas sobre Cavaleiros do Zodíaco, tudo no próprio computador. Junta busca por palavras e por significado, mostra as fontes e acertou 24 das 27 perguntas do teste.",
+      "texto": "Perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e fontes citadas. Roda no próprio computador e acertou 24 de 27 no teste.",
       "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "parada": "saint-seiya",
@@ -378,7 +377,7 @@
     },
     {
       "nome": "Flappy Hands",
-      "texto": "Flappy Bird controlado pela mão. O MediaPipe segue 21 pontos em uma thread separada, e as distâncias são medidas pela palma, então funciona perto ou longe da câmera.",
+      "texto": "Flappy Bird controlado pela mão, com 21 pontos rastreados pela câmera em uma thread separada.",
       "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "parada": "flappy-hands-parado",
