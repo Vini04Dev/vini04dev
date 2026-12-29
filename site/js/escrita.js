@@ -1,4 +1,6 @@
 // Escreve e apaga as palavras da apresentação, como quem digita
+import { calmo } from './calmo.js';
+
 const alvo = document.querySelector('.escrita');
 const ler = i => document.querySelectorAll('.palavras span')[i].textContent + '.', total = document.querySelectorAll('.palavras span').length;
 let vez = 0;
@@ -22,4 +24,4 @@ async function escrever() {
 }
 // Trocou o idioma: mostra a mesma frase na outra língua
 addEventListener('idioma', () => { alvo.textContent = ler(vez); });
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) escrever();
+if (!calmo) escrever();

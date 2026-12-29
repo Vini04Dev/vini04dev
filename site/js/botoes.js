@@ -1,5 +1,6 @@
 // A luz do botão segue o mouse, e ele se inclina um pouco na direção dela
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { calmo } from './calmo.js';
+
 for (const botao of document.querySelectorAll('.botao')) {
     botao.addEventListener('pointermove', e => {
         const r = botao.getBoundingClientRect(), x = e.clientX - r.x, y = e.clientY - r.y;
