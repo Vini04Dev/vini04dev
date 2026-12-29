@@ -8,7 +8,7 @@ const itens = [...palco.querySelectorAll('article')], n = itens.length, passos =
 const cabe = matchMedia('(min-width: 861px) and (min-height: 34rem) and (prefers-reduced-motion: no-preference), (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
 const canvas = document.createElement('canvas'), mundo = criarMundo(canvas, itens);
 // Em telas: o mergulho e o tempo de cada projeto
-const MERGULHO = 1.15, CADA = 1.35;
+const MERGULHO = 1.15, CADA = 1.35, FIM = MERGULHO + n * CADA + 1.1;
 const cursor = { x: 0, y: 0, ax: 0, ay: 0 }, temaClaro = () => document.documentElement.dataset.tema === 'claro' ? 1 : 0;
 let frente = 0, visto = 0, antes = 0, rodando = false, viva = false, claro = temaClaro();
 
@@ -51,16 +51,17 @@ function quadro(agora) {
     antes = agora;
     // Pulos longos, como um clique no menu, não atravessam o corredor inteiro
     visto = Math.abs(falta) > 2.5 ? alvo() : visto + falta * (1 - Math.exp(-passou * 11));
-    if (visto > MERGULHO + n * CADA + 1.1 || !viva) { rodando = false; return; }
+    if (!viva) { rodando = false; return; }
     cursor.ax += (cursor.x - cursor.ax) * (1 - Math.exp(-passou * 5));
     cursor.ay += (cursor.y - cursor.ay) * (1 - Math.exp(-passou * 5));
     claro += (temaClaro() - claro) * (1 - Math.exp(-passou * 8));
     const estado = posicionar(visto);
     if (visto > .02) mundo.desenhar({ ...estado, mx: cursor.ax, my: cursor.ay, tempo: agora / 1000 % 3600, claro });
-    requestAnimationFrame(quadro);
+    if (visto > FIM && alvo() > FIM) rodando = false;
+    else requestAnimationFrame(quadro);
 }
 function acordar() {
-    if (rodando || !viva || alvo() > MERGULHO + n * CADA + 1.1) return;
+    if (rodando || !viva || (visto > FIM && alvo() > FIM)) return;
     rodando = true;
     antes = performance.now();
     requestAnimationFrame(quadro);
