@@ -107,13 +107,13 @@ h1 span { display: block; }
     .tecnologias { gap: .3rem 1.3rem; margin-top: 1.1rem; }
     .links { margin-top: 1.7rem; }
 }
-@media (max-width: 860px) and (max-height: 780px) { .viva .palco { --l: min(100vw - 3rem, 34svh) !important; } }
-@media (max-width: 760px) and (max-height: 700px) {
-    .topo { --v: min(46vw, 24svh); gap: .6rem; padding: 3.6rem 1.5rem 5.4rem; }
-    .fala p { font-size: 1rem; }
-    .tecnologias { gap: .2rem 1rem; margin-top: .8rem; font-size: 1rem; }
-    .links { gap: .5rem; margin-top: 1.1rem; }
-    .links .botao { padding: .7rem 1.2rem; font-size: 1rem; }
+@media (max-width: 760px) {
+    .baixa .topo { --v: min(58vw, 27svh); gap: 1rem; padding: 3.8rem 1.5rem 6.4rem; }
+    .curta .topo { --v: min(46vw, max(5rem, 100svh - 31.5rem)); gap: .6rem; padding: 3.6rem 1.5rem 5.4rem; }
+    .curta .fala p { font-size: 1rem; }
+    .curta .tecnologias { gap: .2rem 1rem; margin-top: .8rem; font-size: 1rem; }
+    .curta .links { gap: .5rem; margin-top: 1.1rem; }
+    .curta .links .botao { padding: .7rem 1.2rem; font-size: 1rem; }
 }
 .calmo .escrita.parada::after, .calmo .botao.cheio, .calmo .atualizado::before { animation: none !important; }
 .calmo * { transition: none !important; }
@@ -168,8 +168,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .fala { opacity: calc(1 - var(--q, 0) * 3.6); filter: blur(calc(var(--q, 0) * 26px)); transform: translate3d(calc(var(--q, 0) * -7vw), calc(var(--q, 0) * -9svh), 0) scale(calc(1 + var(--q, 0) * .9)); transform-origin: 0 50%; }
 .viva #projetos { width: auto; margin-top: calc(-1 * max(100svh, 34rem)); padding-top: 0; scroll-margin-top: -238svh; }
 .viva .cena { height: calc((var(--telas) + 1) * 100svh); }
-.viva .palco { --l: min(50vw - 3rem, 46rem, 94svh); --lado: max(1.5rem, 50vw - 40rem); position: sticky; top: 0; display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1fr) var(--l); gap: 0 4rem; height: 100svh; padding: 5.4rem var(--lado) 1rem; overflow: clip; }
-.viva .mundo { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.viva .palco { --l: min(50vw - 3rem, 46rem, 94svh); --lado: max(1.5rem, 50vw - 40rem); position: sticky; top: 0; display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1fr) var(--l); gap: 0 4rem; height: 100svh; padding: 5.4rem var(--lado) 1rem; overflow-x: clip; }
+.viva .mundo { position: absolute; z-index: 1; inset: 0 0 auto; display: block; width: 100%; height: 100%; height: 100lvh; pointer-events: none; }
 /* O título nasce atrás dos aparelhos e se afasta quando eles chegam */
 .viva .palco > h2 { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: min(23vw, 46svh); color: transparent; background: linear-gradient(180deg, var(--tinta) 30%, rgb(var(--fio) / .2) 72%); -webkit-background-clip: text; background-clip: text; opacity: calc(var(--vem) - var(--vai) * 1.1); transform: scale(calc(1.22 - var(--vem) * .22 - var(--vai) * .14)); }
 .viva .palco > h3 { z-index: 2; grid-area: 2 / 1; opacity: calc(var(--m) * 8 - 7 - var(--w, 0) * 1.5); }
@@ -177,6 +177,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .viva .mostra { grid-area: 1 / 2 / 6; place-self: center; width: 100%; opacity: 0; pointer-events: none; }
 .viva .dizer { z-index: 2; grid-area: 4 / 1; align-self: start; opacity: calc(1 - max(var(--d) * 2.6, var(--d) * -11)); translate: calc(var(--dx) * 9rem) calc(var(--dy) * 7rem); }
 .viva .longe .dizer { pointer-events: none; }
+/* Cada texto que se mexe em uma camada própria: sem isso o Safari deixa restos da frase anterior */
+.viva .perto .dizer, .viva .perto .virada > * { will-change: opacity, transform; }
 .viva .virada { display: grid; align-items: start; }
 .viva .virada > * { grid-area: 1 / 1; }
 .viva .virada p { opacity: calc(1 - var(--a) * 3); translate: 0 calc(var(--a) * -1.4rem); }
@@ -198,7 +200,8 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .palco article { grid-template-columns: 1fr; gap: 3.4rem; }
     .viva .palco { --l: min(100vw - 3rem, 40svh); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; padding-block: 5.2rem 6.6rem; }
     .viva .palco > h2 { bottom: 36svh; }
-    .viva .palco > h3 { grid-area: 1 / 1; }
+    /* As camadas abertas ocupam o lugar do título, que volta quando elas se fecham */
+    .viva .palco > h3 { grid-area: 1 / 1; opacity: calc(var(--m) * 8 - 7 - var(--w, 0) * 1.5 - var(--a) * 2.5); }
     .viva .mostra { grid-area: 2 / 1; width: var(--l); margin-top: 1.5rem; }
     .viva .dizer { grid-area: 3 / 1; align-self: end; }
     .dizer p { margin-top: .8rem; }
@@ -207,16 +210,20 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .viva .passos { display: none; }
 }
 /* Celular baixo: os pontos técnicos ocupam o lugar do papel e das tecnologias, para as telas caberem */
-@media (max-width: 860px) and (max-height: 52rem) {
-    .viva .palco { --l: min(100vw - 3rem, 31svh); padding-block: 4.6rem 6.2rem; }
-    .viva .mostra { align-self: start; margin-top: 1rem; }
-    .viva .dizer p { margin-top: .5rem; }
-    .viva .dizer .tecnicas { font-size: .9rem; line-height: 1.4; }
-    .viva .dizer .acoes { margin-top: .8rem; }
-    .viva .virada { position: relative; }
-    .viva .virada ul { position: absolute; }
-    .viva .dizer > .tecnicas { translate: none; opacity: calc(1 - var(--a) * 3); }
-    .viva .dizer > .acoes { translate: none; }
+@media (max-width: 860px) {
+    .baixa.viva .palco { --l: min(100vw - 3rem, 49svh); padding-block: 4.6rem 6.2rem; }
+    .baixa.viva .mostra { align-self: start; margin-top: 1rem; }
+    .baixa.viva .dizer p { margin-top: .5rem; }
+    .baixa.viva .dizer .tecnicas { font-size: .9rem; line-height: 1.4; }
+    .baixa.viva .dizer .acoes { margin-top: .8rem; }
+    .curta.viva .palco { --l: min(100vw - 3rem, 41svh); padding-block: 4.2rem 5.6rem; }
+    .curta.viva .mostra { margin-top: .4rem; }
+    .curta.viva .virada p, .curta.viva .virada ul { font-size: 1rem; line-height: 1.38; }
+    .curta.viva .dizer .tecnicas { font-size: .85rem; line-height: 1.35; }
+    .baixa.viva .virada { position: relative; }
+    .baixa.viva .virada ul { position: absolute; }
+    .baixa.viva .dizer > .tecnicas { translate: none; opacity: calc(1 - var(--a) * 3); }
+    .baixa.viva .dizer > .acoes { margin-top: calc(.8rem + var(--sobra, 0px)); translate: 0 calc((1 - min(1, var(--a) * 3)) * var(--sobra, 0px) * -1); }
 }
 
 /* Sites e protótipos: um baralho. Cada carta sobe, cobre a anterior, e a coberta recua para o fundo.
@@ -240,12 +247,12 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
     .janelas article { grid-template-columns: 1fr; gap: 1.2rem; }
     .janelas article > div { padding: 0 .6rem .8rem; }
 }
-@media (min-height: 40rem) {
-    .funda .janelas { gap: 46svh; }
-    /* Depois da última carta sobra um espaço, para ela também ter o tempo dela */
-    .funda .janelas::after { content: ''; }
-    .funda .janelas article { will-change: transform; position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; filter: brightness(calc(1 - var(--r, 0) * .45)); }
-}
+.alta.funda .janelas { gap: 46svh; }
+/* Depois da última carta sobra um espaço, para ela também ter o tempo dela */
+.alta.funda .janelas::after { content: ''; }
+.alta.funda .janelas article { will-change: transform; position: sticky; top: calc(50svh - var(--h, 60svh) / 2 + var(--i) * .7rem); transform: perspective(1600px) translateY(calc(var(--r, 0) * -1.6rem)) translateZ(calc(var(--r, 0) * -190px)) rotateX(calc((1 - var(--v, 1)) * 34deg - var(--r, 0) * 5deg)); transform-origin: 50% 100%; }
+/* A coberta escurece com um véu, bem mais leve para a placa de vídeo do que um filtro sobre a gravação */
+.alta.funda .janelas article::after { content: ''; position: absolute; inset: 0; background: #000; border-radius: inherit; opacity: calc(var(--r, 0) * .45); pointer-events: none; }
 
 /* Tecnologias: as palavras vêm de profundidades diferentes e se juntam no mesmo plano. --s é a união, de 0 a 1 */
 .area { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem 3rem; padding-block: clamp(1.8rem, 3.4vw, 3rem); border-top: 1px solid rgb(var(--fio) / .14); }
@@ -255,6 +262,11 @@ h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .area button { padding: .1em 0; color: inherit; font: 600 clamp(1.75rem, 4.3vw, 3.7rem)/1.18 Figtree, sans-serif; letter-spacing: -.045em; background: none; border: 0; cursor: pointer; transition: opacity .35s; }
 .area ul:has(button:is(:hover, :focus-visible, .aqui)) button:not(:hover, :focus-visible, .aqui) { opacity: .32; }
 .juntando li { opacity: calc(var(--s) * 1.5 - .1); filter: blur(calc((1 - var(--s)) * var(--f) * 1px)); transform: translate3d(calc((1 - var(--s)) * var(--x) * 1vw), calc((1 - var(--s)) * var(--y) * 1rem), calc((1 - var(--s)) * var(--z) * 1px)); }
+/* No celular o texto chega sem desfoque: refazer o desfoque a cada quadro pesa e borra a leitura */
+@media (max-width: 860px) { .viva .fala, .funda h2.vindo, .viva .janelas-titulo, .juntando li { filter: none; }
+    /* Sem o desfoque, as palavras só aparecem quando já não estão umas sobre as outras */
+    .juntando li { opacity: calc(var(--s) * 3 - 2); transform: translate3d(0, calc((1 - var(--s)) * var(--y) * .5rem), calc((1 - var(--s)) * var(--z) * .4px)); }
+}
 @media (max-width: 860px) { .area { grid-template-columns: 1fr; } .area p { min-height: 1.5em; } }
 
 /* Por dentro dos sistemas: um anel de ícones com espessura de verdade, que gira com a mão */

@@ -25,6 +25,20 @@ try { if (sessionStorage.lugar && performance.getEntriesByType('navigation')[0].
 setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 </script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
+<script>
+// Altura da tela com as barras do navegador abertas, igual ao svh do CSS. No celular elas somem durante a
+// rolagem, então os cortes de altura são classes: um @media trocaria o desenho da página no meio do caminho
+function medirAltura() {
+    const raiz = document.documentElement, regua = document.createElement('div');
+    regua.style.cssText = 'position:fixed;width:0;height:100svh';
+    raiz.append(regua);
+    const altura = regua.getBoundingClientRect().height || innerHeight;
+    regua.remove();
+    for (const [classe, vale] of [['baixa', altura <= 832], ['curta', altura <= 700], ['alta', altura >= 640]]) raiz.classList.toggle(classe, vale);
+    return altura;
+}
+medirAltura();
+</script>
 <link rel="stylesheet" href="/estilo.css">
 <script type="module" src="/js/abertura.js"></script>
 <script type="module" src="/js/topo.js"></script>
@@ -94,7 +108,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     </div>
                     <div class="mostra {{forma}}">
                         <ol class="camadas" aria-hidden="true">{{#camadas}}<li><b>{{camada}}</b> {{feita}}</li>{{/camadas}}</ol>
-                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="{{alt}}" loading="lazy">{{/telas}}
+                        {{#telas}}<img class="{{tipo}}" src="/img/projetos/{{arquivo}}.webp" alt="{{alt}}" loading="lazy" decoding="async">{{/telas}}
                     </div>
                 </article>{{/sistemas}}
                 <span class="poleiro"></span>
@@ -104,7 +118,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
         <div class="chegada"><h3 class="janelas-titulo">{{sitesTitulo}}<span class="poleiro"></span></h3></div>
         <div class="janelas">{{#sites}}
             <article>
-                <picture data-video="{{video}}"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy"></picture>
+                <picture data-video="{{video}}"><img src="/img/projetos/{{imagem}}.webp" alt="{{alt}}" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>{{nome}}</h4>
                     <p>{{texto}}</p>
@@ -186,7 +200,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             <div>
                 <h3>{{certificadosTitulo}}</h3>
                 <ul>{{#certificados}}
-                    <li>{{#selo}}<img src="/img/selos/{{imagemSelo}}.webp" alt="{{altSelo}}" width="160" height="160" loading="lazy">{{/selo}}<div><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div></li>{{/certificados}}
+                    <li>{{#selo}}<img src="/img/selos/{{imagemSelo}}.webp" alt="{{altSelo}}" width="160" height="160" loading="lazy" decoding="async">{{/selo}}<div><h4>{{nome}}</h4><p>{{texto}}</p>{{#links}}<a class="botao" href="{{url}}">{{rotulo}}</a>{{/links}}</div></li>{{/certificados}}
                 </ul>
             </div>
             <div>
@@ -228,8 +242,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <div class="ficha">
         <button type="button" class="fechar" aria-label="{{fecharDetalhe}}"></button>
         <div class="capa">
-            <img class="letreiro" src="/img/sistemas/letreiro-{{id}}.webp" alt="" loading="lazy">
-            <img class="icone" src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" loading="lazy">
+            <img class="letreiro" src="/img/sistemas/letreiro-{{id}}.webp" alt="" loading="lazy" decoding="async">
+            <img class="icone" src="/img/sistemas/icone-{{id}}.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <div class="resumo">
             <div>
@@ -244,7 +258,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             <div class="janela {{janela}}">
                 <div class="visor" role="region" aria-label="{{telasRotulo}}" tabindex="0">{{#landing}}
                     <div class="filme" data-filme="/video/landing-{{id}}"><video muted playsinline preload="none" poster="/img/sistemas/landing-{{id}}.webp" aria-label="{{altLanding}}"></video></div>{{/landing}}{{#telasDele}}
-                    <figure class="{{corte}}"><figcaption>{{tela}}</figcaption><img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" width="{{larguraTela}}" height="{{alturaTela}}" loading="lazy"></figure>{{/telasDele}}
+                    <figure class="{{corte}}"><figcaption>{{tela}}</figcaption><img src="/img/sistemas/tela-{{id}}-{{numero}}.webp" alt="{{altTela}}" width="{{larguraTela}}" height="{{alturaTela}}" loading="lazy" decoding="async"></figure>{{/telasDele}}
                 </div>
                 <p class="dica">{{roleJanela}}</p>
             </div>

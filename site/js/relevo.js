@@ -1,6 +1,7 @@
 // O ano no GitHub em relevo: o calendário chega deitado, visto de cima, e as colunas crescem
 // enquanto a câmera desce até a altura delas
 import { calmo } from './calmo.js';
+import { preparar } from './tela.js';
 import { criarPrograma, ESTUDIO, girar, mover, placa, suave, vezes } from './malhas.js';
 
 const VERTICE = `
@@ -131,5 +132,6 @@ function comecar() {
         if (e.isIntersecting && !visivel) { antes = performance.now(); requestAnimationFrame(desenhar); }
         visivel = e.isIntersecting;
     }).observe(canvas);
+    preparar(() => { if (!visivel) desenhar(performance.now()); });
 }
 if (gl) comecar();
