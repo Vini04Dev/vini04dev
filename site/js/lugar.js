@@ -3,10 +3,11 @@
 import { alturaDoSistema, sistemaNaTela } from './cena.js';
 import { alturaDoSite } from './profundidade.js';
 import { chegar } from './salto.js';
+import { tela } from './tela.js';
 
 const raiz = document.documentElement;
 const trechos = [...document.querySelectorAll('.topo, .palco > article, .janelas > article, .por-dentro, .github, .area, .artigo, .trajetoria li, .saberes, .contato')];
-const forma = () => [innerWidth, innerHeight, raiz.scrollHeight, raiz.classList.contains('viva')].join();
+const forma = () => [tela.largura, tela.altura, raiz.scrollHeight, raiz.classList.contains('viva')].join();
 
 function anotar() {
     if (raiz.classList.contains('voltando')) return;
