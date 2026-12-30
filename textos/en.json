@@ -161,7 +161,12 @@
           "alt": "Weekly summary with balance and deliveries"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://no-corre-pwa.vercel.app"
+        }
+      ],
       "pontos": [
         "Row Level Security, constraints and triggers in Postgres",
         "Database versioned in 22 migrations, with 54 automated tests",
@@ -197,11 +202,6 @@
           "arquivo": "casualsoft-plano",
           "tipo": "tela",
           "alt": "Daily plan with charts of orders and production"
-        },
-        {
-          "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre",
-          "alt": "List of job tickets with code and sector"
         }
       ],
       "links": [],
@@ -237,17 +237,16 @@
       "forma": "",
       "telas": [
         {
-          "arquivo": "sesspsoft-painel",
+          "arquivo": "sesspsoft-entrada",
           "tipo": "tela",
-          "alt": "Department dashboard with amounts and requests by status"
-        },
-        {
-          "arquivo": "sesspsoft-celular",
-          "tipo": "celular",
-          "alt": "Athlete home screen on a phone"
+          "alt": "Portal home page, with the sports hall in the background"
         }
       ],
       "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://sesspsoft.pages.dev"
+        },
         {
           "rotulo": "See documents",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
@@ -297,8 +296,8 @@
       ],
       "links": [
         {
-          "rotulo": "See code",
-          "url": "https://github.com/Vini04Dev/carioca-acai"
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/carioca-acai-demo/"
         }
       ],
       "pontos": [
@@ -334,7 +333,7 @@
       "links": [
         {
           "rotulo": "Visit",
-          "url": ""
+          "url": "https://vini04dev.github.io/marcus-neto/"
         }
       ],
       "texto": "Corporate website developed for an entrepreneur’s personal brand.",
@@ -347,12 +346,16 @@
       "links": [
         {
           "rotulo": "Visit",
-          "url": ""
+          "url": "https://vini04dev.github.io/delgado-team/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/delgado-team"
         }
       ],
       "texto": "Landing page developed for a jiu-jitsu school in São Sebastião do Paraíso, Brazil.",
       "tecnicas": "three.js, JavaScript, HTML and CSS",
-      "alt": "School home page, with students on the mat"
+      "alt": "School home page, featuring its sensei"
     },
     {
       "nome": "Zé Store",
@@ -372,11 +375,32 @@
       "alt": "Home page with the store brand"
     },
     {
+      "nome": "Meu Sítio",
+      "texto": "App for logging a small farm’s harvest and checking each day’s total. It installs on the phone and works offline.",
+      "tecnicas": "React, TypeScript, Dexie and PWA",
+      "imagem": "meu-sitio",
+      "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/meu-sitio/"
+        },
+        {
+          "rotulo": "Code",
+          "url": "https://github.com/Vini04Dev/meu-sitio"
+        }
+      ],
+      "alt": "Harvest log and daily summary on the phone"
+    },
+    {
       "nome": "Saint Seiya RAG",
       "texto": "Question and answer assistant about Saint Seiya, with hybrid search and a local model. It got 24 of 27 test questions right.",
       "tecnicas": "Python, Flask, BM25, embeddings and Qwen2.5",
       "imagem": "saint-seiya",
       "links": [
+        {
+          "rotulo": "Visit",
+          "url": "https://vini04dev.github.io/saint-seiya-rag/"
+        },
         {
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/saint-seiya-rag"
@@ -390,6 +414,10 @@
       "tecnicas": "Python, MediaPipe and pygame",
       "imagem": "flappy-hands",
       "links": [
+        {
+          "rotulo": "Play",
+          "url": "https://vini04dev.github.io/flappy-hands/"
+        },
         {
           "rotulo": "Code",
           "url": "https://github.com/Vini04Dev/flappy-hands"
@@ -407,7 +435,7 @@
   "arquiteturaTitulo": "Architecture",
   "decisoesTitulo": "Engineering decisions",
   "roleJanela": "Scroll inside the screen to see it all",
-  "telasRotulo": "System screens",
+  "telasRotulo": "Inside the screen",
   "proximo": "Next:",
   "legendaMapa": [
     {
@@ -443,33 +471,12 @@
       "situacao": "Beta, with more than 20 users",
       "frase": "Personal finance for motorcycle couriers.",
       "descricao": "Couriers log rides, expenses and bills in a few taps and see their balance for the day, week and month. They also track goals, wallets and motorcycle maintenance. It installs straight from the browser.",
-      "telasDele": [
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Home",
-          "altTela": "Home, with weekly balance, income and expenses"
-        },
-        {
-          "numero": 2,
-          "tela": "Income",
-          "altTela": "Logging income"
-        },
-        {
-          "numero": 3,
-          "tela": "Reports",
-          "altTela": "Reports on earnings, expenses and hours"
-        },
-        {
-          "numero": 4,
-          "tela": "Wallets",
-          "altTela": "Wallets, with balance and transactions"
-        },
-        {
-          "numero": 5,
-          "tela": "Motorcycle",
-          "altTela": "Motorcycle health, with parts up to date and overdue"
+          "altLanding": "No Corre! landing page, animated by scrolling"
         }
       ],
+      "telasDele": [],
       "resumo": "Next.js and Supabase, with access decided in the database",
       "colunas": [
         {
@@ -544,32 +551,16 @@
       "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
       "situacao": "Since 2025",
       "frase": "Production and stock for a shoe factory.",
-      "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. The system also handles materials, stock, barcode labels, the daily plan and reports.",
+      "descricao": "Each order becomes production sheets that move through the factory’s departments until shipping. Labels and sheets are printed with barcodes and scanned throughout the workday. The system also handles materials, stock, the daily plan and reports.",
+      "landing": [],
       "telasDele": [
-        {
-          "numero": 1,
-          "tela": "Dashboard",
-          "altTela": "Stock dashboard, with charts"
-        },
         {
           "numero": 2,
           "tela": "Daily plan",
-          "altTela": "Daily plan of orders and sheets"
-        },
-        {
-          "numero": 3,
-          "tela": "Sheets",
-          "altTela": "List of production sheets"
-        },
-        {
-          "numero": 4,
-          "tela": "Move sheet",
-          "altTela": "Moving sheets between departments"
-        },
-        {
-          "numero": 5,
-          "tela": "Sheet",
-          "altTela": "Production sheet ready to print"
+          "altTela": "Daily plan of orders and sheets",
+          "larguraTela": 1200,
+          "alturaTela": 750,
+          "corte": ""
         }
       ],
       "resumo": "A custom layered API, on a local server",
@@ -626,7 +617,8 @@
         "Every move between departments is saved with date and time, so each sheet keeps its own history.",
         "The label’s barcode is generated in the browser, ready to print.",
         "Every stock entry and exit leaves a record."
-      ]
+      ],
+      "papel": "Team project. Responsible for building the entire back end, designing and creating the database, training and user experience. I am now working on the migration from the local architecture to the cloud."
     },
     {
       "id": "sesspsoft",
@@ -643,31 +635,15 @@
       "situacao": "For the city’s Sports Department",
       "frase": "Financial aid for the city’s athletes.",
       "descricao": "Athletes request the grant, send documents and report expenses from their phones. The Sports Department reviews, asks for corrections, releases the funds and tracks the yearly budget. Each case keeps its own timeline.",
+      "landing": [],
       "telasDele": [
         {
           "numero": 1,
-          "tela": "Athlete",
-          "altTela": "Athlete home"
-        },
-        {
-          "numero": 2,
-          "tela": "Request",
-          "altTela": "Competition details in the grant request"
-        },
-        {
-          "numero": 3,
-          "tela": "Department",
-          "altTela": "Department dashboard, with the yearly budget"
-        },
-        {
-          "numero": 4,
-          "tela": "Review",
-          "altTela": "Reviewing a request"
-        },
-        {
-          "numero": 5,
-          "tela": "Expenses",
-          "altTela": "Reviewing an expense report"
+          "tela": "Portal entrance",
+          "altTela": "Portal entrance page",
+          "larguraTela": 1200,
+          "alturaTela": 812,
+          "corte": ""
         }
       ],
       "resumo": "Serverless modular monolith",
@@ -754,36 +730,15 @@
         "OpenAPI"
       ],
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
-      "situacao": "Public code on GitHub",
+      "situacao": "Live demo",
       "frase": "Online store and order dashboard for an açaí shop.",
-      "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order with a sound alert, organizes the queue and sees sales, peak hours and best sellers.",
-      "telasDele": [
+      "descricao": "Customers build their açaí on the phone and follow its preparation. The owner gets each order, organizes the queue and sees sales, peak hours and best sellers.",
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Site",
-          "altTela": "Landing page, with Rio’s mountains"
-        },
-        {
-          "numero": 2,
-          "tela": "Menu",
-          "altTela": "Menu with the products"
-        },
-        {
-          "numero": 3,
-          "tela": "Build",
-          "altTela": "Building an açaí, with size and toppings"
-        },
-        {
-          "numero": 4,
-          "tela": "Orders",
-          "altTela": "Orders in columns, on the owner dashboard"
-        },
-        {
-          "numero": 5,
-          "tela": "Sales",
-          "altTela": "Sales by day and by hour"
+          "altLanding": "Carioca Açaí landing page, animated by scrolling"
         }
       ],
+      "telasDele": [],
       "resumo": "One API and a single rules module",
       "colunas": [
         {
@@ -922,6 +877,10 @@
         {
           "tecnologia": "Figma",
           "uso": "Prototyping, redesign, brand identity, briefing and moodboard"
+        },
+        {
+          "tecnologia": "Cinema 4D",
+          "uso": "3D modeling, lighting and animation"
         }
       ]
     },
@@ -1003,12 +962,65 @@
           "uso": "Hosting, serverless functions and cache"
         },
         {
+          "tecnologia": "Vercel",
+          "uso": "Continuous deployment and a preview for each branch"
+        },
+        {
           "tecnologia": "Git",
           "uso": "Versioning, one branch per task and history"
         },
         {
           "tecnologia": "GitHub",
           "uso": "Pull requests, review and continuous integration"
+        }
+      ]
+    },
+    {
+      "area": "Process and standards",
+      "itens": [
+        {
+          "tecnologia": "Scrum",
+          "uso": "Sprints, roles and short team deliveries"
+        },
+        {
+          "tecnologia": "Kanban",
+          "uso": "Visual flow and limited work in progress"
+        },
+        {
+          "tecnologia": "Jira",
+          "uso": "Backlog, sprints and task tracking"
+        },
+        {
+          "tecnologia": "Trello",
+          "uso": "Task boards and priorities"
+        },
+        {
+          "tecnologia": "GitFlow",
+          "uso": "Production, development and task branches"
+        },
+        {
+          "tecnologia": "LGPD",
+          "uso": "Personal data protection in Brazil"
+        },
+        {
+          "tecnologia": "GDPR",
+          "uso": "Personal data protection in the European Union"
+        },
+        {
+          "tecnologia": "CCPA",
+          "uso": "Consumer privacy in California"
+        },
+        {
+          "tecnologia": "WCAG",
+          "uso": "Contrast, keyboard and screen readers"
+        },
+        {
+          "tecnologia": "eMAG",
+          "uso": "Accessibility for Brazilian government websites"
+        },
+        {
+          "tecnologia": "ABNT NBR 17225",
+          "uso": "Brazilian web accessibility standard"
         }
       ]
     }

@@ -161,7 +161,12 @@
           "alt": "Resumo da semana, com saldo e entregas"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://no-corre-pwa.vercel.app"
+        }
+      ],
       "pontos": [
         "Row Level Security, constraints e triggers no Postgres",
         "Banco versionado em 22 migrations e 54 testes automatizados",
@@ -197,11 +202,6 @@
           "arquivo": "casualsoft-plano",
           "tipo": "tela",
           "alt": "Plano diário, com gráficos de pedidos e produção"
-        },
-        {
-          "arquivo": "casualsoft-fichas",
-          "tipo": "tela sobre",
-          "alt": "Lista de fichas com código e setor"
         }
       ],
       "links": [],
@@ -237,17 +237,16 @@
       "forma": "",
       "telas": [
         {
-          "arquivo": "sesspsoft-painel",
+          "arquivo": "sesspsoft-entrada",
           "tipo": "tela",
-          "alt": "Painel da Secretaria, com valores e pedidos por situação"
-        },
-        {
-          "arquivo": "sesspsoft-celular",
-          "tipo": "celular",
-          "alt": "Início do atleta no celular"
+          "alt": "Página de entrada do portal, com o ginásio ao fundo"
         }
       ],
       "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://sesspsoft.pages.dev"
+        },
         {
           "rotulo": "Ver documentação",
           "url": "https://github.com/Vini04Dev/SESSPSoft-Documents"
@@ -297,8 +296,8 @@
       ],
       "links": [
         {
-          "rotulo": "Ver código",
-          "url": "https://github.com/Vini04Dev/carioca-acai"
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/carioca-acai-demo/"
         }
       ],
       "pontos": [
@@ -334,7 +333,7 @@
       "links": [
         {
           "rotulo": "Ver no ar",
-          "url": ""
+          "url": "https://vini04dev.github.io/marcus-neto/"
         }
       ],
       "texto": "Site institucional desenvolvido para a marca pessoal de um empresário.",
@@ -347,12 +346,16 @@
       "links": [
         {
           "rotulo": "Ver no ar",
-          "url": ""
+          "url": "https://vini04dev.github.io/delgado-team/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/delgado-team"
         }
       ],
       "texto": "Landing page desenvolvida para uma escola de jiu-jítsu de São Sebastião do Paraíso.",
       "tecnicas": "three.js, JavaScript, HTML e CSS",
-      "alt": "Página inicial da escola, com alunos no tatame"
+      "alt": "Página inicial da escola, com o sensei em destaque"
     },
     {
       "nome": "Zé Store",
@@ -372,11 +375,32 @@
       "alt": "Página inicial com a marca da loja"
     },
     {
+      "nome": "Meu Sítio",
+      "texto": "Aplicativo para anotar a colheita de um sítio e ver o total de cada dia. Fica instalado no celular e funciona sem internet.",
+      "tecnicas": "React, TypeScript, Dexie e PWA",
+      "imagem": "meu-sitio",
+      "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/meu-sitio/"
+        },
+        {
+          "rotulo": "Código",
+          "url": "https://github.com/Vini04Dev/meu-sitio"
+        }
+      ],
+      "alt": "Anotação da colheita e resumo do dia no celular"
+    },
+    {
       "nome": "Saint Seiya RAG",
       "texto": "Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.",
       "tecnicas": "Python, Flask, BM25, embeddings e Qwen2.5",
       "imagem": "saint-seiya",
       "links": [
+        {
+          "rotulo": "Ver no ar",
+          "url": "https://vini04dev.github.io/saint-seiya-rag/"
+        },
         {
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/saint-seiya-rag"
@@ -390,6 +414,10 @@
       "tecnicas": "Python, MediaPipe e pygame",
       "imagem": "flappy-hands",
       "links": [
+        {
+          "rotulo": "Jogar",
+          "url": "https://vini04dev.github.io/flappy-hands/"
+        },
         {
           "rotulo": "Código",
           "url": "https://github.com/Vini04Dev/flappy-hands"
@@ -407,7 +435,7 @@
   "arquiteturaTitulo": "Arquitetura",
   "decisoesTitulo": "Decisões de engenharia",
   "roleJanela": "Role dentro da tela para ver tudo",
-  "telasRotulo": "Telas do sistema",
+  "telasRotulo": "Por dentro da tela",
   "proximo": "Próximo:",
   "legendaMapa": [
     {
@@ -443,33 +471,12 @@
       "situacao": "Versão beta, com mais de 20 usuários",
       "frase": "Controle financeiro para quem trabalha de moto.",
       "descricao": "O entregador lança corridas, gastos e contas em poucos toques e vê o saldo do dia, da semana e do mês. Também acompanha metas, carteiras e a manutenção da moto. Instala direto pelo navegador.",
-      "telasDele": [
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Início",
-          "altTela": "Início, com saldo da semana, recebidos e despesas"
-        },
-        {
-          "numero": 2,
-          "tela": "Receita",
-          "altTela": "Lançamento de uma receita"
-        },
-        {
-          "numero": 3,
-          "tela": "Relatórios",
-          "altTela": "Relatórios de ganhos, gastos e horários"
-        },
-        {
-          "numero": 4,
-          "tela": "Carteiras",
-          "altTela": "Carteiras, com saldo e movimentos"
-        },
-        {
-          "numero": 5,
-          "tela": "Moto",
-          "altTela": "Saúde da moto, com peças em dia e vencidas"
+          "altLanding": "Página de apresentação do No Corre!, que anima com a rolagem"
         }
       ],
+      "telasDele": [],
       "resumo": "Next.js e Supabase, com o acesso decidido no banco",
       "colunas": [
         {
@@ -544,32 +551,16 @@
       "ligacoes": "telas>nginx:HTTP; nginx>api:/api; api>banco:SQL; api>imagens",
       "situacao": "Desde 2025",
       "frase": "Produção e estoque de uma fábrica de sapatos.",
-      "descricao": "Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. O sistema também cuida de materiais, estoque, etiquetas com código de barras, plano diário e relatórios.",
+      "descricao": "Cada pedido vira fichas de produção, que passam pelos setores da fábrica até o envio. Etiquetas e fichas saem com código de barras e são bipadas durante a rotina de trabalho. O sistema também cuida de materiais, estoque, plano diário e relatórios.",
+      "landing": [],
       "telasDele": [
-        {
-          "numero": 1,
-          "tela": "Painel",
-          "altTela": "Painel de estoque, com gráficos"
-        },
         {
           "numero": 2,
           "tela": "Plano diário",
-          "altTela": "Plano diário de pedidos e fichas"
-        },
-        {
-          "numero": 3,
-          "tela": "Fichas",
-          "altTela": "Lista de fichas de produção"
-        },
-        {
-          "numero": 4,
-          "tela": "Mover ficha",
-          "altTela": "Movimentação de fichas entre setores"
-        },
-        {
-          "numero": 5,
-          "tela": "Ficha",
-          "altTela": "Ficha de produção pronta para imprimir"
+          "altTela": "Plano diário de pedidos e fichas",
+          "larguraTela": 1200,
+          "alturaTela": 750,
+          "corte": ""
         }
       ],
       "resumo": "API própria em camadas, num servidor local",
@@ -626,7 +617,8 @@
         "Cada passagem de setor é gravada com data e hora, e a ficha guarda o próprio histórico.",
         "O código de barras da etiqueta é gerado no navegador, pronto para imprimir.",
         "Toda entrada e saída de estoque deixa registro."
-      ]
+      ],
+      "papel": "Em equipe. Responsável pela construção completa do back-end, pela modelagem e criação do banco de dados, por treinamento e experiência do usuário. Estou montando a migração da arquitetura local para a nuvem."
     },
     {
       "id": "sesspsoft",
@@ -643,31 +635,15 @@
       "situacao": "Para a Secretaria de Esportes",
       "frase": "Auxílio financeiro para atletas do município.",
       "descricao": "O atleta pede o auxílio, envia os documentos e presta contas pelo celular. A Secretaria analisa, pede correções, libera a verba e acompanha o orçamento do ano. Cada processo guarda a própria linha do tempo.",
+      "landing": [],
       "telasDele": [
         {
           "numero": 1,
-          "tela": "Atleta",
-          "altTela": "Início do atleta"
-        },
-        {
-          "numero": 2,
-          "tela": "Pedido",
-          "altTela": "Dados da competição no pedido de auxílio"
-        },
-        {
-          "numero": 3,
-          "tela": "Secretaria",
-          "altTela": "Painel da Secretaria, com a verba do ano"
-        },
-        {
-          "numero": 4,
-          "tela": "Análise",
-          "altTela": "Análise de uma solicitação"
-        },
-        {
-          "numero": 5,
-          "tela": "Contas",
-          "altTela": "Análise da prestação de contas"
+          "tela": "Entrada do portal",
+          "altTela": "Página de entrada do portal",
+          "larguraTela": 1200,
+          "alturaTela": 812,
+          "corte": ""
         }
       ],
       "resumo": "Monólito modular serverless",
@@ -754,36 +730,15 @@
         "OpenAPI"
       ],
       "ligacoes": "site>cardapio; cardapio>api:REST; painel>api; cardapio>regras; api>regras; api>banco:SQL",
-      "situacao": "Código público no GitHub",
+      "situacao": "Demonstração no ar",
       "frase": "Loja online e painel de pedidos de uma açaiteria.",
-      "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido com aviso sonoro, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
-      "telasDele": [
+      "descricao": "O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido, organiza a fila e vê as vendas, os horários de pico e os mais pedidos.",
+      "landing": [
         {
-          "numero": 1,
-          "tela": "Site",
-          "altTela": "Página inicial, com as montanhas do Rio"
-        },
-        {
-          "numero": 2,
-          "tela": "Cardápio",
-          "altTela": "Cardápio com os produtos"
-        },
-        {
-          "numero": 3,
-          "tela": "Montar",
-          "altTela": "Montagem do açaí, com tamanho e acompanhamentos"
-        },
-        {
-          "numero": 4,
-          "tela": "Pedidos",
-          "altTela": "Pedidos em colunas, no painel do dono"
-        },
-        {
-          "numero": 5,
-          "tela": "Vendas",
-          "altTela": "Vendas por dia e por horário"
+          "altLanding": "Página de apresentação do Carioca Açaí, que anima com a rolagem"
         }
       ],
+      "telasDele": [],
       "resumo": "Uma API e um só módulo de regras",
       "colunas": [
         {
@@ -922,6 +877,10 @@
         {
           "tecnologia": "Figma",
           "uso": "Prototipação, redesign, identidade visual, briefing e moodboard"
+        },
+        {
+          "tecnologia": "Cinema 4D",
+          "uso": "Modelagem, luz e animação em 3D"
         }
       ]
     },
@@ -1003,12 +962,65 @@
           "uso": "Hospedagem, funções serverless e cache"
         },
         {
+          "tecnologia": "Vercel",
+          "uso": "Publicação contínua e prévia de cada branch"
+        },
+        {
           "tecnologia": "Git",
           "uso": "Versionamento, branches por tarefa e histórico"
         },
         {
           "tecnologia": "GitHub",
           "uso": "Pull requests, revisão e integração contínua"
+        }
+      ]
+    },
+    {
+      "area": "Processos e normas",
+      "itens": [
+        {
+          "tecnologia": "Scrum",
+          "uso": "Sprints, papéis e entregas curtas em equipe"
+        },
+        {
+          "tecnologia": "Kanban",
+          "uso": "Fluxo visual e limite do que está em andamento"
+        },
+        {
+          "tecnologia": "Jira",
+          "uso": "Backlog, sprints e acompanhamento de tarefas"
+        },
+        {
+          "tecnologia": "Trello",
+          "uso": "Quadros de tarefas e prioridades"
+        },
+        {
+          "tecnologia": "GitFlow",
+          "uso": "Branches de produção, desenvolvimento e tarefa"
+        },
+        {
+          "tecnologia": "LGPD",
+          "uso": "Proteção de dados pessoais no Brasil"
+        },
+        {
+          "tecnologia": "GDPR",
+          "uso": "Proteção de dados pessoais na União Europeia"
+        },
+        {
+          "tecnologia": "CCPA",
+          "uso": "Privacidade do consumidor na Califórnia"
+        },
+        {
+          "tecnologia": "WCAG",
+          "uso": "Contraste, teclado e leitores de tela"
+        },
+        {
+          "tecnologia": "eMAG",
+          "uso": "Acessibilidade em sites do governo brasileiro"
+        },
+        {
+          "tecnologia": "ABNT NBR 17225",
+          "uso": "Norma brasileira de acessibilidade na web"
         }
       ]
     }

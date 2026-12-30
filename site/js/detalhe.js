@@ -1,5 +1,6 @@
 // O detalhe de cada sistema. Cada um tem endereço próprio (#no-corre), e o voltar do navegador fecha
 import { calmo } from './calmo.js';
+import { vestir } from './capa.js';
 import { iconeDe, placaDe, trazer } from './carrossel.js';
 
 const raiz = document.documentElement, detalhes = [...document.querySelectorAll('.detalhe')];
@@ -48,8 +49,51 @@ function ligar(mapa) {
 }
 const vigia = new ResizeObserver(lista => { for (const { target } of lista) if (target.offsetWidth) ligar(target); });
 
+/* Landing: um vídeo com um quadro para cada ponto da rolagem. Quem anda é a mão de quem rola */
+function projetar(filme) {
+    const visor = filme.parentElement, video = filme.firstElementChild;
+    let alvo = 0, feito = -1, vivo = false, chamado = false;
+    const ler = () => { alvo = visor.scrollTop / Math.max(1, visor.scrollHeight - visor.clientHeight); };
+    visor.addEventListener('scroll', ler, { passive: true });
+    let ponto = 0;
+    function quadro() {
+        if (!vivo) return;
+        ponto = calmo ? alvo : ponto + (alvo - ponto) * .16;
+        const quando = Math.round(ponto * (video.duration * 30 - 1)) / 30;
+        // Só pede o próximo quadro quando o anterior chegou
+        if (quando !== feito && !video.seeking) { feito = quando; video.currentTime = quando + .008; }
+        requestAnimationFrame(quadro);
+    }
+    async function carregar() {
+        chamado = true;
+        try {
+            const menor = innerWidth < 860 && filme.dataset.filme.endsWith('carioca-acai') ? '-p' : '';
+            const resposta = await fetch(filme.dataset.filme + menor + '.mp4');
+            if (!resposta.ok) throw new Error(resposta.status);
+            // Inteiro na memória, cada busca responde na hora
+            video.src = URL.createObjectURL(await resposta.blob());
+            video.preload = 'auto';
+            await new Promise((ok, falha) => { video.onloadeddata = ok; video.onerror = falha; video.load(); video.play().then(() => video.pause(), () => {}); });
+            video.pause();
+            filme.classList.add('pronto');
+            if (vivo) requestAnimationFrame(quadro);
+        } catch { chamado = false; /* fica a primeira tela */ }
+    }
+    return {
+        abrir() {
+            vivo = true;
+            visor.scrollTop = 0;
+            ponto = alvo = 0;
+            feito = -1;
+            if (!chamado) carregar(); else if (filme.classList.contains('pronto')) requestAnimationFrame(quadro);
+        },
+        fechar() { vivo = false; },
+    };
+}
+
 for (const d of detalhes) {
-    const mapa = d.querySelector('.mapa'), abas = [...d.querySelectorAll('.abas button')], visor = d.querySelector('.visor'), telas = [...visor.children];
+    const mapa = d.querySelector('.mapa'), filme = d.querySelector('.filme');
+    if (filme) d.filme = projetar(filme);
     vigia.observe(mapa);
     // Passar por uma caixa acende só o que se liga a ela
     for (const no of mapa.querySelectorAll('.no')) {
@@ -65,23 +109,6 @@ for (const d of detalhes) {
         });
         no.addEventListener('pointerleave', () => mapa.classList.remove('focado'));
     }
-    const medir = () => d.querySelector('.janela').classList.toggle('longa', visor.scrollHeight > visor.clientHeight + 8);
-    const mostrar = i => {
-        abas.forEach((a, j) => { a.setAttribute('aria-selected', i === j); a.tabIndex = i === j ? 0 : -1; });
-        telas.forEach((t, j) => { t.hidden = i !== j; });
-        visor.scrollTop = 0;
-        medir();
-    };
-    abas.forEach((a, i) => a.addEventListener('click', () => mostrar(i)));
-    d.querySelector('.abas').addEventListener('keydown', e => {
-        const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-        if (!passo) return;
-        const i = (abas.indexOf(document.activeElement) + passo + abas.length) % abas.length;
-        mostrar(i);
-        abas[i].focus();
-    });
-    for (const t of telas) t.addEventListener('load', medir);
-    mostrar(0);
     d.querySelector('.fechar').addEventListener('click', fechar);
     d.addEventListener('click', e => { if (e.target === d) fechar(); });
     d.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
@@ -118,8 +145,12 @@ function atualizar() {
         const placa = velho ? visivel : iconeDe(novo.id);
         const mudar = () => {
             velho?.close();
+            velho?.filme?.fechar();
             novo.showModal();
             novo.scrollTop = 0;
+            novo.querySelector('.visor').scrollTop = 0;
+            vestir(capa(novo), novo.id);
+            novo.filme?.abrir();
             novo.querySelector('h2').focus({ preventScroll: true });
             trazer(novo.id, true);
         };
@@ -127,7 +158,7 @@ function atualizar() {
         Promise.all(imagens).then(() => { if (aberto === novo) trocar(mudar, placa, capa(novo)); });
     } else {
         const placa = placaDe(velho.id);
-        trocar(() => { velho.close(); placa.focus({ preventScroll: true }); }, visivel, iconeDe(velho.id));
+        trocar(() => { velho.close(); velho.filme?.fechar(); vestir(null); placa.focus({ preventScroll: true }); }, visivel, iconeDe(velho.id));
     }
 }
 // Os links para um detalhe trocam só o endereço; a página não rola
