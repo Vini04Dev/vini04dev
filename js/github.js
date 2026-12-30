@@ -1,4 +1,5 @@
 import { meses } from './calendario.js';
+import { CONTA, repositorios, resumo } from './numeros.js';
 
 // Troca a cópia da página pelos números de agora, vindos do GitHub, e repete a cada 10 minutos
 const secao = document.querySelector('.github'), aviso = secao.querySelector('.atualizado');
@@ -21,12 +22,23 @@ function mostrar() {
     aviso.classList.add('vivo');
     dispatchEvent(new Event('github'));
 }
+const ler = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
+
+// O GitHub Pages não tem servidor, e o GitHub não deixa outro site ler o calendário:
+// ali os dias vêm de um serviço aberto, que os guarda por até uma hora
+async function semServidor() {
+    const [calendario, conta] = await Promise.all([
+        ler('https://github-contributions-api.jogruber.de/v4/Vini04Dev?y=last'),
+        ler(`${CONTA}/repos?per_page=100`).then(repositorios).catch(() => ({})),
+    ]);
+    const dias = calendario.contributions.map(d => ({ dia: d.date, nivel: d.level, vezes: d.count }));
+    if (dias.length < 360) throw new Error('Calendário incompleto');
+    return { ...resumo(dias), ...conta, dias, em: new Date() };
+}
 async function atualizar() {
     if (document.hidden) return;
     try {
-        const resposta = await fetch('/vini04dev/api/github');
-        if (!resposta.ok) return;
-        dados = await resposta.json();
+        dados = await (location.hostname.endsWith('.github.io') ? semServidor() : ler('/api/github'));
         mostrar();
     } catch { /* sem resposta, fica a cópia com a data dela */ }
 }
