@@ -114,7 +114,8 @@ export function criarMundo(canvas, itens) {
 
     const vidro = placa(gl, LARGO, 2, .05, .16, .022), fio = placa(gl, .035, .035, .45, .017, .01, 3, 1), poca = placa(gl, 1, 1, .001, .01, .0005, 1, 1);
     const mundo = { pronto: false, claro: 0 }, grupos = itens.map(() => ({ telas: [], letras: [] }));
-    let pixels = 6e6;
+    const CHEIO = 6e6;
+    let pixels = CHEIO;
     const caixa = { x: 0, y: 0, l: 1, L: 1, A: 1 };
 
     function textura(fonte) {
@@ -151,6 +152,7 @@ export function criarMundo(canvas, itens) {
             }));
         }));
         mundo.pronto = true;
+        mundo.aoCarregar?.();
     }
 
     // Encaixa a cena no espaço que a página reserva: mesmo centro e mesma largura
@@ -163,6 +165,7 @@ export function criarMundo(canvas, itens) {
     };
     // Placa de vídeo fraca: menos pixels, o mesmo movimento
     mundo.aliviar = () => { pixels = Math.min(pixels, canvas.width * canvas.height) * .5; };
+    mundo.restaurar = () => { pixels = CHEIO; };
     mundo.rotular = rotular;
 
     const usar = (malha, tipo, forma, extra = {}) => {
@@ -179,7 +182,7 @@ export function criarMundo(canvas, itens) {
     // onde: -1 é longe, 0 é o primeiro projeto. abertos: quanto cada um está separado em camadas
     mundo.desenhar = ({ onde, aberto, frente, mx, my, tempo, claro }) => {
         const em = caixa.l / caixa.L > .6, C = em ? 7.4 : 8.6, S = 2 * C * caixa.l / (LARGO * caixa.L);
-        const perto = .3, fim = 80;
+        const perto = .3, fim = 80, vao = em ? .41 : .5; // no celular as camadas ficam mais juntas, para não cobrir o texto
         const lente = new Float32Array([S, 0, 0, 0, 0, S * caixa.L / caixa.A, 0, 0, -caixa.x, -caixa.y, -(fim + perto) / (fim - perto), -1, 0, 0, -2 * fim * perto / (fim - perto), 0]);
         const queda = suave(-onde, 0, 1), i = Math.floor(Math.max(0, onde)), entre = suave(onde - i), anda = onde < 0 ? onde : i + entre;
         // Os projetos ficam um fora da vista do outro, qualquer que seja o formato da tela; do último a câmera segue em frente
@@ -212,7 +215,7 @@ export function criarMundo(canvas, itens) {
             const [px, py, pz] = lugares[j];
             // Visto muito de cima ou de baixo, o chão some
             const presente = onde < 0 || j === frente ? 1 - suave(entre, .8, 1) * (j < lugares.length - 1) : suave(entre, 0, .1);
-            return [j, { a, junta, presente, chao: py + CHAO, rente: Math.max(0, 1 - Math.abs(cy - py) / 1.8), base: [[mover(px, py + boia + a * .1, pz), girar('x', -(3 + a * 51)), girar('y', -14 * (1 - a) - 10 * junta), girar('z', -1 + a * 30 - mx * a * 9), esticar(1 - a * .3)]].map(m => m.reduce(vezes))[0] }];
+            return [j, { a, junta, presente, chao: py + CHAO, rente: Math.max(0, 1 - Math.abs(cy - py) / 1.8), base: [[mover(px, py + boia + a * (em ? .34 : .1), pz), girar('x', -(3 + a * 51)), girar('y', -14 * (1 - a) - 10 * junta), girar('z', -1 + a * 30 - mx * a * 9), esticar(1 - a * (em ? .2 : .3))]].map(m => m.reduce(vezes))[0] }];
         }));
         const aparelhos = (j, espelhar) => {
             const { a, junta, base, presente: forca } = poses.get(j);
@@ -244,8 +247,8 @@ export function criarMundo(canvas, itens) {
             if (a < .01) continue;
             for (let k = 3; k >= 0; k--) {
                 // Quase fechadas, as placas ficam atrás das telas
-                const alto = a * (1.02 - (k + 1) * .5) - .5 * (1 - a), forca = suave(a, .05 + k * .1, .4 + k * .12);
-                if (k < 3) for (const [fx, fy] of [[-1.1, .55], [.55, .1], [1.15, .62]]) usar(fio, FIO, [base, mover(fx, fy, alto - a * .25), esticar(1, 1, a * 1.02)].reduce(vezes), { forca });
+                const alto = a * (1.02 - (k + 1) * vao) - .5 * (1 - a), forca = suave(a, .05 + k * .1, .4 + k * .12);
+                if (k < 3) for (const [fx, fy] of [[-1.1, .55], [.55, .1], [1.15, .62]]) usar(fio, FIO, [base, mover(fx, fy, alto - a * .25), esticar(1, 1, a * 2.04 * vao)].reduce(vezes), { forca });
                 usar(vidro, VIDRO, vezes(base, mover(0, 0, alto)), { imagem: grupos[j].letras[k], forca });
             }
         }

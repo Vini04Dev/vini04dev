@@ -3,11 +3,12 @@
 import { calmo } from './calmo.js';
 import { suave } from './malhas.js';
 import { criarMiniatura } from './miniaturas.js';
+import { por, tela } from './tela.js';
 
 const raiz = document.documentElement;
 const cartas = [...document.querySelectorAll('.janelas article')], baralho = document.querySelector('.janelas'), rodape = document.querySelector('footer');
 const partes = [], chegada = { el: document.querySelector('.chegada'), y: 0, solta: 0 };
-let visto = scrollY, antes = 0, rodando = false, alto = innerHeight;
+let visto = scrollY, antes = 0, rodando = false, alto = tela.altura, comprida = 0;
 
 // Onde parar para ver cada site; sem o movimento eles não grudam, e não há resposta
 export const alturaDoSite = i => calmo ? null : cartas[i].preso + 4;
@@ -18,7 +19,8 @@ function altura(el) {
     return y;
 }
 function medir() {
-    alto = innerHeight;
+    alto = tela.altura;
+    comprida = raiz.offsetHeight; // o scrollHeight cresce com o rodapé ainda deslocado
     for (const p of partes) p.y = altura(p.el);
     chegada.y = altura(chegada.el);
     chegada.solta = chegada.y + chegada.el.offsetHeight - alto;
@@ -33,18 +35,13 @@ function medir() {
     });
     acordar();
 }
-const por = (el, nome, valor) => {
-    const v = valor.toFixed(4);
-    if (el[nome] !== v) el.style.setProperty(nome, el[nome] = v);
-};
 function mover(y) {
     for (const p of partes) {
         const k = (y + alto - p.y) / alto;
         por(p.el, '--s', suave(k, p.de, p.ate));
         if (p.classe) p.el.classList.toggle(p.classe, k < p.ate);
     }
-    // O título dos sites vem do fundo do corredor, para sozinho no meio da tela e sobe à frente da primeira carta
-    por(chegada.el, '--t', suave((y - chegada.y) / alto, .06, .5));
+    // O título dos sites vem do fundo do corredor (cena.js), para sozinho no meio da tela e sobe à frente da primeira carta
     por(chegada.el, '--sai', suave(y, chegada.solta + alto * .12, chegada.solta + alto * .42));
     cartas.forEach((c, i) => {
         por(c, '--v', suave((y + alto - c.inicio) / Math.max(1, alto - (c.inicio - c.preso)), 0, 1));
@@ -53,7 +50,9 @@ function mover(y) {
         c.mostrar(y >= c.preso - 2 && y < (proxima ? proxima.inicio - alto * .5 : c.preso + alto));
         por(c, '--r', proxima ? suave(y, proxima.inicio - alto, proxima.preso) : 0);
     });
-    por(rodape, '--s', suave(y, raiz.scrollHeight - alto * 1.85, raiz.scrollHeight - alto * 1.02));
+    // Aqui vale a altura de agora: o fim da página muda quando a barra do navegador some
+    const fim = comprida - innerHeight;
+    por(rodape, '--s', suave(y, fim - alto * .85, fim - alto * .02));
 }
 function quadro(agora) {
     const falta = scrollY - visto, passou = Math.min(.05, (agora - antes) / 1000);
@@ -86,7 +85,7 @@ if (!calmo) {
         for (const [nome, valor] of [['--x', acaso(2) * 36 - 18], ['--y', acaso(3) * 22 - 6], ['--z', z], ['--f', Math.abs(z) / 110]]) li.style.setProperty(nome, valor.toFixed(2));
     });
     // Uma carta coberta ainda está na tela para o navegador: o foco do teclado a traz de volta
-    for (const c of cartas) c.addEventListener('focusin', () => { if (parseFloat(c['--r']) > .05 || parseFloat(c['--v']) < .9) scrollTo({ top: c.preso + 4 }); });
+    for (const c of cartas) c.addEventListener('focusin', () => { if (parseFloat(c.gravado['--r']) > .05 || parseFloat(c.gravado['--v']) < .9) scrollTo({ top: c.preso + 4 }); });
     for (const lista of document.querySelectorAll('.area ul')) lista.addEventListener('focusin', () => { if (lista.matches('.juntando')) lista.scrollIntoView({ block: 'center' }); });
     addEventListener('scroll', acordar, { passive: true });
     addEventListener('salto', () => mover(visto = scrollY));

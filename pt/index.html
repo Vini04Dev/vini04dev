@@ -25,6 +25,20 @@ try { if (sessionStorage.lugar && performance.getEntriesByType('navigation')[0].
 setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
 </script>
 <script>try { document.documentElement.dataset.tema = localStorage.tema || 'escuro'; } catch { document.documentElement.dataset.tema = 'escuro'; }</script>
+<script>
+// Altura da tela com as barras do navegador abertas, igual ao svh do CSS. No celular elas somem durante a
+// rolagem, então os cortes de altura são classes: um @media trocaria o desenho da página no meio do caminho
+function medirAltura() {
+    const raiz = document.documentElement, regua = document.createElement('div');
+    regua.style.cssText = 'position:fixed;width:0;height:100svh';
+    raiz.append(regua);
+    const altura = regua.getBoundingClientRect().height || innerHeight;
+    regua.remove();
+    for (const [classe, vale] of [['baixa', altura <= 832], ['curta', altura <= 700], ['alta', altura >= 640]]) raiz.classList.toggle(classe, vale);
+    return altura;
+}
+medirAltura();
+</script>
 <link rel="stylesheet" href="/vini04dev/estilo.css">
 <script type="module" src="/vini04dev/js/abertura.js"></script>
 <script type="module" src="/vini04dev/js/topo.js"></script>
@@ -97,7 +111,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     </div>
                     <div class="mostra celulares">
                         <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Next.js e React</li><li><b>Dados</b> TanStack Query</li><li><b>Acesso</b> Supabase Auth e RLS</li><li><b>Banco</b> Postgres</li></ol>
-                        <img class="celular esq" src="/vini04dev/img/projetos/nocorre-relatorios.webp" alt="Relatórios de ganhos e gastos por categoria" loading="lazy"><img class="celular dir" src="/vini04dev/img/projetos/nocorre-moto.webp" alt="Manutenção da moto, com itens em dia e vencidos" loading="lazy"><img class="celular" src="/vini04dev/img/projetos/nocorre-saldo.webp" alt="Resumo da semana, com saldo e entregas" loading="lazy">
+                        <img class="celular esq" src="/vini04dev/img/projetos/nocorre-relatorios.webp" alt="Relatórios de ganhos e gastos por categoria" loading="lazy" decoding="async"><img class="celular dir" src="/vini04dev/img/projetos/nocorre-moto.webp" alt="Manutenção da moto, com itens em dia e vencidos" loading="lazy" decoding="async"><img class="celular" src="/vini04dev/img/projetos/nocorre-saldo.webp" alt="Resumo da semana, com saldo e entregas" loading="lazy" decoding="async">
                     </div>
                 </article>
                 <article>
@@ -112,7 +126,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     </div>
                     <div class="mostra ">
                         <ol class="camadas" aria-hidden="true"><li><b>Interface</b> HTML, CSS e JavaScript</li><li><b>Servidor</b> Nginx e API em Express</li><li><b>Regras</b> Controladores em Node.js</li><li><b>Banco</b> Repositórios e MySQL</li></ol>
-                        <img class="tela" src="/vini04dev/img/projetos/casualsoft-plano.webp" alt="Plano diário, com gráficos de pedidos e produção" loading="lazy">
+                        <img class="tela" src="/vini04dev/img/projetos/casualsoft-plano.webp" alt="Plano diário, com gráficos de pedidos e produção" loading="lazy" decoding="async">
                     </div>
                 </article>
                 <article>
@@ -127,7 +141,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     </div>
                     <div class="mostra ">
                         <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Celular e painel</li><li><b>API</b> Cloudflare Functions</li><li><b>Sessão</b> Papéis e duas etapas</li><li><b>Banco</b> Postgres com RLS</li></ol>
-                        <img class="tela" src="/vini04dev/img/projetos/sesspsoft-entrada.webp" alt="Página de entrada do portal, com o ginásio ao fundo" loading="lazy">
+                        <img class="tela" src="/vini04dev/img/projetos/sesspsoft-entrada.webp" alt="Página de entrada do portal, com o ginásio ao fundo" loading="lazy" decoding="async">
                     </div>
                 </article>
                 <article>
@@ -142,7 +156,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                     </div>
                     <div class="mostra ">
                         <ol class="camadas" aria-hidden="true"><li><b>Interface</b> Loja e painel do dono</li><li><b>Regras</b> Preço, horário e validação</li><li><b>API</b> Express, sessão HttpOnly</li><li><b>Banco</b> Postgres</li></ol>
-                        <img class="tela" src="/vini04dev/img/projetos/carioca-painel.webp" alt="Painel do dono, com pedidos novos e em preparo" loading="lazy"><img class="celular" src="/vini04dev/img/projetos/carioca-celular.webp" alt="Cardápio da loja no celular" loading="lazy">
+                        <img class="tela" src="/vini04dev/img/projetos/carioca-painel.webp" alt="Painel do dono, com pedidos novos e em preparo" loading="lazy" decoding="async"><img class="celular" src="/vini04dev/img/projetos/carioca-celular.webp" alt="Cardápio da loja no celular" loading="lazy" decoding="async">
                     </div>
                 </article>
                 <span class="poleiro"></span>
@@ -152,7 +166,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
         <div class="chegada"><h3 class="janelas-titulo">Sites e protótipos<span class="poleiro"></span></h3></div>
         <div class="janelas">
             <article>
-                <picture data-video="marcus-neto"><img src="/vini04dev/img/projetos/marcus-neto.webp" alt="Página inicial com o retrato entre telas em 3D" loading="lazy"></picture>
+                <picture data-video="marcus-neto"><img src="/vini04dev/img/projetos/marcus-neto.webp" alt="Página inicial com o retrato entre telas em 3D" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Marcus Neto</h4>
                     <p>Site institucional desenvolvido para a marca pessoal de um empresário.</p>
@@ -161,7 +175,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 </div>
             </article>
             <article>
-                <picture data-video="delgado-team"><img src="/vini04dev/img/projetos/delgado-team.webp" alt="Página inicial da escola, com o sensei em destaque" loading="lazy"></picture>
+                <picture data-video="delgado-team"><img src="/vini04dev/img/projetos/delgado-team.webp" alt="Página inicial da escola, com o sensei em destaque" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Delgado Team</h4>
                     <p>Landing page desenvolvida para uma escola de jiu-jítsu de São Sebastião do Paraíso.</p>
@@ -170,7 +184,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 </div>
             </article>
             <article>
-                <picture data-video="ze-store"><img src="/vini04dev/img/projetos/ze-store.webp" alt="Página inicial com a marca da loja" loading="lazy"></picture>
+                <picture data-video="ze-store"><img src="/vini04dev/img/projetos/ze-store.webp" alt="Página inicial com a marca da loja" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Zé Store</h4>
                     <p>E-commerce de demonstração, com catálogo, página de produto e carrinho.</p>
@@ -179,7 +193,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 </div>
             </article>
             <article>
-                <picture data-video=""><img src="/vini04dev/img/projetos/meu-sitio.webp" alt="Anotação da colheita e resumo do dia no celular" loading="lazy"></picture>
+                <picture data-video=""><img src="/vini04dev/img/projetos/meu-sitio.webp" alt="Anotação da colheita e resumo do dia no celular" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Meu Sítio</h4>
                     <p>Aplicativo para anotar a colheita de um sítio e ver o total de cada dia. Fica instalado no celular e funciona sem internet.</p>
@@ -188,7 +202,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 </div>
             </article>
             <article>
-                <picture data-video="saint-seiya"><img src="/vini04dev/img/projetos/saint-seiya.webp" alt="Tela de perguntas do Saint Seiya RAG" loading="lazy"></picture>
+                <picture data-video="saint-seiya"><img src="/vini04dev/img/projetos/saint-seiya.webp" alt="Tela de perguntas do Saint Seiya RAG" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Saint Seiya RAG</h4>
                     <p>Assistente de perguntas e respostas sobre Cavaleiros do Zodíaco, com busca híbrida e modelo local. Acertou 24 de 27 perguntas no teste.</p>
@@ -197,7 +211,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
                 </div>
             </article>
             <article>
-                <picture data-video="flappy-hands"><img src="/vini04dev/img/projetos/flappy-hands.webp" alt="Partida do jogo, com o pássaro entre os canos" loading="lazy"></picture>
+                <picture data-video="flappy-hands"><img src="/vini04dev/img/projetos/flappy-hands.webp" alt="Partida do jogo, com o pássaro entre os canos" loading="lazy" decoding="async"></picture>
                 <div>
                     <h4>Flappy Hands</h4>
                     <p>Flappy Bird controlado por gestos da mão, reconhecidos pela câmera.</p>
@@ -375,7 +389,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             <div>
                 <h3>Certificações</h3>
                 <ul>
-                    <li><img src="/vini04dev/img/selos/aws-cloud-architecting.webp" alt="Selo AWS Academy Graduate, Cloud Architecting" width="160" height="160" loading="lazy"><div><h4>AWS Academy Graduate, Cloud Architecting</h4><p>Amazon Web Services, julho de 2026</p><a class="botao" href="https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf">Ver credencial</a></div></li>
+                    <li><img src="/vini04dev/img/selos/aws-cloud-architecting.webp" alt="Selo AWS Academy Graduate, Cloud Architecting" width="160" height="160" loading="lazy" decoding="async"><div><h4>AWS Academy Graduate, Cloud Architecting</h4><p>Amazon Web Services, julho de 2026</p><a class="botao" href="https://www.credly.com/badges/bee51d7e-2c66-4d1c-93a7-5e7c8e9b3caf">Ver credencial</a></div></li>
                     <li><div><h4>Núcleo de Estudos em Engenharia de Software Aplicada</h4><p>Membro do departamento de pesquisa do NEESA/UFLA</p></div></li>
                 </ul>
             </div>
@@ -419,8 +433,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <div class="ficha">
         <button type="button" class="fechar" aria-label="Fechar"></button>
         <div class="capa">
-            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-no-corre.webp" alt="" loading="lazy">
-            <img class="icone" src="/vini04dev/img/sistemas/icone-no-corre.webp" alt="" width="480" height="480" loading="lazy">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-no-corre.webp" alt="" loading="lazy" decoding="async">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-no-corre.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <div class="resumo">
             <div>
@@ -460,8 +474,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <div class="ficha">
         <button type="button" class="fechar" aria-label="Fechar"></button>
         <div class="capa">
-            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-casualsoft.webp" alt="" loading="lazy">
-            <img class="icone" src="/vini04dev/img/sistemas/icone-casualsoft.webp" alt="" width="480" height="480" loading="lazy">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-casualsoft.webp" alt="" loading="lazy" decoding="async">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-casualsoft.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <div class="resumo">
             <div>
@@ -475,7 +489,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             </div>
             <div class="janela ">
                 <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
-                    <figure class=""><figcaption>Plano diário</figcaption><img src="/vini04dev/img/sistemas/tela-casualsoft-2.webp" alt="Plano diário de pedidos e fichas" width="1200" height="750" loading="lazy"></figure>
+                    <figure class=""><figcaption>Plano diário</figcaption><img src="/vini04dev/img/sistemas/tela-casualsoft-2.webp" alt="Plano diário de pedidos e fichas" width="1200" height="750" loading="lazy" decoding="async"></figure>
                 </div>
                 <p class="dica">Role dentro da tela para ver tudo</p>
             </div>
@@ -502,8 +516,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <div class="ficha">
         <button type="button" class="fechar" aria-label="Fechar"></button>
         <div class="capa">
-            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-sesspsoft.webp" alt="" loading="lazy">
-            <img class="icone" src="/vini04dev/img/sistemas/icone-sesspsoft.webp" alt="" width="480" height="480" loading="lazy">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-sesspsoft.webp" alt="" loading="lazy" decoding="async">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-sesspsoft.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <div class="resumo">
             <div>
@@ -517,7 +531,7 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
             </div>
             <div class="janela ">
                 <div class="visor" role="region" aria-label="Por dentro da tela" tabindex="0">
-                    <figure class=""><figcaption>Entrada do portal</figcaption><img src="/vini04dev/img/sistemas/tela-sesspsoft-1.webp" alt="Página de entrada do portal" width="1200" height="812" loading="lazy"></figure>
+                    <figure class=""><figcaption>Entrada do portal</figcaption><img src="/vini04dev/img/sistemas/tela-sesspsoft-1.webp" alt="Página de entrada do portal" width="1200" height="812" loading="lazy" decoding="async"></figure>
                 </div>
                 <p class="dica">Role dentro da tela para ver tudo</p>
             </div>
@@ -543,8 +557,8 @@ setTimeout(() => document.documentElement.classList.remove('voltando'), 2500);
     <div class="ficha">
         <button type="button" class="fechar" aria-label="Fechar"></button>
         <div class="capa">
-            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-carioca-acai.webp" alt="" loading="lazy">
-            <img class="icone" src="/vini04dev/img/sistemas/icone-carioca-acai.webp" alt="" width="480" height="480" loading="lazy">
+            <img class="letreiro" src="/vini04dev/img/sistemas/letreiro-carioca-acai.webp" alt="" loading="lazy" decoding="async">
+            <img class="icone" src="/vini04dev/img/sistemas/icone-carioca-acai.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <div class="resumo">
             <div>
